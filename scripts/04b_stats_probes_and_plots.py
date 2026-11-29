@@ -494,7 +494,7 @@ def plot_fig1_dichotomy(metrics_map: Dict[str, dict]):
 
     bars = ax1.bar(
         x, f_vals, width=w, color=bar_colors,
-        edgecolor=PAL["ink"], linewidth=0.45, alpha=0.94, zorder=3,
+        edgecolor="none", linewidth=0, alpha=0.95, zorder=3,
     )
     for b, v in zip(bars, f_vals):
         ax1.annotate(
@@ -517,7 +517,7 @@ def plot_fig1_dichotomy(metrics_map: Dict[str, dict]):
     ax1_r.spines["right"].set_linewidth(0.70)
     ln_tok, = ax1_r.plot(
         x, tok_vals, color=PAL["danger"], marker="D", linewidth=1.10,
-        markersize=3.8, linestyle="-.", zorder=4, label="Avg Output Tokens"
+        markersize=3.8, markeredgewidth=0.0, linestyle="-.", zorder=4, label="Avg Output Tokens"
     )
     ax1_r.set_ylabel("Avg Output Length (Tokens)", color="#000000")
     ax1_r.tick_params(axis="y", labelcolor="#000000")
@@ -534,7 +534,7 @@ def plot_fig1_dichotomy(metrics_map: Dict[str, dict]):
         )
 
     from matplotlib.patches import Patch
-    proxy_bar = Patch(facecolor=PAL["occam_r1"], edgecolor="#000000", linewidth=0.45, label="Framing-4 Macro Acc (%)")
+    proxy_bar = Patch(facecolor=PAL["occam_r1"], edgecolor="none", linewidth=0, label="Framing-4 Macro Acc (%)")
     ax1.legend([proxy_bar, ln_tok], ["Framing-4 Macro Acc (%)", "Avg Output Tokens"],
                loc="upper left", frameon=True, facecolor="white", edgecolor="#94A3B8", framealpha=0.96, fontsize=6.9).get_frame().set_linewidth(0.55)
 
@@ -553,13 +553,14 @@ def plot_fig1_dichotomy(metrics_map: Dict[str, dict]):
     v_q3 = [metrics_map[m_q3]["benchmark_acc"][b] for b in bms]
     v_occ = [metrics_map[m_occ]["benchmark_acc"][b] for b in bms]
 
-    ax2.bar(xb - 1.5 * wb, v_sot, width=wb, color=PAL["base_light"], edgecolor="#000000", linewidth=0.45, zorder=3,
+    wb_bar = wb * 0.90
+    ax2.bar(xb - 1.5 * wb, v_sot, width=wb_bar, color=PAL["base_light"], edgecolor="none", linewidth=0, zorder=3,
             label="SoT ('25)")
-    ax2.bar(xb - 0.5 * wb, v_r1, width=wb, color=PAL["r1_long"], edgecolor="#000000", linewidth=0.45, zorder=3,
+    ax2.bar(xb - 0.5 * wb, v_r1, width=wb_bar, color=PAL["r1_long"], edgecolor="none", linewidth=0, zorder=3,
             label="DeepSeek-R1-7B")
-    ax2.bar(xb + 0.5 * wb, v_q3, width=wb, color=PAL["base_dark"], edgecolor="#000000", linewidth=0.45, zorder=3,
+    ax2.bar(xb + 0.5 * wb, v_q3, width=wb_bar, color=PAL["base_dark"], edgecolor="none", linewidth=0, zorder=3,
             label="Qwen3-8B /think")
-    ax2.bar(xb + 1.5 * wb, v_occ, width=wb, color=PAL["occam_r1"], edgecolor="#000000", linewidth=0.45, zorder=3,
+    ax2.bar(xb + 1.5 * wb, v_occ, width=wb_bar, color=PAL["occam_r1"], edgecolor="none", linewidth=0, zorder=3,
             label="OCCAM-Rtr+ (Ours)")
 
     ax2.axvline(3.52, color="#475569", linestyle="--", linewidth=0.90, alpha=0.80)
@@ -657,7 +658,7 @@ def plot_fig2_pareto(metrics_map: Dict[str, dict]):
         else:
             lbl = glbl if grp not in seen_grp else None
             seen_grp.add(grp)
-        ax1.scatter(p["avg_tokens_id"], p["micro_id_acc"], c=col, marker=mk, s=sz, edgecolors="#000000", linewidths=0.50, zorder=4, label=lbl)
+        ax1.scatter(p["avg_tokens_id"], p["micro_id_acc"], c=col, marker=mk, s=sz, edgecolors="#000000", linewidths=0.20, zorder=4, label=lbl)
         if short_lbl:
             arr_kw = dict(arrowstyle="-", color="#000000" if grp == "G5_OCCAM" else "#64748B", lw=0.50, shrinkA=0, shrinkB=4) if use_arr else None
             ax1.annotate(
@@ -696,7 +697,7 @@ def plot_fig2_pareto(metrics_map: Dict[str, dict]):
     toks_s = [metrics_map[m]["avg_tokens_id"] for m, _, _ in sp]
     cols_b = [c for _, _, c in sp]
 
-    bars_kv = ax2.barh(ys, kvs, height=0.54, color=cols_b, edgecolor=PAL["ink"], linewidth=0.45, alpha=0.94, zorder=3)
+    bars_kv = ax2.barh(ys, kvs, height=0.54, color=cols_b, edgecolor="none", linewidth=0, alpha=0.95, zorder=3)
     ax2.axhline(4.5, color="#64748B", linestyle="--", linewidth=0.75, alpha=0.75)
     for idx_b, (bar, kv, tk) in enumerate(zip(bars_kv, kvs, toks_s)):
         ax2.annotate(
@@ -909,14 +910,15 @@ def plot_fig3_mechanistic_and_3b(metrics_map: Dict[str, dict]):
 
     bms_cf = ["BBH-Hard", "CLadder", "ARC-Challenge"]
     xb = np.arange(len(bms_cf))
-    w = 0.34
+    w_off = 0.17
+    w_bar = 0.31
     nat_v = [cf["by_benchmark"][b]["natural_acc"] for b in bms_cf]
     swp_v = [cf["by_benchmark"][b]["swapped_acc"] for b in bms_cf]
 
-    ax2.bar(xb - w / 2, nat_v, width=w, color=PAL["occam_r1"], edgecolor=PAL["ink"], linewidth=0.45, zorder=3, label="Natural Router")
-    ax2.bar(xb + w / 2, swp_v, width=w, color=PAL["r1_long"], edgecolor=PAL["ink"], linewidth=0.45, zorder=3, label="Swapped Router")
+    ax2.bar(xb - w_off, nat_v, width=w_bar, color=PAL["occam_r1"], edgecolor="none", linewidth=0, zorder=3, label="Natural Router")
+    ax2.bar(xb + w_off, swp_v, width=w_bar, color=PAL["r1_long"], edgecolor="none", linewidth=0, zorder=3, label="Swapped Router")
     for idx_b, (nv, sv) in enumerate(zip(nat_v, swp_v)):
-        ax2.annotate(f"{sv - nv:.1f}%", (xb[idx_b] + w / 2, sv), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=7.4, fontweight="bold", color="#000000")
+        ax2.annotate(f"{sv - nv:.1f}%", (xb[idx_b] + w_off, sv), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=7.4, fontweight="bold", color="#000000")
     ax2.set_xticks(xb)
     ax2.set_xticklabels(["BBH-Hard", "CLadder", "ARC-C"], fontsize=7.9, color="#000000")
     ax2.set_ylim(35, 96)
@@ -934,11 +936,11 @@ def plot_fig3_mechanistic_and_3b(metrics_map: Dict[str, dict]):
     xc = np.arange(len(c3_models))
     bbh_v = [metrics_map[m]["benchmark_acc"]["BBH-Hard"] for m, _ in c3_models]
     f4_v = [metrics_map[m]["framing_macro_acc"] for m, _ in c3_models]
-    ax3.bar(xc - w / 2, bbh_v, width=w, color=PAL["occam_simpo"], edgecolor=PAL["ink"], linewidth=0.45, zorder=3, label="BBH-Hard (%)")
-    ax3.bar(xc + w / 2, f4_v, width=w, color=PAL["occam_r1"], edgecolor=PAL["ink"], linewidth=0.45, zorder=3, label="Framing-4 (%)")
+    ax3.bar(xc - w_off, bbh_v, width=w_bar, color=PAL["occam_simpo"], edgecolor="none", linewidth=0, zorder=3, label="BBH-Hard (%)")
+    ax3.bar(xc + w_off, f4_v, width=w_bar, color=PAL["occam_r1"], edgecolor="none", linewidth=0, zorder=3, label="Framing-4 (%)")
     for xi, (bv, fv) in enumerate(zip(bbh_v, f4_v)):
-        ax3.annotate(f"{bv:.1f}", (xi - w / 2, bv), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=7.2, fontweight="bold", color="#000000")
-        ax3.annotate(f"{fv:.1f}", (xi + w / 2, fv), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=7.2, fontweight="bold", color="#000000")
+        ax3.annotate(f"{bv:.1f}", (xi - w_off, bv), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=7.2, fontweight="bold", color="#000000")
+        ax3.annotate(f"{fv:.1f}", (xi + w_off, fv), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=7.2, fontweight="bold", color="#000000")
     ax3.set_xticks(xc)
     ax3.set_xticklabels([l for _, l in c3_models], fontsize=7.6, color="#000000")
     ax3.set_ylim(30, max(74, max(bbh_v) + 12))
@@ -1005,11 +1007,12 @@ def plot_fig5_ablation_and_horizon(metrics_map: Dict[str, dict]):
         if k not in dw_src:
             dw_src[k] = v
     x1 = np.arange(len(dw_specs))
-    w1 = 0.35
+    w1_off = 0.175
+    w1_bar = 0.32
     id_dw = [dw_src[k]["micro_id_acc"] for k, _ in dw_specs]
     ood_dw = [dw_src[k]["macro_ood_acc"] for k, _ in dw_specs]
-    b1 = ax1.bar(x1 - w1 / 2, id_dw, width=w1, color=PAL["occam_simpo"], edgecolor="#000000", linewidth=0.45, zorder=3, label="ID Micro (%)")
-    b2 = ax1.bar(x1 + w1 / 2, ood_dw, width=w1, color=PAL["occam_r1"], edgecolor="#000000", linewidth=0.45, zorder=3, label="Zero-Shot OOD (%)")
+    b1 = ax1.bar(x1 - w1_off, id_dw, width=w1_bar, color=PAL["occam_simpo"], edgecolor="none", linewidth=0, zorder=3, label="ID Micro (%)")
+    b2 = ax1.bar(x1 + w1_off, ood_dw, width=w1_bar, color=PAL["occam_r1"], edgecolor="none", linewidth=0, zorder=3, label="Zero-Shot OOD (%)")
     for r in list(b1) + list(b2):
         h = r.get_height()
         ax1.annotate(f"{h:.1f}", (r.get_x() + r.get_width() / 2, h), xytext=(0, 2.2), textcoords="offset points", ha="center", fontsize=6.5, fontweight="bold", color="#000000")
@@ -1027,9 +1030,9 @@ def plot_fig5_ablation_and_horizon(metrics_map: Dict[str, dict]):
     c_id = [card[f"m{m}"]["micro_id_acc"] for m in ms]
     c_ood = [card[f"m{m}"]["macro_ood_acc"] for m in ms]
     c_fol = [card[f"m{m}"]["benchmark_acc"]["FOLIO"] for m in ms]
-    ax2.plot(ms, c_id, marker="o", linewidth=1.20, markersize=4.4, color=PAL["occam_simpo"], label="ID Micro (%)")
-    ax2.plot(ms, c_ood, marker="s", linewidth=1.25, markersize=4.4, color=PAL["occam_r1"], label="Zero-Shot OOD (%)")
-    ax2.plot(ms, c_fol, marker="^", linestyle="--", linewidth=1.15, markersize=4.4, color=PAL["r1_long"], label="FOLIO Logic (%)")
+    ax2.plot(ms, c_id, marker="o", linewidth=1.20, markersize=4.4, markeredgewidth=0.0, color=PAL["occam_simpo"], label="ID Micro (%)")
+    ax2.plot(ms, c_ood, marker="s", linewidth=1.25, markersize=4.4, markeredgewidth=0.0, color=PAL["occam_r1"], label="Zero-Shot OOD (%)")
+    ax2.plot(ms, c_fol, marker="^", linestyle="--", linewidth=1.15, markersize=4.4, markeredgewidth=0.0, color=PAL["r1_long"], label="FOLIO Logic (%)")
     for m_v, yi, yo, yf in zip(ms, c_id, c_ood, c_fol):
         ax2.annotate(f"{yo:.1f}", (m_v, yo), xytext=(0, 5.2), textcoords="offset points", ha="center", fontsize=6.6, fontweight="bold", color="#000000")
         ax2.annotate(f"{yi:.1f}", (m_v, yi), xytext=(0, -10.0), textcoords="offset points", ha="center", fontsize=6.5, fontweight="bold", color="#000000")
@@ -1059,7 +1062,7 @@ def plot_fig5_ablation_and_horizon(metrics_map: Dict[str, dict]):
     h_acc = [d["overall_acc"] for _, d, _ in h_specs]
     h_tok = [d["overall_tokens"] for _, d, _ in h_specs]
     h_col = [c for _, _, c in h_specs]
-    bh = ax3.bar(x3, h_acc, width=w3, color=h_col, edgecolor="#000000", linewidth=0.45, alpha=0.94, zorder=3)
+    bh = ax3.bar(x3, h_acc, width=w3, color=h_col, edgecolor="none", linewidth=0, alpha=0.95, zorder=3)
     ax3.axvline(2.5, color="#64748B", linestyle="--", linewidth=0.75, alpha=0.75)
     for bar, v in zip(bh, h_acc):
         ax3.annotate(
@@ -1079,7 +1082,7 @@ def plot_fig5_ablation_and_horizon(metrics_map: Dict[str, dict]):
     ax3_r = ax3.twinx()
     ax3_r.spines["top"].set_visible(False)
     ax3_r.spines["right"].set_linewidth(0.70)
-    ln_ht, = ax3_r.plot(x3, h_tok, color=PAL["danger"], marker="D", linewidth=1.05, markersize=3.8, linestyle="-.", zorder=4, label="Avg Tokens")
+    ln_ht, = ax3_r.plot(x3, h_tok, color=PAL["danger"], marker="D", linewidth=1.05, markersize=3.8, markeredgewidth=0.0, linestyle="-.", zorder=4, label="Avg Tokens")
     ax3_r.set_ylabel("Avg Tokens", color="#000000")
     ax3_r.tick_params(axis="y", labelcolor="#000000")
     ax3_r.set_ylim(0, 6800)
@@ -1091,7 +1094,7 @@ def plot_fig5_ablation_and_horizon(metrics_map: Dict[str, dict]):
             bbox=dict(boxstyle="round,pad=0.08", facecolor="white", edgecolor="#CBD5E1", linewidth=0.35, alpha=0.92), zorder=5,
         )
     from matplotlib.patches import Patch
-    pb3 = Patch(facecolor=PAL["occam_r1"], edgecolor="#000000", linewidth=0.45, label="Frontier Acc (%)")
+    pb3 = Patch(facecolor=PAL["occam_r1"], edgecolor="none", linewidth=0, label="Frontier Acc (%)")
     ax3.legend([pb3, ln_ht], ["Frontier Acc (%)", "Avg Tokens"], loc="upper left", frameon=True, facecolor="white", edgecolor="#94A3B8", fontsize=6.4, framealpha=0.96).get_frame().set_linewidth(0.55)
 
     save_locked_canvas(fig, "fig5_ablation_and_horizon")
