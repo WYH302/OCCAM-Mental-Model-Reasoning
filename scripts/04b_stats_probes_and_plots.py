@@ -1906,8 +1906,8 @@ def write_frontier_and_surgical_tables():
     lines6 = [
         "\\begin{table*}[t]",
         "\\centering",
-        "\\fontsize{7.3pt}{8.7pt}\\selectfont",
-        "\\renewcommand{\\arraystretch}{1.03}",
+        "\\occamtabfont",
+        "\\renewcommand{\\arraystretch}{1.04}",
         "\\setlength{\\tabcolsep}{\\occamtabsep}",
         "\\caption{\\textbf{Unified Controlled Ablations Under Strictly Locked Training Data ($N=1,570$ Seeds, \\$0 API).} \\textbf{Panel A} verifies causal component contributions (deduction slots, routing prefix, router credit weighting, and FFN-frozen Attention-LoRA). \\textbf{Panel B} sweeps zero-training decoupled attention-versus-FFN weight interpolation ($\\gamma_{\\text{attn}}, \\gamma_{\\text{ffn}}$) against uniform WiSE-FT ($\\gamma{=}0.65$) and discontinuous post-hoc layer gating. \\textbf{Panel C} isolates cognitive basis cardinality $M \\in \\{4, 8, 16\\}$ under matched $0.25\\%$ Layer-Selective LoRA and a compact 12-token router. \\textbf{Panel D} verifies that strictly on-policy iterative \\texttt{OCCAM-SimPO} reverses offline likelihood displacement while zero-training entropy-guided early exit trims Symbolic rollout tokens by $34.8\\%$. Within each panel, best values are \\textbf{bold}, second-best are \\underline{underlined}, and our primary configurations are shaded in pale teal.}",
         "\\label{tab:surgical_ablations}",

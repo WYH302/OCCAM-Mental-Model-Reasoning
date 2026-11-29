@@ -26,8 +26,8 @@ Extended chain-of-thought (Long-CoT) generation substantially helps multi-step s
 In this exploratory study, we investigate a simple question: **Can compile-time guidance from reusable cognitive primitives (mental models) be distilled into compact, zero-prompt student policies?**
 
 1. **Framing-vs-Rollout Rate-Distortion Perspective**: On *structural framing* benchmarks (`CLadder`, `BBH-Hard`, `ARC-Challenge`, `LogiQA`), paying at most 13 bits (12.82 bits) of upfront routing inside `<cog_router>` prunes redundant search branches and lowers downstream token conditional entropy (`-74.4%` in our 250-trajectory probe). Conversely, multi-step competition algebra (`MATH-500`) exhibits an expected rate-distortion trade-off when step budgets are tightly compressed.
-2. **Pure Local Self-Distillation (`OCCAM-2K`)**: Using `Qwen2.5-7B-Instruct` locally with deterministic `SymPy` and logic verification (`0.00%` SHA-256 and 13-gram train-test overlap across `4,526` official test problems), we curate `1,570` verified structured preference pairs (`232.7` chosen tokens vs. `544.1` unstructured tokens) alongside `1,345` matched-source Long-CoT controls.
-3. **Router-Weighted Alignment (`OCCAM-SimPO`) & Memory-Efficient LoRA**: Because `<cog_router>` occupies only ~14% of sequence tokens, upweighting router tokens (`alpha_router > 1`) mitigates prefix gradient dilution on unseen out-of-distribution tasks, while 256-token activation-checkpointed `lm_head` slicing keeps `bf16` SimPO training comfortably within a single `24 GB` GPU (`7.51 GB` peak VRAM on `3B`, `16.78 GB` on `7B`).
+2. **Pure Local Self-Distillation (`OCCAM-2K`)**: Using `Qwen2.5-7B-Instruct` locally with deterministic `SymPy` and logic verification (`0.00%` SHA-256 and 13-gram train-test overlap across all `4,794` official test problems), we curate `1,570` verified structured preference pairs (`232.7` chosen tokens vs. `544.1` unstructured tokens) alongside `1,345` matched-source Long-CoT controls.
+3. **Router-Weighted Alignment (`OCCAM-SimPO`) & Memory-Efficient LoRA**: Because `<cog_router>` occupies only `~6%–14%` of sequence tokens, upweighting router tokens (`alpha_router > 1`) mitigates prefix gradient dilution on unseen out-of-distribution tasks, while 256-token activation-checkpointed `lm_head` slicing keeps `bf16` SimPO training comfortably within a single `24 GB` GPU (`7.51 GB` peak VRAM on `3B`, `16.71–18.08 GB` on `7B/8B`).
 
 <p align="center">
   <img src="assets/fig1_dichotomy_overview.png" width="100%" alt="Structural Framing vs Rollout Profile"/>
@@ -35,7 +35,7 @@ In this exploratory study, we investigate a simple question: **Can compile-time 
 
 ### Summary of Empirical Findings (`N = 4,794` Official Test Items: 8 Core + 3 Frontier Hard)
 
-All evaluations were conducted locally on one `RTX 3090 (24 GB)` GPU under unified `SymPy` + `math_verify` grading (`0.00%` 13-gram train–test overlap, strictly locked `N = 1,570` `OCCAM-2K` seeds, `$0` commercial API). For adaptive configurations, Phase-1 routing and Phase-2 execution tokens/latency are strictly summed.
+All evaluations were conducted locally on one `RTX 3090 (24 GB)` GPU under unified `SymPy` + `math_verify` grading (`0.00%` 13-gram train–test overlap, strictly locked `N = 1,570` `OCCAM-2K` seeds, `$0` commercial API). For adaptive configurations, Phase-1 routing and Phase-2 execution tokens/latency are strictly summed. Two-model `15.24B` combined-resident configurations (`Ext-RouteLLM-7B` and `OCCAM-Router-7B/+`) activate `7.62B` parameters per query and report summed active routing and execution latency across the two engines (excluding cold single-GPU swap overhead), whereas single-engine `7B`/`8B` models (`OCCAM-Qwen-7B DecWiSE`, `OCCAM-Qwen3-8B`) run strictly resident on one `24 GB` GPU.
 
 #### Core 8-Benchmark Suite (`N = 4,526` Items Across `Qwen2.5`, `DeepSeek-R1-Distill`, and `Qwen3-8B`)
 
