@@ -25,7 +25,7 @@ Extended chain-of-thought (Long-CoT) generation substantially helps multi-step s
 
 In this exploratory study, we investigate a simple question: **Can compile-time guidance from reusable cognitive primitives (mental models) be distilled into compact, zero-prompt student policies?**
 
-1. **Framing-vs-Rollout Rate-Distortion Perspective**: On *structural framing* benchmarks (`CLadder`, `BBH-Hard`, `ARC-Challenge`, `LogiQA`), paying fewer than 12 bits of upfront routing inside `<cog_router>` prunes redundant search branches and lowers downstream token conditional entropy (`-74.4%` in our 250-trajectory probe). Conversely, multi-step competition algebra (`MATH-500`) exhibits an expected rate-distortion trade-off when step budgets are tightly compressed.
+1. **Framing-vs-Rollout Rate-Distortion Perspective**: On *structural framing* benchmarks (`CLadder`, `BBH-Hard`, `ARC-Challenge`, `LogiQA`), paying at most 13 bits (12.82 bits) of upfront routing inside `<cog_router>` prunes redundant search branches and lowers downstream token conditional entropy (`-74.4%` in our 250-trajectory probe). Conversely, multi-step competition algebra (`MATH-500`) exhibits an expected rate-distortion trade-off when step budgets are tightly compressed.
 2. **Pure Local Self-Distillation (`OCCAM-2K`)**: Using `Qwen2.5-7B-Instruct` locally with deterministic `SymPy` and logic verification (`0.00%` SHA-256 and 13-gram train-test overlap across `4,526` official test problems), we curate `1,570` verified structured preference pairs (`232.7` chosen tokens vs. `544.1` unstructured tokens) alongside `1,345` matched-source Long-CoT controls.
 3. **Router-Weighted Alignment (`OCCAM-SimPO`) & Memory-Efficient LoRA**: Because `<cog_router>` occupies only ~14% of sequence tokens, upweighting router tokens (`alpha_router > 1`) mitigates prefix gradient dilution on unseen out-of-distribution tasks, while 256-token activation-checkpointed `lm_head` slicing keeps `bf16` SimPO training comfortably within a single `24 GB` GPU (`7.51 GB` peak VRAM on `3B`, `16.78 GB` on `7B`).
 
@@ -39,24 +39,24 @@ All evaluations were conducted locally on one `RTX 3090 (24 GB)` GPU under unifi
 
 #### Core 8-Benchmark Suite (`N = 4,526` Items Across `Qwen2.5`, `DeepSeek-R1-Distill`, and `Qwen3-8B`)
 
-| Model / Paradigm | Framing-4 (`N=2,723`) | ID Overall (`N=3,223`) | MATH-500 (`N=500`) | OOD Macro (`N=1,303`) | All-8 Micro (`N=4,526`) | Avg ID Tokens | Dynamic `bf16` KV |
+| Model / Paradigm | Framing-4 (`N=2,723`) | ID Overall (`N=3,223`) | MATH-500 (`N=500`) | OOD Macro (`N=1,303`) | All-8 Micro (`N=4,526`) | Avg ID Tokens | Decode `bf16` KV |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `Qwen2.5-3B-Instruct` (Zero-Shot CoT) | 52.95% | 59.88% | 65.0% | 70.20% | 64.74% | 360.3 | 12.7 MB |
-| **`OCCAM-3B-Adaptive` (3-Seed Mean ± Std)** | 57.20±0.08% | **62.68±0.14%** | 62.7% | 68.97% | **66.40±0.16%** | 304.1±2.1 | **10.7 MB** |
-| `Sketch-of-Thought` (EMNLP '25, 7B) | 58.75% | 62.64% | 46.0% | 48.68% | 59.46% | **33.3** | **1.8 MB** |
-| `TokenSkip-50 SFT` (EMNLP '25, 7B) | 62.90% | 68.94% | 69.8% | 70.41% | 71.48% | 428.5 | 23.4 MB |
-| `R1-AdaptThink Gate` (EMNLP '25, 7B) | 49.60% | 58.61% | 87.2% | 63.39% | 63.57% | 659.6 | 36.1 MB |
-| `DeepSeek-R1-Distill-Qwen-7B` (8k CoT) | 64.99% | 70.56% | **87.6%** | 76.29% | 74.04% | 1,457.8 | 79.7 MB |
-| `Qwen2.5-7B-Instruct` (Zero-Shot CoT) | 65.48% | 71.86% | 74.6% | 76.83% | 75.06% | 329.3 | 18.0 MB |
-| `Qwen2.5-7B-Instruct` (`SC maj@4`) | 66.77% | 73.22% | 76.2% | 76.72% | 76.27% | 1,307.6 | 71.5 MB |
-| `Ext-RouteLLM-7B` (ICLR '25, OCCAM-Tax.) | 68.47% | 75.55% | **87.6%** | 78.74% | **78.08%** | 795.0 | 43.5 MB |
-| `Qwen3-8B` (Native `/no_think`, 8.19B) | 61.07% | 68.57% | 73.0% | 66.45% | 70.24% | 381.3 | 53.6 MB |
-| `Qwen3-8B` (Native `/think`, 6k, 8.19B) | **69.45%** | 73.84% | 65.2% | **79.79%** | 77.02% | 2,032.8 | 285.9 MB |
-| **`Qwen3-8B + 4K Prefill Gate` (Ours)** | 66.04% | 70.52% | 65.2% | 77.74% | 74.24% | 1,155.0 (`-43.2%`) | 162.4 MB |
-| **`OCCAM-Qwen-7B (DecWiSE Direct)`** *(Single 7B)* | 66.38% | **72.11%** *(> Base-7B)* | 72.0% | 67.74% | 71.50% | **179.9** (`-87.7%`) | **9.8 MB** |
-| **`OCCAM-Router-7B` (Native `<cog_router>`)** | 67.90% | 74.84% | 87.4% | 72.62% | 76.38% | 699.1 (`-52.0%`) | 38.2 MB |
-| **`OCCAM-Router-7B+ (DecWiSE-OOD, 0.90/0.10)`** | 67.98% | 75.21% | **87.6%** | 77.88% | **77.64%** | 686.2 (`-52.9%`) | 37.5 MB |
-| **`OCCAM-Router-7B+ (DecWiSE, 1.00/0.25)`** | **68.93%** | **75.89%** (`#1`, `+2.05%` vs Qwen3) | **87.6%** | 76.64% | **77.62%** | **664.8** (`-54.4%` vs R1, `3.06x` vs Qwen3) | **36.4 MB** (`7.86x` vs Qwen3) |
+| `Qwen2.5-3B-Instruct` (Zero-Shot CoT) | 52.95% | 59.88% | 65.0% | 70.20% | 64.74% | 360.3 | 12.7 MiB |
+| **`OCCAM-3B-Adaptive` (3-Seed Mean ± Std)** | 57.20±0.08% | **62.68±0.14%** | 62.7% | 68.97% | **66.40±0.16%** | 304.1±2.1 | **10.7 MiB** |
+| `Sketch-of-Thought` (EMNLP '25, 7B) | 58.75% | 62.64% | 46.0% | 48.68% | 59.46% | **33.3** | **1.8 MiB** |
+| `TokenSkip-50 SFT` (EMNLP '25, 7B) | 62.90% | 68.94% | 69.8% | 70.41% | 71.48% | 428.5 | 23.4 MiB |
+| `R1-AdaptThink Gate` (EMNLP '25, 7B) | 49.60% | 58.61% | 87.2% | 63.39% | 63.57% | 659.6 | 36.1 MiB |
+| `DeepSeek-R1-Distill-Qwen-7B` (8k CoT) | 64.99% | 70.56% | **87.6%** | 76.29% | 74.04% | 1,457.8 | 79.7 MiB |
+| `Qwen2.5-7B-Instruct` (Zero-Shot CoT) | 65.48% | 71.86% | 74.6% | 76.83% | 75.06% | 329.3 | 18.0 MiB |
+| `Qwen2.5-7B-Instruct` (`SC maj@4`) | 66.77% | 73.22% | 76.2% | 76.72% | 76.27% | 1,307.6 | 71.5 MiB |
+| `Ext-RouteLLM-7B` (ICLR '25, OCCAM-Tax.) | 68.47% | 75.55% | **87.6%** | 78.74% | **78.08%** | 795.0 | 43.5 MiB |
+| `Qwen3-8B` (Native `/no_think`, 8.19B) | 61.07% | 68.57% | 73.0% | 66.45% | 70.24% | 381.3 | 53.6 MiB |
+| `Qwen3-8B` (Native `/think`, 6k, 8.19B) | **69.45%** | 73.84% | 65.2% | **79.79%** | 77.02% | 2,032.8 | 285.9 MiB |
+| **`Qwen3-8B + 4K Prefill Gate` (Ours)** | 66.04% | 70.52% | 65.2% | 77.74% | 74.24% | 1,155.0 (`-43.2%`) | 162.4 MiB |
+| **`OCCAM-Qwen-7B (DecWiSE Direct)`** *(Single 7B)* | 66.38% | **72.11%** *(> Base-7B)* | 72.0% | 67.74% | 71.50% | **179.9** (`-87.7%`) | **9.8 MiB** |
+| **`OCCAM-Router-7B` (Native `<cog_router>`)** | 67.90% | 74.84% | 87.4% | 72.62% | 76.38% | 699.1 (`-52.0%`) | 38.2 MiB |
+| **`OCCAM-Router-7B+ (DecWiSE-OOD, 0.90/0.10)`** | 67.98% | 75.21% | **87.6%** | 77.88% | **77.64%** | 686.2 (`-52.9%`) | 37.5 MiB |
+| **`OCCAM-Router-7B+ (DecWiSE, 1.00/0.25)`** | **68.93%** | **75.89%** (`#1`, `+2.05%` vs Qwen3) | **87.6%** | 76.64% | **77.62%** | **664.8** (`-54.4%` vs R1, `3.06x` vs Qwen3) | **36.4 MiB** (`7.86x` vs Qwen3) |
 
 #### Unseen Frontier Olympiad & PhD-Science Suite (`N = 268`: `AIME-2024`, `AMC-2023`, `GPQA-Diamond`, `0.00%` Overlap)
 
@@ -91,7 +91,7 @@ All evaluations were conducted locally on one `RTX 3090 (24 GB)` GPU under unifi
 Building and verifying all 74 core + 16 frontier configurations (`339,212` trajectories, `37` LoRA adapters) on a single `24 GB` RTX 3090 surfaced several practical failure modes that rarely appear in polished papers:
 
 1. **Bit-Aligning Native Thinking Templates Matters More Than Expected**: When adapting `DeepSeek-R1-Distill-Qwen-7B`, our first SFT run trained targets outside its native `<think>...</think>` boundary and collapsed accuracy by `-13.2%`. Aligning `<cog_router>` and `<cog_trace>` strictly inside the backbone's pre-existing `<think>` header resolved the format clash immediately.
-2. **Why Reference-Free SimPO Peaks Early (`K=25` vs. `K=99`)**: Standard SimPO averages log-probabilities uniformly across all tokens, diluting gradients on the short (~14% length) `<cog_router>` prefix (`1:6` dilution). Upweighting router tokens (`alpha_r > 1`) recovered up to `+2.93%` unseen OOD accuracy, while sweeping training steps revealed that pushing past `K=25` triggers likelihood displacement on out-of-distribution suites.
+2. **Why Reference-Free SimPO Peaks Early (`K=25` vs. `K=99`)**: Standard SimPO averages log-probabilities uniformly across all tokens, concentrating over 85% of sequence reward mass on downstream body tokens relative to the short (`~6%–14%`) `<cog_router>` prefix. Upweighting router tokens (`alpha_r > 1`) recovered up to `+2.93%` unseen OOD accuracy, while sweeping training steps revealed that pushing past `K=25` triggers likelihood displacement on out-of-distribution suites.
 3. **Diagnosing FFN Factual Drift on `StrategyQA` (`0.13%` Attention-LoRA → Zero-Cost WiSE-FT)**: Full-MLP LoRA (`0.53%` params) pushed `LogiQA` to `#1` (`57.1%`) but nudged zero-shot `StrategyQA` down (`67.3% → 56.3%`). Mixing `380` replay traces only partially helped and weakened `MATH` routing (`99.0% → 74.2%`). Freezing all FFN layers (`q,k,v,o_proj` only, `0.13%` params) immediately restored `+4.3%` on `StrategyQA`, empirically confirming Geva et al.'s key-value FFN memory hypothesis. Combining weight-space interpolation (`WiSE-FT`, `γ=0.65`) with a `3.5K`-parameter prefill linear head then unified both regimes with `0` extra GPU training seconds (`90.8%` ARC-C, `76.4%` FOLIO, `75.10%` OOD, `77.33%` All-8).
 4. **Fitting `152,064`-Vocab `bf16` SimPO on One `24 GB` Card**: Materializing full `[B, L, 152064]` logit tensors OOMs a `24 GB` GPU during paired preference optimization. Computing cross-entropy over `lm_head` in `256`-token activation-checkpointed slices cut peak SimPO VRAM to `7.51 GB` (`3B`) and `16.71–16.78 GB` (`7B/8B`) with zero mathematical approximation.
 5. **Decoupled WiSE-FT (`DecWiSE`) & On-Policy Iterative `OCCAM-SimPO` (`N=1,570` Strictly Locked)**: Keeping attention adaptation at `1.00` while smoothly attenuating FFN weights to `0.25` (or `0.10`) with zero extra training lifted `OCCAM-Router-7B+` to `75.89%` ID (`#1`, beating 8.19B `Qwen3-8B /think` by `+2.05%`, `p=0.022`, at `3.06x` fewer tokens), `68.93%` Framing-4, and `77.64%` All-8 (`77.88%` OOD), while single-backbone `OCCAM-Qwen-7B (DecWiSE)` beat unmodified `Base-7B` (`72.11%` ID in `179.9t`, `+3.36%` across `AIME24/AMC23/GPQA-D`). Simultaneously, switching `OCCAM-SimPO` to strictly **on-policy pairs** (`eta_nll=0.60–0.65`) paired with `0.25%–0.28%` **Layer-Selective LoRA** reversed offline likelihood displacement across both `DeepSeek-R1-7B` and `Qwen3-8B` (hitting study-wide `#1 33.84%` on `GPQA-Diamond` and `36.19%` Frontier Hard at `4.70x` fewer tokens than `Qwen3-8B /think`)!
@@ -101,12 +101,12 @@ Building and verifying all 74 core + 16 frontier configurations (`339,212` traje
 
 ## 中文简介
 
-本项目开源了 **OCCAM**（基于结构化心智模型对齐的认知推理压缩）的实验代码、评测脚本与 **OCCAM-2K** 数据集。我们希望在**单张消费级显卡（24 GB 显存，零商业大模型 API 依赖，严格锁定 `N=1,570` 种子不暴力扩数据）**条件下，踏实探讨如何将有明确数学/诺奖/图灵奖理论与脑科学机制背书的 16 个正交思维原语内化到 `3B`–`8B` 开源模型（涵盖 `Qwen2.5`、`DeepSeek-R1-Distill` 与新一代混合思考模型 `Qwen3-8B`）中，实现结构建构任务与符号展开任务的自适应路由与高效压缩。
+本项目开源了 **OCCAM**（基于结构化心智模型对齐的认知推理压缩）的实验代码、评测脚本与 **OCCAM-2K** 数据集。我们希望在**单张消费级显卡（24 GB 显存，零商业大模型 API 依赖，严格锁定 `N=1,570` 种子不暴力扩数据）**条件下，踏实探讨如何将有明确信息论、因果推理、运筹优化与认知科学抽象启发的 16 个正交思维原语内化到 `3B`–`8B` 开源模型（涵盖 `Qwen2.5`、`DeepSeek-R1-Distill` 与新一代混合思考模型 `Qwen3-8B`）中，实现结构建构任务与符号展开任务的自适应路由与高效压缩。
 
 ### 主要工作与实测观察
 
 1. **区分“结构建构型任务”与“符号展开型任务”的率失真边界与跨代验证（4,794 题，含 AIME24/AMC23/GPQA-Diamond）**：
-   - 在因果推断（`CLadder`）、演绎逻辑（`LogiQA`）、复合推理（`BBH-Hard`）与科学推理（`ARC-Challenge`）等结构建构任务上，通过 `<cog_router>` 付出不到 12 比特的前置结构选择代价，即可显著裁剪后续无效搜索分支（下游 Token 条件香农熵下降 `74.4%`）。
+   - 在因果推断（`CLadder`）、演绎逻辑（`LogiQA`）、复合推理（`BBH-Hard`）与科学推理（`ARC-Challenge`）等结构建构任务上，通过 `<cog_router>` 付出不超过 13 比特（12.82 比特）的前置结构选择代价，即可显著裁剪后续无效搜索分支（下游 Token 条件香农熵下降 `74.4%`）。
    - **零增训解耦权重插值 `DecWiSE`（注意力 `1.00` / FFN `0.25`）** 将 7B 激活参数旗舰 `OCCAM-Router-7B+ (DecWiSE)` 推升至 **`75.89%` 分布内总准确率（全榜第一）**、**`68.93%` 结构建构均分** 与 **`77.62%`–`77.64%` 八基准总准确率**（`DecWiSE-OOD` 零样本 OOD 达 **`77.88%`**），显著超越 8k `DeepSeek-R1-7B`（`+5.33%`，`p<1e-8`）、EMNLP '25 `Sketch-of-Thought`（`+13.25%`，`p<1e-55`）、`TokenSkip-50`、`R1-AdaptThink`，并跨代击败更新更大的 8.19B `Qwen3-8B (/think)`（`+2.05%`，`p=0.022`，Token 压缩 `3.06×`，KV-Cache 缩小 `7.86×`）！
    - **真正单骨干单引擎突破**：单骨干 `OCCAM-Qwen-7B (DecWiSE)` 仅用 **`179.9` tokens**（比 R1 短 `8.1×`）即超越原版 `Base-7B`（`72.11% vs 71.86%`），并在全部 3 个前沿高难榜（`AIME-2024`、`AMC-2023`、`GPQA-Diamond`）全面击败 `Base-7B`（`+3.36%`）；新一代单骨干 `OCCAM-Qwen3-8B On-Policy SimPO`（仅 `0.28%` 层选择 LoRA）更斩获全研究最高 **`GPQA-Diamond 33.84%`**，前沿三榜总分 **`36.19%`** 超越原生 `Qwen3-8B (/think)` `+5.22%` 且 Token 短 **`4.70×`**！
 2. **纯本地自蒸馏与严格去污的数据集 `OCCAM-2K`**：

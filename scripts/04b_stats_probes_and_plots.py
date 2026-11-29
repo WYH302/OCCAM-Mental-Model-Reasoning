@@ -29,21 +29,23 @@ plt.rcParams.update({
     "ps.fonttype": 42,
     "font.family": "sans-serif",
     "font.sans-serif": ["Arial", "DejaVu Sans", "Liberation Sans"],
-    "font.size": 9.2,
+    "font.size": 9.0,
     "text.color": "#000000",
     "axes.labelcolor": "#000000",
     "axes.titlecolor": "#000000",
-    "axes.labelsize": 9.6,
-    "axes.titlesize": 10.4,
+    "axes.labelsize": 9.3,
+    "axes.titlesize": 10.2,
     "axes.titleweight": "bold",
     "axes.edgecolor": "#000000",
-    "axes.linewidth": 0.85,
-    "legend.fontsize": 7.8,
+    "axes.linewidth": 0.70,
+    "xtick.major.width": 0.65,
+    "ytick.major.width": 0.65,
+    "legend.fontsize": 7.6,
     "legend.labelcolor": "#000000",
     "xtick.color": "#000000",
     "ytick.color": "#000000",
-    "xtick.labelsize": 8.2,
-    "ytick.labelsize": 8.2,
+    "xtick.labelsize": 8.1,
+    "ytick.labelsize": 8.1,
     "axes.spines.top": False,
     "axes.spines.right": False,
     "figure.constrained_layout.use": True,
@@ -51,20 +53,20 @@ plt.rcParams.update({
     "figure.constrained_layout.w_pad": 0.06,
 })
 
-# Unified Colorblind-Safe Okabe-Ito Academic Palette (IEEE Transactions Standard; Pure Black Ink)
+# Restrained Nature / IEEE Transactions Academic Palette (3 Muted Accents + Neutral Slates; ZERO Rainbow / Neon)
 PAL = {
-    "occam_r1": "#009E73",      # Okabe-Ito Bluish Green (OCCAM-Router-7B+ Flagship)
-    "occam_sft": "#007A5A",     # Deeper Okabe-Ito Teal (OCCAM-Router-7B Native / Natural)
-    "occam_simpo": "#0072B2",   # Okabe-Ito Ocean Blue (Single-Backbone OCCAM-7B)
-    "occam_3b": "#56B4E9",      # Okabe-Ito Sky Blue (OCCAM-3B)
-    "r1_long": "#E69F00",       # Okabe-Ito Warm Amber (DeepSeek-R1 8k / Long-CoT)
-    "danger": "#D55E00",        # Okabe-Ito Vermilion (Overthinking / Truncation / Token Cost / Swap Drop)
-    "scaffold": "#CC79A7",      # Okabe-Ito Muted Rose-Purple (SoT / CoD / TokenSkip / RAG)
-    "ablation": "#7F6A93",      # Muted Morandi Slate-Violet (Diagnostic Ablations)
-    "base_dark": "#4B5563",     # Academic Charcoal-Slate (Qwen2.5-7B / Qwen3-8B)
-    "base_light": "#9CA3AF",    # Soft Neutral Gray (Secondary Baselines)
-    "zoom_red": "#B91C1C",      # Restrained Academic Crimson (Red-Box Zoom-In Insets Only)
-    "grid": "#CBD5E1",          # Soft Slate Grid
+    "occam_r1": "#1F6F6D",      # Deep Muted Academic Teal (OCCAM Flagship / Routed)
+    "occam_sft": "#2D5E6B",     # Deeper Slate-Teal (OCCAM Native / Qwen3 Variant)
+    "occam_simpo": "#4A77A8",   # Muted Steel Blue (OCCAM Single-Engine / Secondary Metric)
+    "occam_3b": "#7EA3C4",      # Soft Pale Steel Blue (OCCAM-3B / UniWiSE)
+    "r1_long": "#C49047",       # Warm Muted Sand-Ochre (DeepSeek-R1 8k / Long-CoT)
+    "danger": "#9A6744",        # Muted Warm Sienna (Token Cost / Counterfactual Drop; NO neon orange)
+    "scaffold": "#9AA5B1",      # Calm Medium Slate Gray (SoT / CoD / TokenSkip / RAG; NO loud pink)
+    "ablation": "#7B8794",      # Neutral Mid-Slate Gray (Diagnostic Baselines)
+    "base_dark": "#475569",     # Academic Dark Slate (Qwen2.5-7B / Qwen3-8B)
+    "base_light": "#C5CED8",    # Soft Pale Slate Gray (Secondary / Older Baselines)
+    "zoom_red": "#A61C1C",      # Restrained Academic Crimson (Red-Box Zoom-In Frames ONLY; never #FF0000)
+    "grid": "#D8DEE6",          # Subtle Whisper Grid
     "ink": "#000000",           # Pure Black Typography Everywhere
 }
 
@@ -93,7 +95,7 @@ MODEL_DISPLAY = {
     "BoT-Retrieval-7B": ("Buffer of Thoughts RAG (7B, Top-2)", "G2_Scaffold"),
     "LIMO-LongCoT-SFT-7B": ("LIMO Long-CoT SFT (COLM '25)", "G3_LongCoT"),
     "TokenSkip-50-SFT-7B": ("TokenSkip-50 Surprisal SFT (EMNLP '25)", "G3_LongCoT"),
-    "R1-NoThink-7B": ("R1-NoThink Empty Bypass (NeurIPS '25)", "G3_LongCoT"),
+    "R1-NoThink-7B": ("R1-NoThink Empty Bypass ('25)", "G3_LongCoT"),
     "R1-AdaptThink-Gated-7B": ("R1-AdaptThink Binary Gate (EMNLP '25)", "G3_LongCoT"),
     "R1-Budget200-7B": ("DeepSeek-R1-Distill-7B (Budget 200t)", "G3_LongCoT"),
     "R1-Distill-7B": ("DeepSeek-R1-Distill-Qwen-7B (8k)", "G3_LongCoT"),
@@ -151,7 +153,7 @@ MODEL_LATEX_LABEL = {
     "BoT-Retrieval-7B": "Buffer of Thoughts RAG (7B)",
     "LIMO-LongCoT-SFT-7B": "LIMO Long-CoT SFT (COLM '25)",
     "TokenSkip-50-SFT-7B": "TokenSkip-50 SFT (EMNLP '25)",
-    "R1-NoThink-7B": "R1-NoThink Bypass (NeurIPS '25)",
+    "R1-NoThink-7B": "R1-NoThink Bypass ('25)~\\cite{ma2025nothinking}",
     "R1-AdaptThink-Gated-7B": "R1-AdaptThink Gate (EMNLP '25)",
     "R1-Budget200-7B": "DeepSeek-R1-7B (Budget 200t)",
     "R1-Distill-7B": "DeepSeek-R1-Distill-7B (8k)",
@@ -479,10 +481,10 @@ def plot_fig1_dichotomy(metrics_map: Dict[str, dict]):
     tok_vals = [metrics_map[m]["avg_tokens_id"] for m, _ in present]
 
     col_lookup = {
-        "R1-NoThink-7B": PAL["danger"],
-        "SoT-EMNLP25-7B": PAL["scaffold"],
-        "R1-AdaptThink-Gated-7B": "#E07A5F",
-        "TokenSkip-50-SFT-7B": "#B56594",
+        "R1-NoThink-7B": PAL["base_light"],
+        "SoT-EMNLP25-7B": "#B6C0CC",
+        "R1-AdaptThink-Gated-7B": PAL["scaffold"],
+        "TokenSkip-50-SFT-7B": PAL["ablation"],
         "R1-Distill-7B": PAL["r1_long"],
         "Qwen3-8B-Think": PAL["base_dark"],
         "OCCAM-Qwen-7B-DecWiSE-a100-f25-Direct": PAL["occam_simpo"],
@@ -492,29 +494,30 @@ def plot_fig1_dichotomy(metrics_map: Dict[str, dict]):
 
     bars = ax1.bar(
         x, f_vals, width=w, color=bar_colors,
-        edgecolor=PAL["ink"], linewidth=0.55, alpha=0.92, zorder=3,
+        edgecolor=PAL["ink"], linewidth=0.45, alpha=0.94, zorder=3,
     )
     for b, v in zip(bars, f_vals):
         ax1.annotate(
             f"{v:.1f}%", (b.get_x() + b.get_width() / 2, v),
             xytext=(0, 3), textcoords="offset points",
-            ha="center", fontsize=7.1, fontweight="bold", color=PAL["ink"],
-            bbox=dict(boxstyle="round,pad=0.08", facecolor="white", edgecolor="none", alpha=0.84),
+            ha="center", fontsize=7.0, fontweight="bold", color=PAL["ink"],
+            bbox=dict(boxstyle="round,pad=0.06", facecolor="white", edgecolor="none", alpha=0.86),
             zorder=6,
         )
 
     ax1.set_xticks(x)
-    ax1.set_xticklabels([l for _, l in present], fontsize=6.8, color="#000000")
+    ax1.set_xticklabels([l for _, l in present], fontsize=6.9, color="#000000")
     ax1.set_ylim(34, 86.0)
     ax1.set_ylabel("Framing-4 Macro Accuracy (%)", color="#000000")
     ax1.set_title("(a) Framing Accuracy vs. 2025 Baselines & Qwen3-8B", loc="center", fontweight="bold", color="#000000")
-    ax1.grid(axis="y", linestyle="--", color=PAL["grid"], alpha=0.55, zorder=0)
+    ax1.grid(axis="y", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
 
     ax1_r = ax1.twinx()
     ax1_r.spines["top"].set_visible(False)
+    ax1_r.spines["right"].set_linewidth(0.70)
     ln_tok, = ax1_r.plot(
-        x, tok_vals, color=PAL["danger"], marker="D", linewidth=1.60,
-        markersize=4.5, linestyle="-.", zorder=4, label="Avg Output Tokens"
+        x, tok_vals, color=PAL["danger"], marker="D", linewidth=1.10,
+        markersize=3.8, linestyle="-.", zorder=4, label="Avg Output Tokens"
     )
     ax1_r.set_ylabel("Avg Output Length (Tokens)", color="#000000")
     ax1_r.tick_params(axis="y", labelcolor="#000000")
@@ -522,20 +525,20 @@ def plot_fig1_dichotomy(metrics_map: Dict[str, dict]):
     for xi, (fv, tv) in enumerate(zip(f_vals, tok_vals)):
         bar_norm = (fv - 34.0) / (ax1.get_ylim()[1] - 34.0)
         tok_norm = tv / ax1_r.get_ylim()[1]
-        dy_pt = 8 if (tok_norm >= bar_norm + 0.08 or tok_norm < bar_norm - 0.16) else -14
+        dy_pt = 8 if (tok_norm >= bar_norm + 0.08 or tok_norm < bar_norm - 0.16) else -13
         ax1_r.annotate(
             f"{tv:.0f}t", (xi, tv), textcoords="offset points", xytext=(0, dy_pt),
-            ha="center", fontsize=6.7, color="#000000", fontweight="bold",
-            bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor="#CBD5E1", linewidth=0.45, alpha=0.92),
+            ha="center", fontsize=6.5, color="#000000", fontweight="bold",
+            bbox=dict(boxstyle="round,pad=0.10", facecolor="white", edgecolor="#CBD5E1", linewidth=0.35, alpha=0.92),
             zorder=5,
         )
 
     from matplotlib.patches import Patch
-    proxy_bar = Patch(facecolor=PAL["occam_r1"], edgecolor="#000000", linewidth=0.55, label="Framing-4 Macro Acc (%)")
+    proxy_bar = Patch(facecolor=PAL["occam_r1"], edgecolor="#000000", linewidth=0.45, label="Framing-4 Macro Acc (%)")
     ax1.legend([proxy_bar, ln_tok], ["Framing-4 Macro Acc (%)", "Avg Output Tokens"],
-               loc="upper left", frameon=True, facecolor="white", edgecolor="#94A3B8", framealpha=0.96, fontsize=7.0)
+               loc="upper left", frameon=True, facecolor="white", edgecolor="#94A3B8", framealpha=0.96, fontsize=6.9).get_frame().set_linewidth(0.55)
 
-    # Panel (b): Per-Benchmark Comparison Across Reasoning Regimes (Legend moved to top-left open space, ZERO bar occlusion!)
+    # Panel (b): Per-Benchmark Comparison Across Reasoning Regimes (Restrained 4-Hue Palette, Ours Rightmost)
     bms = ["CLadder", "LogiQA", "BBH-Hard", "ARC-Challenge", "MATH-500"]
     bm_lbls = ["CLadder\n(Causal)", "LogiQA\n(Deductive)", "BBH-Hard\n(Comp.)", "ARC-C\n(Science)", "MATH-500\n(Algebra)"]
     xb = np.arange(len(bms))
@@ -550,36 +553,34 @@ def plot_fig1_dichotomy(metrics_map: Dict[str, dict]):
     v_q3 = [metrics_map[m_q3]["benchmark_acc"][b] for b in bms]
     v_occ = [metrics_map[m_occ]["benchmark_acc"][b] for b in bms]
 
-    ax2.bar(xb - 1.5 * wb, v_sot, width=wb, color=PAL["scaffold"], edgecolor="#000000", linewidth=0.5, zorder=3,
+    ax2.bar(xb - 1.5 * wb, v_sot, width=wb, color=PAL["base_light"], edgecolor="#000000", linewidth=0.45, zorder=3,
             label="SoT ('25)")
-    ax2.bar(xb - 0.5 * wb, v_r1, width=wb, color=PAL["r1_long"], edgecolor="#000000", linewidth=0.5, zorder=3,
+    ax2.bar(xb - 0.5 * wb, v_r1, width=wb, color=PAL["r1_long"], edgecolor="#000000", linewidth=0.45, zorder=3,
             label="DeepSeek-R1-7B")
-    ax2.bar(xb + 0.5 * wb, v_q3, width=wb, color=PAL["base_dark"], edgecolor="#000000", linewidth=0.5, zorder=3,
+    ax2.bar(xb + 0.5 * wb, v_q3, width=wb, color=PAL["base_dark"], edgecolor="#000000", linewidth=0.45, zorder=3,
             label="Qwen3-8B /think")
-    ax2.bar(xb + 1.5 * wb, v_occ, width=wb, color=PAL["occam_r1"], edgecolor="#000000", linewidth=0.5, zorder=3,
+    ax2.bar(xb + 1.5 * wb, v_occ, width=wb, color=PAL["occam_r1"], edgecolor="#000000", linewidth=0.45, zorder=3,
             label="OCCAM-Rtr+ (Ours)")
 
-    ax2.axvline(3.52, color=PAL["zoom_red"], linestyle="--", linewidth=1.15, alpha=0.85)
-    ax2.axvspan(-0.5, 3.52, color="#F0F9FF", alpha=0.55, zorder=0)
-    ax2.text(1.5, 110.0, "Structural Framing Regime", ha="center", fontsize=7.8, color="#000000", fontweight="bold")
-    ax2.text(4.02, 106.5, "Symbolic\nRollout", ha="center", fontsize=7.5, color="#000000", fontweight="bold")
+    ax2.axvline(3.52, color="#475569", linestyle="--", linewidth=0.90, alpha=0.80)
+    ax2.axvspan(-0.5, 3.52, color="#F1F5F9", alpha=0.60, zorder=0)
+    ax2.text(1.5, 110.0, "Structural Framing Regime", ha="center", fontsize=7.6, color="#000000", fontweight="bold")
+    ax2.text(4.02, 106.5, "Symbolic\nRollout", ha="center", fontsize=7.3, color="#000000", fontweight="bold")
 
     ax2.set_xticks(xb)
-    ax2.set_xticklabels(bm_lbls, fontsize=7.8, color="#000000")
+    ax2.set_xticklabels(bm_lbls, fontsize=7.6, color="#000000")
     ax2.set_ylim(32, 118)
     ax2.set_ylabel("Benchmark Accuracy (%)", color="#000000")
     ax2.set_title("(b) Per-Benchmark Accuracy Across Reasoning Regimes", loc="center", fontweight="bold", color="#000000")
-    ax2.grid(axis="y", linestyle="--", color=PAL["grid"], alpha=0.55, zorder=0)
-    ax2.legend(loc="upper left", bbox_to_anchor=(0.01, 0.87), ncol=2, frameon=True, facecolor="white",
-               edgecolor="#CBD5E1", framealpha=0.96, fontsize=6.5, columnspacing=0.8, handlelength=1.4)
+    ax2.grid(axis="y", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
+    leg2 = ax2.legend(loc="upper left", bbox_to_anchor=(0.01, 0.87), ncol=2, frameon=True, facecolor="white",
+                      edgecolor="#CBD5E1", framealpha=0.96, fontsize=6.5, columnspacing=0.8, handlelength=1.4)
+    leg2.get_frame().set_linewidth(0.55)
 
     save_locked_canvas(fig, "fig1_dichotomy_overview")
 
 
 def plot_fig2_pareto(metrics_map: Dict[str, dict]):
-    from mpl_toolkits.axes_grid1.inset_locator import inset_axes
-    from matplotlib.patches import Rectangle, ConnectionPatch
-
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.05), gridspec_kw={"width_ratios": [1.22, 0.96]})
 
     palette = {
@@ -590,27 +591,27 @@ def plot_fig2_pareto(metrics_map: Dict[str, dict]):
         "G4_Ablation": (PAL["ablation"], "v", "Diagnostic Ablations"),
         "G5_OCCAM": (PAL["occam_r1"], "*", "OCCAM Mental-Model (Ours)"),
     }
-    # Main plot specs (clean spacing; dense frontier cluster magnified in red-box zoom-in inset!)
+    # Clean, uncluttered direct labels: ONLY the 3 tightly adjacent top-frontier markers use subtle short pointers!
     plot_specs = [
-        ("SoT-EMNLP25-7B", "SoT ('25)", (-4, 13), True),
-        ("Concise-CoD-7B", "Chain-of-Draft", (8, -3), False),
-        ("TokenSkip-50-SFT-7B", "TokenSkip-50", (12, -16), True),
-        ("R1-Budget200-7B", "R1-Budget200", (8, -2), False),
-        ("R1-NoThink-7B", "R1-NoThink", (8, -3), False),
-        ("R1-AdaptThink-Gated-7B", "AdaptThink", (8, -3), False),
-        ("Base-7B", "Qwen2.5-7B", (-44, -20), True),
-        ("Base-3B", "Qwen2.5-3B", (8, -3), False),
-        ("BoT-Retrieval-7B", "BoT-RAG", (14, -7), True),
-        ("LIMO-LongCoT-SFT-7B", "", (0, 0), False),  # Labeled cleanly in Zoom-In Inset!
-        ("R1-Distill-7B", "DeepSeek-R1 (8k)", (-34, -20), True),
-        ("SC-Maj4-7B", "SC maj@4", (-26, -18), True),
-        ("Ext-RouteLLM-7B", "", (0, 0), False),      # Labeled cleanly in Zoom-In Inset!
-        ("Qwen3-8B-NoThink", "Qwen3 /no_think", (-68, -14), True),
-        ("Qwen3-8B-Think", "Qwen3-8B /think", (-34, -28), True),
-        ("OCCAM-3B-Adaptive", "OCCAM-3B", (-58, -4), False),
-        ("OCCAM-Qwen-7B-DecWiSE-a100-f25-Direct", "OCCAM-7B DecWiSE", (-96, 12), True),
-        ("OCCAM-Router-7B", "", (0, 0), False),      # Labeled cleanly in Zoom-In Inset!
-        ("OCCAM-Router-7B-DecWiSE-a100-f25", "OCCAM-Rtr+ (DecWiSE)", (-76, 17), True),
+        ("SoT-EMNLP25-7B", "SoT ('25)", (-10, 9), False),
+        ("Concise-CoD-7B", "Chain-of-Draft", (7, -3), False),
+        ("OCCAM-Qwen-7B-DecWiSE-a100-f25-Direct", "OCCAM-7B DecWiSE", (-72, 10), False),
+        ("R1-Budget200-7B", "R1-Budget200", (7, -3), False),
+        ("R1-NoThink-7B", "R1-NoThink", (7, -3), False),
+        ("OCCAM-3B-Adaptive", "OCCAM-3B", (-54, -3), False),
+        ("Base-7B", "Qwen2.5-7B", (-22, 8), False),
+        ("Base-3B", "Qwen2.5-3B", (7, -3), False),
+        ("Qwen3-8B-NoThink", "Qwen3 /no_think", (-70, -3), False),
+        ("TokenSkip-50-SFT-7B", "TokenSkip-50", (-22, -14), False),
+        ("BoT-Retrieval-7B", "BoT-RAG", (7, -2), False),
+        ("LIMO-LongCoT-SFT-7B", "LIMO", (-12, 8), False),
+        ("R1-AdaptThink-Gated-7B", "AdaptThink", (7, -3), False),
+        ("OCCAM-Router-7B-DecWiSE-a100-f25", "OCCAM-Rtr+ (DecWiSE, 75.89%)", (-96, 16), True),
+        ("OCCAM-Router-7B", "OCCAM-Rtr (74.84%)", (-8, -48), True),
+        ("Ext-RouteLLM-7B", "RouteLLM (75.55%)", (14, 15), True),
+        ("SC-Maj4-7B", "SC maj@4", (-26, 8), False),
+        ("R1-Distill-7B", "DeepSeek-R1 (8k)", (-10, -14), False),
+        ("Qwen3-8B-Think", "Qwen3-8B /think", (-14, 9), False),
     ]
 
     pts = [metrics_map[k] for k, _, _, _ in plot_specs if k in metrics_map]
@@ -624,7 +625,7 @@ def plot_fig2_pareto(metrics_map: Dict[str, dict]):
         ax1.plot(
             [p["avg_tokens_id"] for p in frontier],
             [p["micro_id_acc"] for p in frontier],
-            linestyle="--", linewidth=1.65, color=PAL["occam_r1"], alpha=0.90,
+            linestyle="--", linewidth=1.15, color=PAL["occam_r1"], alpha=0.90,
             label="Pareto Frontier", zorder=2,
         )
 
@@ -638,7 +639,7 @@ def plot_fig2_pareto(metrics_map: Dict[str, dict]):
             col = PAL["danger"]
         elif mid == "OCCAM-Router-7B":
             col = PAL["occam_sft"]
-        sz = 230 if mid == "OCCAM-Router-7B-DecWiSE-a100-f25" else (165 if mk == "*" else 50)
+        sz = 165 if mid == "OCCAM-Router-7B-DecWiSE-a100-f25" else (115 if mk == "*" else 38)
         return col, sz
 
     seen_grp = set()
@@ -651,15 +652,18 @@ def plot_fig2_pareto(metrics_map: Dict[str, dict]):
         grp = p["group"]
         _, mk, glbl = palette[grp]
         col, sz = marker_color_size(mid, grp, mk)
-        lbl = glbl if grp not in seen_grp else None
-        seen_grp.add(grp)
-        ax1.scatter(p["avg_tokens_id"], p["micro_id_acc"], c=col, marker=mk, s=sz, edgecolors="#000000", linewidths=0.65, zorder=4, label=lbl)
+        if grp == "G5_OCCAM":
+            lbl = glbl if mid == "OCCAM-Router-7B-DecWiSE-a100-f25" else None
+        else:
+            lbl = glbl if grp not in seen_grp else None
+            seen_grp.add(grp)
+        ax1.scatter(p["avg_tokens_id"], p["micro_id_acc"], c=col, marker=mk, s=sz, edgecolors="#000000", linewidths=0.50, zorder=4, label=lbl)
         if short_lbl:
-            arr_kw = dict(arrowstyle="-", color="#000000" if grp == "G5_OCCAM" else "#64748B", lw=0.65, shrinkA=0, shrinkB=5) if use_arr else None
+            arr_kw = dict(arrowstyle="-", color="#000000" if grp == "G5_OCCAM" else "#64748B", lw=0.50, shrinkA=0, shrinkB=4) if use_arr else None
             ax1.annotate(
                 short_lbl,
                 (p["avg_tokens_id"], p["micro_id_acc"]),
-                textcoords="offset points", xytext=offset, fontsize=6.5,
+                textcoords="offset points", xytext=offset, fontsize=6.6,
                 fontweight="bold" if grp == "G5_OCCAM" else "normal",
                 color="#000000",
                 arrowprops=arr_kw,
@@ -667,83 +671,24 @@ def plot_fig2_pareto(metrics_map: Dict[str, dict]):
             )
 
     ax1.set_xscale("log")
-    ax1.set_xlim(24, 3400)
-    ax1.set_ylim(max(35, min_y - 3.0), max_y + 6.5)
+    ax1.set_xlim(24, 3800)
+    ax1.set_ylim(max(35, min_y - 3.0), max_y + 7.2)
     ax1.set_xlabel("Average Output Tokens (Log Scale, Lower is Better)", color="#000000")
-    ax1.set_ylabel("In-Distribution Overall Accuracy (%)", color="#000000")
+    ax1.set_ylabel("In-Distribution Micro Accuracy (%)", color="#000000")
     ax1.set_title("(a) Accuracy-Token Pareto Frontier (N = 3,223)", loc="center", fontweight="bold", color="#000000")
-    ax1.grid(True, which="both", linestyle=":", color=PAL["grid"], alpha=0.55)
-    ax1.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#94A3B8", fontsize=6.1, framealpha=0.96)
+    ax1.grid(True, which="both", linestyle=":", linewidth=0.50, color=PAL["grid"], alpha=0.65)
+    leg_p = ax1.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#94A3B8", fontsize=6.2, framealpha=0.96, markerscale=0.85)
+    leg_p.get_frame().set_linewidth(0.55)
 
-    # RED-BOX ZOOM-IN INSET on Dense Top-Frontier Region (465-865 tokens, 71.4%-77.4% acc)
-    zx1, zx2, zy1, zy2 = 465, 865, 71.4, 77.4
-    rect = Rectangle((zx1, zy1), zx2 - zx1, zy2 - zy1, fill=False, edgecolor=PAL["zoom_red"], linewidth=1.15, linestyle="-", zorder=6)
-    ax1.add_patch(rect)
-
-    # Place inset cleanly in lower-left open white space (x=25..155, y=36..55 has ZERO points!)
-    axins = ax1.inset_axes([0.04, 0.06, 0.36, 0.38])
-    axins.set_facecolor("#FFFFFF")
-    for sp_name in ("top", "right", "bottom", "left"):
-        axins.spines[sp_name].set_visible(True)
-        axins.spines[sp_name].set_color(PAL["zoom_red"])
-        axins.spines[sp_name].set_linewidth(1.15)
-
-    zoom_models = [
-        ("LIMO-LongCoT-SFT-7B", "LIMO (72.2%)", (8, -2), False),
-        ("OCCAM-Router-7B", "OCCAM-Rtr (74.8%)", (-84, -4), True),
-        ("OCCAM-Router-7B-Plus", "UniWiSE (75.7%)", (-16, 10), True),
-        ("Ext-RouteLLM-7B", "RouteLLM (75.6%)", (-38, -19), True),
-        ("OCCAM-Router-7B-DecWiSE-a100-f25", "DecWiSE (75.9%)", (-76, 6), True),
-    ]
-    # Plot frontier segment inside inset
-    axins.plot(
-        [p["avg_tokens_id"] for p in frontier],
-        [p["micro_id_acc"] for p in frontier],
-        linestyle="--", linewidth=1.25, color=PAL["occam_r1"], alpha=0.85, zorder=2,
-    )
-    for mid, zlbl, zoff, zarr in zoom_models:
-        if mid not in metrics_map:
-            continue
-        p = metrics_map[mid]
-        grp = p["group"]
-        _, mk, _ = palette[grp]
-        col, sz = marker_color_size(mid, grp, mk)
-        if mid == "OCCAM-Router-7B-Plus":
-            col, mk, sz = PAL["occam_3b"], "*", 115
-        else:
-            sz = 145 if mid == "OCCAM-Router-7B-DecWiSE-a100-f25" else (115 if mk == "*" else 42)
-        axins.scatter(p["avg_tokens_id"], p["micro_id_acc"], c=col, marker=mk, s=sz, edgecolors="#000000", linewidths=0.6, zorder=4)
-        akw = dict(arrowstyle="-", color="#475569", lw=0.55, shrinkA=0, shrinkB=4) if zarr else None
-        axins.annotate(
-            zlbl, (p["avg_tokens_id"], p["micro_id_acc"]),
-            textcoords="offset points", xytext=zoff, fontsize=5.7,
-            fontweight="bold" if mid == "OCCAM-Router-7B-DecWiSE-a100-f25" else "normal",
-            color="#000000", arrowprops=akw, zorder=5,
-        )
-    axins.set_xlim(zx1, zx2)
-    axins.set_ylim(zy1, zy2)
-    axins.set_xticks([500, 665, 800])
-    axins.set_xticklabels(["500", "665", "800"], fontsize=5.8, color="#000000")
-    axins.set_yticks([72, 74, 76])
-    axins.set_yticklabels(["72%", "74%", "76%"], fontsize=5.8, color="#000000")
-    axins.tick_params(length=2.2, pad=1.5)
-    axins.grid(True, linestyle=":", color=PAL["grid"], alpha=0.65)
-    axins.set_title("Zoom: Top Frontier", fontsize=6.4, fontweight="bold", color=PAL["zoom_red"], pad=2.0)
-
-    # Clean dashed crimson connector line from zoom box to inset top-right corner
-    con = ConnectionPatch(xyA=(zx1, zy1), coordsA=ax1.transData, xyB=(1.0, 1.0), coordsB=axins.transAxes,
-                          color=PAL["zoom_red"], linewidth=0.9, linestyle="--", alpha=0.80)
-    ax1.add_artist(con)
-
-    # Panel (b): KV-Cache Footprint (Unified Okabe-Ito Palette)
+    # Panel (b): Generated-Output Decode KV-Cache Footprint (Exact Binary MiB, Explicit 36L/8KV vs 28L/4KV!)
     serve_candidates = [
-        ("Qwen3-8B-Think", "Qwen3-8B (/think)", PAL["base_dark"]),
-        ("R1-Distill-7B", "DeepSeek-R1 (8k)", PAL["danger"]),
-        ("SC-Maj4-7B", "SC maj@4 (4x)", PAL["r1_long"]),
-        ("Ext-RouteLLM-7B", "Ext-RouteLLM ('25)", PAL["base_light"]),
-        ("OCCAM-Router-7B-DecWiSE-a100-f25", "OCCAM-Rtr+ (DecWiSE)", PAL["occam_r1"]),
-        ("TokenSkip-50-SFT-7B", "TokenSkip-50 ('25)", PAL["scaffold"]),
-        ("OCCAM-Qwen-7B-DecWiSE-a100-f25-Direct", "OCCAM-7B (Single)", PAL["occam_simpo"]),
+        ("Qwen3-8B-Think", "Qwen3-8B /think (36L/8KV)", PAL["base_dark"]),
+        ("R1-Distill-7B", "DeepSeek-R1 8k (28L/4KV)", PAL["r1_long"]),
+        ("SC-Maj4-7B", "SC maj@4 (4x, 28L/4KV)", PAL["ablation"]),
+        ("Ext-RouteLLM-7B", "Ext-RouteLLM ('25)", PAL["scaffold"]),
+        ("TokenSkip-50-SFT-7B", "TokenSkip-50 ('25)", PAL["base_light"]),
+        ("OCCAM-Router-7B-DecWiSE-a100-f25", "OCCAM-Rtr+ (Ours)", PAL["occam_r1"]),
+        ("OCCAM-Qwen-7B-DecWiSE-a100-f25-Direct", "OCCAM-7B Single (Ours)", PAL["occam_simpo"]),
     ]
     sp = [(m, l, c) for m, l, c in serve_candidates if m in metrics_map][:7]
     ys = np.arange(len(sp))
@@ -751,20 +696,25 @@ def plot_fig2_pareto(metrics_map: Dict[str, dict]):
     toks_s = [metrics_map[m]["avg_tokens_id"] for m, _, _ in sp]
     cols_b = [c for _, _, c in sp]
 
-    bars_kv = ax2.barh(ys, kvs, height=0.56, color=cols_b, edgecolor=PAL["ink"], linewidth=0.55, alpha=0.92, zorder=3)
-    for bar, kv, tk in zip(bars_kv, kvs, toks_s):
+    bars_kv = ax2.barh(ys, kvs, height=0.54, color=cols_b, edgecolor=PAL["ink"], linewidth=0.45, alpha=0.94, zorder=3)
+    ax2.axhline(4.5, color="#64748B", linestyle="--", linewidth=0.75, alpha=0.75)
+    for idx_b, (bar, kv, tk) in enumerate(zip(bars_kv, kvs, toks_s)):
         ax2.annotate(
-            f" {kv:.1f} MB ({tk:.0f}t)",
+            f" {kv:.1f} MiB ({tk:.0f}t)",
             (kv, bar.get_y() + bar.get_height() / 2),
-            va="center", ha="left", fontsize=7.2, fontweight="bold", color=PAL["ink"],
+            va="center", ha="left", fontsize=7.0,
+            fontweight="bold" if idx_b >= 5 else "normal",
+            color=PAL["ink"],
         )
     ax2.set_yticks(ys)
-    ax2.set_yticklabels([l for _, l, _ in sp], fontsize=7.5, color="#000000")
+    ax2.set_yticklabels([l for _, l, _ in sp], fontsize=7.1, color="#000000")
+    for tl in ax2.get_yticklabels()[5:]:
+        tl.set_fontweight("bold")
     ax2.invert_yaxis()
-    ax2.set_xlim(0, max(kvs) * 1.44)
-    ax2.set_xlabel("Dynamic bf16 KV-Cache Memory per Query (MB)", color="#000000")
-    ax2.set_title("(b) Single-GPU KV-Cache Footprint & Token Length", loc="center", fontweight="bold", color="#000000")
-    ax2.grid(axis="x", linestyle="--", color=PAL["grid"], alpha=0.55, zorder=0)
+    ax2.set_xlim(0, max(kvs) * 1.48)
+    ax2.set_xlabel("Generated-Output bf16 KV-Cache per Query (MiB)", color="#000000")
+    ax2.set_title("(b) Decode KV-Cache Footprint & Token Length", loc="center", fontweight="bold", color="#000000")
+    ax2.grid(axis="x", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
 
     save_locked_canvas(fig, "fig2_pareto_frontier")
 
@@ -805,23 +755,28 @@ def plot_fig6_radar_and_distribution(metrics_map: Dict[str, dict], raw_traces: D
             return vals + vals[:1]
 
         radar_specs = [
-            ("SoT-EMNLP25-7B", "SoT (EMNLP '25)", PAL["scaffold"], ":", 1.65, 0.05),
-            ("TokenSkip-50-SFT-7B", "TokenSkip-50 ('25)", PAL["danger"], "--", 1.60, 0.05),
-            ("R1-Distill-7B", "DeepSeek-R1-7B (8k)", PAL["r1_long"], "-.", 1.65, 0.07),
-            ("Qwen3-8B-Think", "Qwen3-8B (/think)", PAL["base_dark"], "-", 1.70, 0.09),
-            ("OCCAM-Router-7B-DecWiSE-a100-f25", "OCCAM-Router-7B+ (DecWiSE)", PAL["occam_r1"], "-", 2.15, 0.22),
+            ("SoT-EMNLP25-7B", "SoT (EMNLP '25)", PAL["scaffold"], ":", 1.05, 0.04),
+            ("TokenSkip-50-SFT-7B", "TokenSkip-50 ('25)", PAL["ablation"], "--", 1.05, 0.04),
+            ("R1-Distill-7B", "DeepSeek-R1-7B (8k)", PAL["r1_long"], "-.", 1.15, 0.06),
+            ("Qwen3-8B-Think", "Qwen3-8B (/think)", PAL["base_dark"], "-", 1.15, 0.07),
+            ("OCCAM-Router-7B-DecWiSE-a100-f25", "OCCAM-Router-7B+ (DecWiSE)", PAL["occam_r1"], "-", 1.40, 0.18),
         ]
 
         ax_rad.set_theta_offset(np.pi / 2)
         ax_rad.set_theta_direction(-1)
         ax_rad.set_xticks(angles[:-1])
-        ax_rad.set_xticklabels(axes_labels, fontsize=7.9, fontweight="bold", color="#000000")
+        ax_rad.set_xticklabels(axes_labels, fontsize=7.8, fontweight="bold", color="#000000")
         ax_rad.tick_params(axis="x", pad=12)
         ax_rad.set_ylim(0, 100)
+        ax_rad.set_rlabel_position(22)
         ax_rad.set_yticks([25, 50, 75, 100])
-        ax_rad.set_yticklabels(["25", "50", "75", "100"], fontsize=6.6, color="#000000")
-        ax_rad.grid(color=PAL["grid"], linestyle="--", linewidth=0.65)
+        ax_rad.set_yticklabels(["25", "50", "75", "100"], fontsize=6.5, color="#000000")
+        for lbl_r in ax_rad.get_yticklabels():
+            lbl_r.set_bbox(dict(facecolor="white", edgecolor="none", pad=0.5, alpha=0.80))
+            lbl_r.set_zorder(10)
+        ax_rad.grid(color=PAL["grid"], linestyle="--", linewidth=0.50)
         ax_rad.spines["polar"].set_color("#000000")
+        ax_rad.spines["polar"].set_linewidth(0.70)
 
         handles_top, labels_top = [], []
         for mid, lbl, col, ls, lw, fill_a in radar_specs:
@@ -833,19 +788,20 @@ def plot_fig6_radar_and_distribution(metrics_map: Dict[str, dict], raw_traces: D
             handles_top.append(ln)
             labels_top.append(lbl)
 
-        fig.legend(
+        leg_top = fig.legend(
             handles_top, labels_top, loc="upper center", bbox_to_anchor=(0.50, 0.99),
-            ncol=5, frameon=True, facecolor="#F8FAFC", edgecolor="#94A3B8", fontsize=7.2,
+            ncol=5, frameon=True, facecolor="#F8FAFC", edgecolor="#94A3B8", fontsize=7.1,
             columnspacing=0.85, handlelength=1.9
         )
-        fig.text(0.22, 0.865, "(a) Holistic 6-Axis Profile vs. 2025 Baselines & Qwen3", ha="center", va="center", fontsize=9.8, fontweight="bold", color="#000000")
-        fig.text(0.74, 0.865, "(b) Bimodal Regime-Adaptive Token Distribution", ha="center", va="center", fontsize=9.8, fontweight="bold", color="#000000")
+        leg_top.get_frame().set_linewidth(0.55)
+        fig.text(0.22, 0.865, "(a) Holistic 6-Axis Profile vs. 2025 Baselines & Qwen3", ha="center", va="center", fontsize=9.6, fontweight="bold", color="#000000")
+        fig.text(0.74, 0.865, "(b) Bimodal Regime-Adaptive Token Distribution", ha="center", va="center", fontsize=9.6, fontweight="bold", color="#000000")
 
         dist_cands = [
-            ("Qwen3-8B-Think", "Qwen3-8B (/think)", PAL["base_dark"], 0.13),
-            ("R1-Distill-7B", "DeepSeek-R1-7B (8k)", PAL["r1_long"], 0.15),
-            ("OCCAM-Qwen-7B-DecWiSE-a100-f25-Direct", "OCCAM-7B DecWiSE (Single)", PAL["occam_simpo"], 0.18),
-            ("OCCAM-Router-7B-DecWiSE-a100-f25", "OCCAM-Router-7B+ (DecWiSE)", PAL["occam_r1"], 0.24),
+            ("Qwen3-8B-Think", "Qwen3-8B (/think)", PAL["base_dark"], 0.11),
+            ("R1-Distill-7B", "DeepSeek-R1-7B (8k)", PAL["r1_long"], 0.12),
+            ("OCCAM-Qwen-7B-DecWiSE-a100-f25-Direct", "OCCAM-7B DecWiSE (Single)", PAL["occam_simpo"], 0.14),
+            ("OCCAM-Router-7B-DecWiSE-a100-f25", "OCCAM-Router-7B+ (DecWiSE)", PAL["occam_r1"], 0.20),
         ]
         log_grid = np.linspace(np.log10(25), np.log10(7200), 320)
         x_grid = 10.0 ** log_grid
@@ -859,14 +815,14 @@ def plot_fig6_radar_and_distribution(metrics_map: Dict[str, dict], raw_traces: D
             med = float(np.median(toks))
             kde = gaussian_kde(np.log10(toks), bw_method=0.18)
             dens = kde(log_grid)
-            lw = 1.90 if mid == "OCCAM-Router-7B-DecWiSE-a100-f25" else 1.55
+            lw = 1.35 if mid == "OCCAM-Router-7B-DecWiSE-a100-f25" else 1.10
             ax_dist.plot(x_grid, dens, color=col, linewidth=lw, label=lbl)
             ax_dist.fill_between(x_grid, 0, dens, color=col, alpha=fill_a)
-            ax_dist.axvline(med, color=col, linestyle="--", linewidth=0.95, alpha=0.82)
+            ax_dist.axvline(med, color=col, linestyle="--", linewidth=0.75, alpha=0.80)
             cached_dens.append((mid, col, lw, fill_a, dens))
 
         # Red-bordered extreme tail zone (>1,800 tokens) + non-occluding zoom-in inset in upper-left white space!
-        tail_rect = Rectangle((1800, 0.0), 5000, 1.55, fill=True, facecolor="#FEF2F2", edgecolor=PAL["zoom_red"], linewidth=1.05, linestyle="--", alpha=0.55, zorder=0)
+        tail_rect = Rectangle((1800, 0.0), 5000, 1.55, fill=True, facecolor="#FDF2F2", edgecolor=PAL["zoom_red"], linewidth=0.85, linestyle="--", alpha=0.50, zorder=0)
         ax_dist.add_patch(tail_rect)
 
         axins_d = ax_dist.inset_axes([0.04, 0.50, 0.36, 0.44])
@@ -874,9 +830,9 @@ def plot_fig6_radar_and_distribution(metrics_map: Dict[str, dict], raw_traces: D
         for sp_name in ("top", "right", "bottom", "left"):
             axins_d.spines[sp_name].set_visible(True)
             axins_d.spines[sp_name].set_color(PAL["zoom_red"])
-            axins_d.spines[sp_name].set_linewidth(1.05)
+            axins_d.spines[sp_name].set_linewidth(0.85)
         for mid, col, lw, fill_a, dens in cached_dens:
-            axins_d.plot(x_grid, dens, color=col, linewidth=lw * 0.9)
+            axins_d.plot(x_grid, dens, color=col, linewidth=lw * 0.90)
             axins_d.fill_between(x_grid, 0, dens, color=col, alpha=fill_a)
         axins_d.set_xlim(1800, 6800)
         axins_d.set_ylim(0, 1.58)
@@ -884,12 +840,12 @@ def plot_fig6_radar_and_distribution(metrics_map: Dict[str, dict], raw_traces: D
         axins_d.set_xticklabels(["2k", "4k", "6k"], fontsize=6.0, color="#000000")
         axins_d.set_yticks([0.0, 0.7, 1.4])
         axins_d.set_yticklabels(["0.0", "0.7", "1.4"], fontsize=6.0, color="#000000")
-        axins_d.tick_params(length=2.2, pad=1.5)
-        axins_d.grid(True, linestyle=":", color=PAL["grid"], alpha=0.6)
-        axins_d.set_title("Zoom: Extreme Tail (>1.8k t)", fontsize=6.4, fontweight="bold", color=PAL["zoom_red"], pad=2.0)
+        axins_d.tick_params(length=2.0, width=0.55, pad=1.5)
+        axins_d.grid(True, linestyle=":", linewidth=0.45, color=PAL["grid"], alpha=0.65)
+        axins_d.set_title("Zoom: Extreme Tail (>1.8k t)", fontsize=6.4, fontweight="bold", color="#000000", pad=2.2)
 
         con_d = ConnectionPatch(xyA=(1800, 1.55), coordsA=ax_dist.transData, xyB=(1.0, 0.80), coordsB=axins_d.transAxes,
-                                color=PAL["zoom_red"], linewidth=0.85, linestyle="--", alpha=0.80)
+                                color=PAL["zoom_red"], linewidth=0.75, linestyle="--", alpha=0.80)
         ax_dist.add_artist(con_d)
 
         ax_dist.set_ylim(0, 2.25)
@@ -899,8 +855,9 @@ def plot_fig6_radar_and_distribution(metrics_map: Dict[str, dict], raw_traces: D
         ax_dist.get_xaxis().set_major_formatter(matplotlib.ticker.ScalarFormatter())
         ax_dist.set_xlabel("Generated Tokens per Query (Log Scale, N = 4,526)", color="#000000")
         ax_dist.set_ylabel("Log-Token Probability Density", color="#000000")
-        ax_dist.grid(True, which="major", linestyle="--", color=PAL["grid"], alpha=0.55, zorder=0)
-        ax_dist.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=6.8, framealpha=0.96)
+        ax_dist.grid(True, which="major", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
+        leg_d = ax_dist.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=6.7, framealpha=0.96)
+        leg_d.get_frame().set_linewidth(0.55)
 
         save_locked_canvas(fig, "fig6_radar_and_length_dist")
 
@@ -916,42 +873,39 @@ def plot_fig3_mechanistic_and_3b(metrics_map: Dict[str, dict]):
 
     bins = np.arange(1, ent["total_bins"] + 1) * 2.0
     rb = ent["router_boundary_bin"] * 2.0
-    ax1.plot(bins, ent["base_50bin_curve"], color=PAL["r1_long"], linestyle="--", linewidth=1.65, label=f"Base-7B ({ent['base_cot_mean_bits']:.2f} b/t)")
-    ax1.plot(bins, ent["occam_50bin_curve"], color=PAL["occam_simpo"], linewidth=1.80, label=f"OCCAM-7B ({ent['occam_trace_mean_bits']:.2f} b/t)")
-    ax1.axvline(rb, color=PAL["occam_r1"], linestyle="-.", linewidth=1.35, label="</cog_router>")
-    ax1.axvspan(0, rb, color=PAL["occam_r1"], alpha=0.10)
+    ax1.plot(bins, ent["base_50bin_curve"], color=PAL["r1_long"], linestyle="--", linewidth=1.15, label=f"Base-7B ({ent['base_cot_mean_bits']:.2f} b/t)")
+    ax1.plot(bins, ent["occam_50bin_curve"], color=PAL["occam_r1"], linewidth=1.25, label=f"OCCAM-7B trace ({ent['occam_trace_mean_bits']:.2f} b/t)")
+    ax1.axvline(rb, color=PAL["occam_simpo"], linestyle="-.", linewidth=0.90, label="</cog_router>")
+    ax1.axvspan(0, rb, color=PAL["occam_r1"], alpha=0.07)
 
-    # RED-BOX ZOOM-IN INSET around </cog_router> entropy transition (20%-44% trajectory)
-    zx1, zx2, zy1, zy2 = 20.0, 44.0, -0.02, 0.29
-    ax1.add_patch(Rectangle((zx1, zy1), zx2 - zx1, zy2 - zy1, fill=False, edgecolor=PAL["zoom_red"], linewidth=1.05, zorder=5))
-    axins = ax1.inset_axes([0.48, 0.25, 0.49, 0.23])
-    axins.set_facecolor("#FFFFFF")
-    for sp_name in ("top", "right", "bottom", "left"):
-        axins.spines[sp_name].set_visible(True)
-        axins.spines[sp_name].set_color(PAL["zoom_red"])
-        axins.spines[sp_name].set_linewidth(1.0)
-    axins.plot(bins, ent["occam_50bin_curve"], color=PAL["occam_simpo"], linewidth=1.6)
-    axins.axvline(rb, color=PAL["occam_r1"], linestyle="-.", linewidth=1.15)
-    axins.axvspan(zx1, rb, color=PAL["occam_r1"], alpha=0.11)
-    axins.set_xlim(zx1, zx2)
-    axins.set_ylim(zy1, zy2)
-    axins.set_xticks([22, 30, 42])
-    axins.set_xticklabels(["22%", "30%", "42%"], fontsize=5.6, color="#000000")
-    axins.set_yticks([0.0, 0.15, 0.28])
-    axins.set_yticklabels(["0.0", "0.15", "0.28"], fontsize=5.6, color="#000000")
-    axins.tick_params(length=2.0, pad=1.2)
-    axins.grid(True, linestyle=":", color=PAL["grid"], alpha=0.6)
-    axins.set_title("Zoom: Router Exit Cliff", fontsize=6.0, fontweight="bold", color=PAL["zoom_red"], pad=1.6)
-    con_e = ConnectionPatch(xyA=(zx2, zy2), coordsA=ax1.transData, xyB=(0.0, 0.45), coordsB=axins.transAxes,
-                            color=PAL["zoom_red"], linewidth=0.85, linestyle="--", alpha=0.80)
-    ax1.add_artist(con_e)
+    # Honest mechanistic annotations explaining peak (0.47), deterministic XML close dip (0.00), and trace mean (0.15 vs Base 0.60)
+    ax1.annotate(
+        "Primitive choice\npeak (0.47 b/t)",
+        xy=(10.0, 0.4708), xytext=(14.5, 0.78),
+        fontsize=6.4, color="#000000", ha="left",
+        arrowprops=dict(arrowstyle="->", color="#475569", lw=0.65, shrinkA=0, shrinkB=3),
+    )
+    ax1.annotate(
+        "XML close\n(0.00 b/t)",
+        xy=(30.0, 0.002), xytext=(37.0, 0.02),
+        fontsize=6.0, color="#475569", ha="left",
+        arrowprops=dict(arrowstyle="->", color="#64748B", lw=0.55, shrinkA=0, shrinkB=2),
+    )
+    ax1.annotate(
+        "Trace mean: 0.15 b/t\n(-74.4% vs. Base 0.60)",
+        xy=(64.0, 0.16), xytext=(46.0, 0.36),
+        fontsize=6.5, fontweight="bold", color="#000000", ha="left",
+        bbox=dict(boxstyle="round,pad=0.22", facecolor="#FFFFFF", edgecolor="#CBD5E1", linewidth=0.55, alpha=0.95),
+        arrowprops=dict(arrowstyle="->", color=PAL["occam_r1"], lw=0.70, shrinkA=0, shrinkB=3),
+    )
+    ax1.text(15.0, 0.96, "<cog_router>", ha="center", va="top", fontsize=6.6, fontweight="bold", color="#000000")
 
     ax1.set_ylim(-0.04, 1.05)
     ax1.set_xlabel("Normalized Trajectory Position (%)", color="#000000")
     ax1.set_ylabel("Conditional Entropy [bits]", color="#000000")
-    ax1.set_title("(a) Token Entropy Collapse", loc="center", fontweight="bold", color="#000000")
-    ax1.grid(True, linestyle=":", color=PAL["grid"], alpha=0.55)
-    ax1.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=6.8, framealpha=0.96)
+    ax1.set_title("(a) Token Entropy Profile vs. Base-7B", loc="center", fontweight="bold", color="#000000")
+    ax1.grid(True, linestyle=":", linewidth=0.50, color=PAL["grid"], alpha=0.65)
+    ax1.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=6.7, framealpha=0.96).get_frame().set_linewidth(0.55)
 
     bms_cf = ["BBH-Hard", "CLadder", "ARC-Challenge"]
     xb = np.arange(len(bms_cf))
@@ -959,17 +913,17 @@ def plot_fig3_mechanistic_and_3b(metrics_map: Dict[str, dict]):
     nat_v = [cf["by_benchmark"][b]["natural_acc"] for b in bms_cf]
     swp_v = [cf["by_benchmark"][b]["swapped_acc"] for b in bms_cf]
 
-    ax2.bar(xb - w / 2, nat_v, width=w, color=PAL["occam_r1"], edgecolor=PAL["ink"], linewidth=0.55, zorder=3, label="Natural Router")
-    ax2.bar(xb + w / 2, swp_v, width=w, color=PAL["danger"], edgecolor=PAL["ink"], linewidth=0.55, zorder=3, label="Swapped Router")
+    ax2.bar(xb - w / 2, nat_v, width=w, color=PAL["occam_r1"], edgecolor=PAL["ink"], linewidth=0.45, zorder=3, label="Natural Router")
+    ax2.bar(xb + w / 2, swp_v, width=w, color=PAL["r1_long"], edgecolor=PAL["ink"], linewidth=0.45, zorder=3, label="Swapped Router")
     for idx_b, (nv, sv) in enumerate(zip(nat_v, swp_v)):
-        ax2.annotate(f"{sv - nv:.1f}%", (xb[idx_b] + w / 2, sv), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=7.5, fontweight="bold", color="#000000")
+        ax2.annotate(f"{sv - nv:.1f}%", (xb[idx_b] + w / 2, sv), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=7.4, fontweight="bold", color="#000000")
     ax2.set_xticks(xb)
-    ax2.set_xticklabels(["BBH-Hard", "CLadder", "ARC-C"], fontsize=8.0, color="#000000")
+    ax2.set_xticklabels(["BBH-Hard", "CLadder", "ARC-C"], fontsize=7.9, color="#000000")
     ax2.set_ylim(35, 96)
     ax2.set_ylabel("Accuracy (%)", color="#000000")
     ax2.set_title("(b) Counterfactual Router Swap", loc="center", fontweight="bold", color="#000000")
-    ax2.grid(axis="y", linestyle="--", color=PAL["grid"], alpha=0.55, zorder=0)
-    ax2.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=7.0, framealpha=0.96)
+    ax2.grid(axis="y", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
+    ax2.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=6.9, framealpha=0.96).get_frame().set_linewidth(0.55)
 
     occam3 = "OCCAM-3B-SFT" if "OCCAM-3B-SFT" in metrics_map else "OCCAM-3B-Adaptive"
     c3_models = [
@@ -980,44 +934,51 @@ def plot_fig3_mechanistic_and_3b(metrics_map: Dict[str, dict]):
     xc = np.arange(len(c3_models))
     bbh_v = [metrics_map[m]["benchmark_acc"]["BBH-Hard"] for m, _ in c3_models]
     f4_v = [metrics_map[m]["framing_macro_acc"] for m, _ in c3_models]
-    ax3.bar(xc - w / 2, bbh_v, width=w, color=PAL["occam_simpo"], edgecolor=PAL["ink"], linewidth=0.55, zorder=3, label="BBH-Hard (%)")
-    ax3.bar(xc + w / 2, f4_v, width=w, color=PAL["occam_r1"], edgecolor=PAL["ink"], linewidth=0.55, zorder=3, label="Framing-4 (%)")
+    ax3.bar(xc - w / 2, bbh_v, width=w, color=PAL["occam_simpo"], edgecolor=PAL["ink"], linewidth=0.45, zorder=3, label="BBH-Hard (%)")
+    ax3.bar(xc + w / 2, f4_v, width=w, color=PAL["occam_r1"], edgecolor=PAL["ink"], linewidth=0.45, zorder=3, label="Framing-4 (%)")
     for xi, (bv, fv) in enumerate(zip(bbh_v, f4_v)):
-        ax3.annotate(f"{bv:.1f}", (xi - w / 2, bv), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=7.3, fontweight="bold", color="#000000")
-        ax3.annotate(f"{fv:.1f}", (xi + w / 2, fv), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=7.3, fontweight="bold", color="#000000")
+        ax3.annotate(f"{bv:.1f}", (xi - w / 2, bv), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=7.2, fontweight="bold", color="#000000")
+        ax3.annotate(f"{fv:.1f}", (xi + w / 2, fv), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=7.2, fontweight="bold", color="#000000")
     ax3.set_xticks(xc)
-    ax3.set_xticklabels([l for _, l in c3_models], fontsize=7.7, color="#000000")
+    ax3.set_xticklabels([l for _, l in c3_models], fontsize=7.6, color="#000000")
     ax3.set_ylim(30, max(74, max(bbh_v) + 12))
     ax3.set_ylabel("Accuracy (%)", color="#000000")
     ax3.set_title("(c) 3B Internalization vs. 7B Harness", loc="center", fontweight="bold", color="#000000")
-    ax3.grid(axis="y", linestyle="--", color=PAL["grid"], alpha=0.55, zorder=0)
-    ax3.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=7.0, framealpha=0.96)
+    ax3.grid(axis="y", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
+    ax3.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=6.9, framealpha=0.96).get_frame().set_linewidth(0.55)
 
     save_locked_canvas(fig, "fig3_mechanistic_probes")
 
 
 def plot_fig4_blind_heatmap(delta_mat: np.ndarray, prim_labels: List[str], cv_f1: float):
+    from matplotlib.colors import LinearSegmentedColormap
+
     fig, ax = plt.subplots(figsize=(12.0, 4.10))
     ax.spines["top"].set_visible(True)
     ax.spines["right"].set_visible(True)
 
+    # Low-saturation academic diverging colormap (muted steel-blue -> white -> muted terracotta)
+    acad_div = LinearSegmentedColormap.from_list(
+        "acad_div", ["#2F5D8A", "#7AA1C4", "#F8FAFC", "#D49B85", "#9B3B3B"], N=256
+    )
     vmax = max(12.0, float(np.abs(delta_mat).max()))
-    im = ax.imshow(delta_mat, cmap="RdBu_r", vmin=-vmax, vmax=vmax, aspect="auto")
+    im = ax.imshow(delta_mat, cmap=acad_div, vmin=-vmax, vmax=vmax, aspect="auto")
     cbar = fig.colorbar(im, ax=ax, fraction=0.024, pad=0.018)
-    cbar.set_label("Tag-Stripped Prose Shift $\\Delta$ (%)", fontsize=9.0, color="#000000")
-    cbar.ax.tick_params(labelcolor="#000000")
+    cbar.outline.set_linewidth(0.65)
+    cbar.set_label("Tag-Stripped Prose Shift $\\Delta$ (%)", fontsize=8.8, color="#000000")
+    cbar.ax.tick_params(labelcolor="#000000", width=0.6)
 
     for i in range(delta_mat.shape[0]):
         for j in range(delta_mat.shape[1]):
             val = delta_mat[i, j]
-            txt_col = "white" if abs(val) > 0.56 * vmax else PAL["ink"]
-            ax.text(j, i, f"{val:+.1f}", ha="center", va="center", fontsize=7.5, color=txt_col, fontweight="bold" if abs(val) >= 5.0 else "normal")
+            txt_col = "white" if abs(val) > 0.62 * vmax else PAL["ink"]
+            ax.text(j, i, f"{val:+.1f}", ha="center", va="center", fontsize=7.4, color=txt_col, fontweight="bold" if abs(val) >= 5.0 else "normal")
 
-    ax.axvline(4.5, color=PAL["ink"], linewidth=1.8, linestyle="--")
+    ax.axvline(4.5, color=PAL["ink"], linewidth=1.10, linestyle="--")
     ax.set_xticks(np.arange(len(ALL_BENCHMARKS)))
-    ax.set_xticklabels(ALL_BENCHMARKS, fontsize=8.4, color="#000000")
+    ax.set_xticklabels(ALL_BENCHMARKS, fontsize=8.3, color="#000000")
     ax.set_yticks(np.arange(len(prim_labels)))
-    ax.set_yticklabels(prim_labels, fontsize=7.9, color="#000000")
+    ax.set_yticklabels(prim_labels, fontsize=7.8, color="#000000")
     ax.set_xlabel("In-Distribution Benchmarks (Left 5)   |   Zero-Shot OOD Benchmarks (Right 3)", color="#000000")
     ax.set_ylabel("16 Canonical Cognitive Primitives", color="#000000")
     ax.set_title(f"Tag-Stripped Blind Semantic Probe Activation Shift (5-Fold CV-F1 = {cv_f1:.1f}%)", loc="center", fontweight="bold", color="#000000")
@@ -1029,15 +990,15 @@ def plot_fig5_ablation_and_horizon(metrics_map: Dict[str, dict]):
     t2 = json.loads((ASSETS_DIR / "tier2_surgical_summary.json").read_text(encoding="utf-8"))
     t3 = json.loads((ASSETS_DIR / "tier3_qwen3_8b_summary.json").read_text(encoding="utf-8"))
 
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(12.0, 3.75), gridspec_kw={"width_ratios": [1.14, 0.92, 1.18]})
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(12.0, 3.70), gridspec_kw={"width_ratios": [1.14, 0.92, 1.22]})
 
     # Panel (a): Decoupled Attention-vs-FFN WiSE-FT Sweep (Zero Extra Training)
     dw_specs = [
         ("OCCAM-Router-7B-LayerWiSE-top8", "Post-Hoc\nLayerWiSE"),
         ("OCCAM-Router-7B-Plus", "Uniform\n(0.65/0.65)"),
         ("OCCAM-Router-7B-DecWiSE-a100-f35", "DecWiSE\n(1.0/0.35)"),
-        ("OCCAM-Router-7B-DecWiSE-a100-f25", "DecWiSE\n(1.0/0.25)"),
         ("OCCAM-Router-7B-DecWiSE-a90-f10", "DecWiSE\n(0.9/0.10)"),
+        ("OCCAM-Router-7B-DecWiSE-a100-f25", "DecWiSE\n(1.0/0.25)"),
     ]
     dw_src = dict(metrics_map)
     for k, v in t2["surgery1_decoupled_wise"]["models"].items():
@@ -1047,102 +1008,106 @@ def plot_fig5_ablation_and_horizon(metrics_map: Dict[str, dict]):
     w1 = 0.35
     id_dw = [dw_src[k]["micro_id_acc"] for k, _ in dw_specs]
     ood_dw = [dw_src[k]["macro_ood_acc"] for k, _ in dw_specs]
-    b1 = ax1.bar(x1 - w1 / 2, id_dw, width=w1, color=PAL["occam_simpo"], edgecolor="#000000", linewidth=0.55, zorder=3, label="ID Micro (%)")
-    b2 = ax1.bar(x1 + w1 / 2, ood_dw, width=w1, color=PAL["occam_r1"], edgecolor="#000000", linewidth=0.55, zorder=3, label="Zero-Shot OOD (%)")
+    b1 = ax1.bar(x1 - w1 / 2, id_dw, width=w1, color=PAL["occam_simpo"], edgecolor="#000000", linewidth=0.45, zorder=3, label="ID Micro (%)")
+    b2 = ax1.bar(x1 + w1 / 2, ood_dw, width=w1, color=PAL["occam_r1"], edgecolor="#000000", linewidth=0.45, zorder=3, label="Zero-Shot OOD (%)")
     for r in list(b1) + list(b2):
         h = r.get_height()
-        ax1.annotate(f"{h:.1f}", (r.get_x() + r.get_width() / 2, h), xytext=(0, 2.2), textcoords="offset points", ha="center", fontsize=6.6, fontweight="bold", color="#000000")
+        ax1.annotate(f"{h:.1f}", (r.get_x() + r.get_width() / 2, h), xytext=(0, 2.2), textcoords="offset points", ha="center", fontsize=6.5, fontweight="bold", color="#000000")
     ax1.set_xticks(x1)
     ax1.set_xticklabels([l for _, l in dw_specs], fontsize=6.7, color="#000000")
     ax1.set_ylim(68, 82.0)
     ax1.set_ylabel("Accuracy (%)", color="#000000")
     ax1.set_title("(a) Decoupled WiSE-FT (0 Train Sec)", loc="center", fontweight="bold", color="#000000")
-    ax1.grid(axis="y", linestyle="--", color=PAL["grid"], alpha=0.55, zorder=0)
-    ax1.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#94A3B8", fontsize=6.7, framealpha=0.96)
+    ax1.grid(axis="y", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
+    ax1.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#94A3B8", fontsize=6.6, framealpha=0.96).get_frame().set_linewidth(0.55)
 
-    # Panel (b): Primitive Cardinality Scaling (M in {4, 8, 16}) — ALL 3 curves clearly labeled!
+    # Panel (b): Primitive Cardinality Scaling (M in {4, 8, 16}) — Thin refined lines!
     card = t2["surgery6_cardinality_ablation"]["eval"]
     ms = [4, 8, 16]
     c_id = [card[f"m{m}"]["micro_id_acc"] for m in ms]
     c_ood = [card[f"m{m}"]["macro_ood_acc"] for m in ms]
     c_fol = [card[f"m{m}"]["benchmark_acc"]["FOLIO"] for m in ms]
-    ax2.plot(ms, c_id, marker="o", linewidth=1.75, markersize=5.4, color=PAL["occam_simpo"], label="ID Micro (%)")
-    ax2.plot(ms, c_ood, marker="s", linewidth=1.85, markersize=5.4, color=PAL["occam_r1"], label="Zero-Shot OOD (%)")
-    ax2.plot(ms, c_fol, marker="^", linestyle="--", linewidth=1.55, markersize=5.2, color=PAL["r1_long"], label="FOLIO Logic (%)")
+    ax2.plot(ms, c_id, marker="o", linewidth=1.20, markersize=4.4, color=PAL["occam_simpo"], label="ID Micro (%)")
+    ax2.plot(ms, c_ood, marker="s", linewidth=1.25, markersize=4.4, color=PAL["occam_r1"], label="Zero-Shot OOD (%)")
+    ax2.plot(ms, c_fol, marker="^", linestyle="--", linewidth=1.15, markersize=4.4, color=PAL["r1_long"], label="FOLIO Logic (%)")
     for m_v, yi, yo, yf in zip(ms, c_id, c_ood, c_fol):
-        ax2.annotate(f"{yo:.1f}", (m_v, yo), xytext=(0, 5.5), textcoords="offset points", ha="center", fontsize=6.7, fontweight="bold", color="#000000")
-        ax2.annotate(f"{yi:.1f}", (m_v, yi), xytext=(0, -10.5), textcoords="offset points", ha="center", fontsize=6.6, fontweight="bold", color="#000000")
-        ax2.annotate(f"{yf:.1f}", (m_v, yf), xytext=(0, -10.5), textcoords="offset points", ha="center", fontsize=6.7, fontweight="bold", color="#000000")
+        ax2.annotate(f"{yo:.1f}", (m_v, yo), xytext=(0, 5.2), textcoords="offset points", ha="center", fontsize=6.6, fontweight="bold", color="#000000")
+        ax2.annotate(f"{yi:.1f}", (m_v, yi), xytext=(0, -10.0), textcoords="offset points", ha="center", fontsize=6.5, fontweight="bold", color="#000000")
+        ax2.annotate(f"{yf:.1f}", (m_v, yf), xytext=(0, -10.0), textcoords="offset points", ha="center", fontsize=6.6, fontweight="bold", color="#000000")
     ax2.set_xticks(ms)
-    ax2.set_xticklabels(["M=4\n(4-Dim)", "M=8\n(Pruned)", "M=16\n(Full Basis)"], fontsize=7.4, color="#000000")
+    ax2.set_xticklabels(["M=4\n(4-Dim)", "M=8\n(Pruned)", "M=16\n(Full Basis)"], fontsize=7.3, color="#000000")
     ax2.set_xlim(2.6, 17.4)
     ax2.set_ylim(63.0, 75.5)
     ax2.set_ylabel("Single-7B Accuracy (%)", color="#000000")
     ax2.set_title("(b) Basis Cardinality (0.25% LoRA)", loc="center", fontweight="bold", color="#000000")
-    ax2.grid(True, linestyle=":", color=PAL["grid"], alpha=0.55)
-    ax2.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#94A3B8", fontsize=6.6, framealpha=0.96)
+    ax2.grid(True, linestyle=":", linewidth=0.50, color=PAL["grid"], alpha=0.65)
+    ax2.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#94A3B8", fontsize=6.5, framealpha=0.96).get_frame().set_linewidth(0.55)
 
-    # Panel (c): Frontier Hard Benchmarks (AIME-2024 + AMC-2023 + GPQA-Diamond, N=268)
+    # Panel (c): Frontier Hard Benchmarks (Baselines Left -> Ours Strictly Rightmost!)
     h2 = t2["surgery7_hard_frontier"]
     h3 = t3["unified_regraded_hard"]
     h_specs = [
-        ("Base-7B", h2["Base-7B"], PAL["base_dark"]),
-        ("OCCAM-7B\nDecWiSE", h2["OCCAM-Qwen-DecWiSE"], PAL["occam_simpo"]),
+        ("Base-7B", h2["Base-7B"], PAL["base_light"]),
         ("R1-7B\n(8k)", h2["R1-Distill-7B-8k"], PAL["r1_long"]),
-        ("OCCAM-Rtr+\nDecWiSE", h2["OCCAM-Router-7B-DecWiSE"], PAL["occam_r1"]),
-        ("Qwen3-8B\n/think", h3["Qwen3-8B-Think"], PAL["base_light"]),
+        ("Qwen3-8B\n(/think)", h3["Qwen3-8B-Think"], PAL["base_dark"]),
+        ("OCCAM-7B\nDecWiSE", h2["OCCAM-Qwen-DecWiSE"], PAL["occam_simpo"]),
         ("OCCAM-Q3\nSimPO", h3["OCCAM-Qwen3-8B-SimPO-Direct"], PAL["occam_sft"]),
+        ("OCCAM-Rtr+\nDecWiSE", h2["OCCAM-Router-7B-DecWiSE"], PAL["occam_r1"]),
     ]
     x3 = np.arange(len(h_specs))
-    w3 = 0.56
+    w3 = 0.54
     h_acc = [d["overall_acc"] for _, d, _ in h_specs]
     h_tok = [d["overall_tokens"] for _, d, _ in h_specs]
     h_col = [c for _, _, c in h_specs]
-    bh = ax3.bar(x3, h_acc, width=w3, color=h_col, edgecolor="#000000", linewidth=0.55, alpha=0.92, zorder=3)
+    bh = ax3.bar(x3, h_acc, width=w3, color=h_col, edgecolor="#000000", linewidth=0.45, alpha=0.94, zorder=3)
+    ax3.axvline(2.5, color="#64748B", linestyle="--", linewidth=0.75, alpha=0.75)
     for bar, v in zip(bh, h_acc):
         ax3.annotate(
             f"{v:.1f}%", (bar.get_x() + bar.get_width() / 2, v), xytext=(0, 2.5), textcoords="offset points",
-            ha="center", fontsize=6.8, fontweight="bold", color="#000000",
-            bbox=dict(boxstyle="round,pad=0.07", facecolor="white", edgecolor="none", alpha=0.84), zorder=6,
+            ha="center", fontsize=6.7, fontweight="bold", color="#000000",
+            bbox=dict(boxstyle="round,pad=0.06", facecolor="white", edgecolor="none", alpha=0.86), zorder=6,
         )
     ax3.set_xticks(x3)
     ax3.set_xticklabels([l for l, _, _ in h_specs], fontsize=6.5, color="#000000")
+    for tl in ax3.get_xticklabels()[3:]:
+        tl.set_fontweight("bold")
     ax3.set_ylim(18, 46.5)
     ax3.set_ylabel("Frontier Hard Accuracy (%)", color="#000000")
     ax3.set_title("(c) Frontier Hard (AIME24/AMC23/GPQA-D)", loc="center", fontweight="bold", color="#000000")
-    ax3.grid(axis="y", linestyle="--", color=PAL["grid"], alpha=0.55, zorder=0)
+    ax3.grid(axis="y", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
 
     ax3_r = ax3.twinx()
     ax3_r.spines["top"].set_visible(False)
-    ln_ht, = ax3_r.plot(x3, h_tok, color=PAL["danger"], marker="D", linewidth=1.55, markersize=4.2, linestyle="-.", zorder=4, label="Avg Tokens")
+    ax3_r.spines["right"].set_linewidth(0.70)
+    ln_ht, = ax3_r.plot(x3, h_tok, color=PAL["danger"], marker="D", linewidth=1.05, markersize=3.8, linestyle="-.", zorder=4, label="Avg Tokens")
     ax3_r.set_ylabel("Avg Tokens", color="#000000")
     ax3_r.tick_params(axis="y", labelcolor="#000000")
     ax3_r.set_ylim(0, 6800)
     for xi, (av, tv) in enumerate(zip(h_acc, h_tok)):
-        dy = 7 if tv > 4400 else -13
+        dy = 7 if tv > 4200 else -12
         ax3_r.annotate(
             f"{tv/1000:.1f}k" if tv >= 1000 else f"{tv:.0f}t",
-            (xi, tv), xytext=(0, dy), textcoords="offset points", ha="center", fontsize=6.4, fontweight="bold", color="#000000",
-            bbox=dict(boxstyle="round,pad=0.10", facecolor="white", edgecolor="#CBD5E1", linewidth=0.4, alpha=0.92), zorder=5,
+            (xi, tv), xytext=(0, dy), textcoords="offset points", ha="center", fontsize=6.3, fontweight="bold", color="#000000",
+            bbox=dict(boxstyle="round,pad=0.08", facecolor="white", edgecolor="#CBD5E1", linewidth=0.35, alpha=0.92), zorder=5,
         )
     from matplotlib.patches import Patch
-    pb3 = Patch(facecolor=PAL["occam_r1"], edgecolor="#000000", linewidth=0.55, label="Acc (%)")
-    ax3.legend([pb3, ln_ht], ["Frontier Acc (%)", "Avg Tokens"], loc="upper left", frameon=True, facecolor="white", edgecolor="#94A3B8", fontsize=6.4, framealpha=0.96)
+    pb3 = Patch(facecolor=PAL["occam_r1"], edgecolor="#000000", linewidth=0.45, label="Frontier Acc (%)")
+    ax3.legend([pb3, ln_ht], ["Frontier Acc (%)", "Avg Tokens"], loc="upper left", frameon=True, facecolor="white", edgecolor="#94A3B8", fontsize=6.4, framealpha=0.96).get_frame().set_linewidth(0.55)
 
     save_locked_canvas(fig, "fig5_ablation_and_horizon")
 
 
 def plot_fig7_qualitative_comparison(raw_traces: Dict[str, List[dict]]):
     """
-    Publication-grade visual qualitative comparison against SOTA baselines & Ground Truth
+    Minimalist publication-grade visual mechanistic comparison against SOTA baselines & Ground Truth
     mined directly from authentic RTX 3090 traces (CLADDER_17640 & ARC_test_MEAP_2005_5_12).
-    Unified Okabe-Ito card colors, pure black (#000000) ink, red-box <cog_router> focus highlight.
+    Panel (a): Planar Arrowhead Causal DAG contrasting collider-opening failure vs. OCCAM's <=13-bit lock,
+               paired with a clean horizontal token-cost bar chart.
+    Panel (b): 3-Field x 4-Year Staggered Harvest Gantt timeline contrasting looping drift vs. OCCAM's
+               isomorphic cycle mapping, paired with a symmetric horizontal token-cost bar chart.
     """
-    from matplotlib.patches import FancyBboxPatch
-    import textwrap
+    from matplotlib.patches import Ellipse, FancyArrowPatch, Rectangle
 
-    test_path = BASE_DIR / "data" / "final_splits" / "test_all_8benchmarks.jsonl"
-    q_map = {r["uid"]: r for r in map(json.loads, test_path.read_text(encoding="utf-8").splitlines()) if r}
     m_occ = {r["uid"]: r for r in raw_traces.get("OCCAM-Router-7B", [])}
     m_r1 = {r["uid"]: r for r in raw_traces.get("R1-Distill-7B", [])}
     m_ts = {r["uid"]: r for r in raw_traces.get("TokenSkip-50-SFT-7B", [])}
@@ -1153,112 +1118,256 @@ def plot_fig7_qualitative_comparison(raw_traces: Dict[str, List[dict]]):
     if uid_a not in m_occ or uid_b not in m_occ:
         return
 
-    def clean_snip(txt: str, max_ch: int = 190) -> str:
-        s = re.sub(r"\s+", " ", txt.strip())
-        if len(s) > max_ch:
-            s = s[:max_ch].rsplit(" ", 1)[0] + " ..."
-        return s
-
-    panels = [
-        {
-            "title": "(a) Causal Confounder Trap (CLadder Official Test: CLADDER_17640)",
-            "q": "Query: Gender and unobserved Residency both directly affect Dept. Competitiveness and Freckles. Compare conditional correlation by Dept. (Method 1) vs. marginal correlation (Method 2). Ground Truth: No.",
-            "rows": [
-                (
-                    f"DeepSeek-R1-7B (8k)  |  {m_r1[uid_a]['tokens']:,} tokens  |  Pred: {m_r1[uid_a]['extracted_answer']}  [WRONG]",
-                    clean_snip(m_r1[uid_a]["output"], 170) + f" [loops for {m_r1[uid_a]['tokens']:,} tokens]",
-                    "#FFF7ED", PAL["danger"], None,
-                ),
-                (
-                    f"TokenSkip-50 (EMNLP '25)  |  {m_ts[uid_a]['tokens']} tokens  |  Pred: {m_ts[uid_a]['extracted_answer']}  [WRONG]",
-                    clean_snip(m_ts[uid_a]["output"], 180),
-                    "#FDF2F8", PAL["scaffold"], None,
-                ),
-                (
-                    f"R1-AdaptThink (EMNLP '25)  |  {m_at[uid_a]['tokens']} tokens  |  Pred: {m_at[uid_a]['extracted_answer']}  [WRONG]",
-                    "Empty <think></think> bypass outputs <answer>Yes</answer> without causal confounder analysis.",
-                    "#FFFBEB", PAL["r1_long"], None,
-                ),
-                (
-                    f"OCCAM (Ours, Zero-Prompt)  |  {m_occ[uid_a]['tokens']} tokens (12.7x shorter)  |  Pred: {m_occ[uid_a]['extracted_answer']}  [CORRECT]",
-                    "<cog_trace> Method 1 conditions on department competitiveness, opening a collider path through unobserved residency status; Method 2 isolates the unconfounded marginal relation. <answer>No</answer>",
-                    "#ECFDF5", PAL["occam_r1"],
-                    "Router Focus: <cog_router> INV_3_Falsification → REP_1_Causal_DAG [Structural_Framing] </cog_router>",
-                ),
-            ],
-        },
-        {
-            "title": "(b) Scientific Framing Trap (ARC-Challenge Official Test: MEAP_2005_5_12)",
-            "q": "Query: A farmer has 3 fields for hay grass harvested only after 2 years of growth. How can he ensure a hay crop every year? (A) Plant each field at 1-year intervals ... (D) Mix warm/cool grasses. Ground Truth: (A).",
-            "rows": [
-                (
-                    f"DeepSeek-R1-7B (8k)  |  {m_r1[uid_b]['tokens']:,} tokens  |  Pred: ({m_r1[uid_b]['extracted_answer']})  [WRONG]",
-                    clean_snip(m_r1[uid_b]["output"], 200) + f" [overthinks to {m_r1[uid_b]['tokens']:,} tokens]",
-                    "#FFF7ED", PAL["danger"], None,
-                ),
-                (
-                    f"TokenSkip-50 (EMNLP '25)  |  {m_ts[uid_b]['tokens']} tokens  |  Pred: ({m_ts[uid_b]['extracted_answer']})  [WRONG]",
-                    clean_snip(m_ts[uid_b]["output"], 215),
-                    "#FDF2F8", PAL["scaffold"], None,
-                ),
-                (
-                    f"R1-AdaptThink (EMNLP '25)  |  {m_at[uid_b]['tokens']} tokens  |  Pred: ({m_at[uid_b]['extracted_answer']})  [WRONG]",
-                    clean_snip(m_at[uid_b]["output"], 215),
-                    "#FFFBEB", PAL["r1_long"], None,
-                ),
-                (
-                    f"OCCAM (Ours, Zero-Prompt)  |  {m_occ[uid_b]['tokens']} tokens (17.3x shorter)  |  Pred: ({m_occ[uid_b]['extracted_answer']})  [CORRECT]",
-                    "<cog_trace> A two-year harvest cycle is isomorphic to staggered task-dependency scheduling; planting each field at 1-year intervals guarantees an annual harvest. <answer>A</answer>",
-                    "#ECFDF5", PAL["occam_r1"],
-                    "Router Focus: <cog_router> META_2_Isomorphic → INV_4_Symmetry [Structural_Framing] </cog_router>",
-                ),
-            ],
-        },
+    tok_a = [
+        int(m_r1[uid_a]["tokens"]),
+        int(m_ts[uid_a]["tokens"]),
+        int(m_at[uid_a]["tokens"]),
+        int(m_occ[uid_a]["tokens"]),
     ]
+    tok_b = [
+        int(m_r1[uid_b]["tokens"]),
+        int(m_ts[uid_b]["tokens"]),
+        int(m_at[uid_b]["tokens"]),
+        int(m_occ[uid_b]["tokens"]),
+    ]
+    ratio_a = tok_a[0] / max(1, tok_a[3])
+    ratio_b = tok_b[0] / max(1, tok_b[3])
+
+    col_burgundy = "#9B3B3B"
+    col_teal = PAL["occam_r1"]
+    col_teal_dark = "#0F4D4A"
+    col_ochre = PAL["r1_long"]
+    col_slate = PAL["scaffold"]
+    col_ink = "#000000"
 
     with plt.rc_context({"figure.constrained_layout.use": False}):
-        fig = plt.figure(figsize=(12.0, 4.95), facecolor="white")
-        for p_idx, pdata in enumerate(panels):
-            ax = fig.add_axes([0.014 + p_idx * 0.496, 0.02, 0.476, 0.94])
-            ax.set_xlim(0, 10)
-            ax.set_ylim(0, 10)
-            ax.axis("off")
+        fig = plt.figure(figsize=(12.0, 3.85), facecolor="white")
 
-            ax.text(5.0, 9.82, pdata["title"], ha="center", va="top", fontsize=9.3, fontweight="bold", color="#000000")
+        # Centered bold pure-black panel titles + whisper-thin vertical center divider
+        fig.text(0.252, 0.968, "(a) Causal Collider Trap (CLadder: CLADDER_17640, GT = No)",
+                 ha="center", va="top", fontsize=9.6, fontweight="bold", color=col_ink)
+        fig.text(0.752, 0.968, "(b) Scientific Framing Trap (ARC-C: MEAP_2005_5_12, GT = A)",
+                 ha="center", va="top", fontsize=9.6, fontweight="bold", color=col_ink)
+        sep = fig.add_axes([0.0, 0.0, 1.0, 1.0], zorder=0)
+        sep.axis("off")
+        sep.plot([0.502, 0.502], [0.04, 0.93], color="#D8DEE6", linewidth=0.75)
 
-            # Query + Ground Truth card
-            q_box = FancyBboxPatch((0.1, 8.10), 9.8, 1.32, boxstyle="round,pad=0.06,rounding_size=0.14",
-                                   facecolor="#F8FAFC", edgecolor="#000000", linewidth=0.95)
-            ax.add_patch(q_box)
-            q_wrap = textwrap.fill(pdata["q"], width=95)
-            ax.text(0.26, 9.28, q_wrap, ha="left", va="top", fontsize=7.1, color="#000000", linespacing=1.26)
+        # =====================================================================
+        # PANEL (a) TOP: Planar Arrowhead Causal DAG (Pearl-style, zero crossings)
+        # =====================================================================
+        ax_dag = fig.add_axes([0.015, 0.440, 0.470, 0.470])
+        ax_dag.set_xlim(0.0, 10.0)
+        ax_dag.set_ylim(0.0, 5.2)
+        ax_dag.axis("off")
 
-            # 4 Model comparison cards (tighter bottom margins + red-box callout on OCCAM router!)
-            card_specs = [
-                (6.42, 1.44),
-                (4.74, 1.44),
-                (3.06, 1.44),
-                (0.18, 2.64),
-            ]
-            for (hdr, body, fc, ec, router_callout), (cy, ch) in zip(pdata["rows"], card_specs):
-                lw = 1.45 if ec == PAL["occam_r1"] else 0.95
-                card = FancyBboxPatch((0.1, cy), 9.8, ch, boxstyle="round,pad=0.06,rounding_size=0.14",
-                                      facecolor=fc, edgecolor=ec, linewidth=lw)
-                ax.add_patch(card)
-                ax.text(0.26, cy + ch - 0.14, hdr, ha="left", va="top", fontsize=7.3, fontweight="bold", color="#000000")
-                if router_callout:
-                    # Red-box zoomed focus highlight around OCCAM's <cog_router> causal switch!
-                    r_box = FancyBboxPatch((0.24, cy + ch - 1.12), 9.52, 0.54,
-                                           boxstyle="round,pad=0.04,rounding_size=0.09",
-                                           facecolor="#FFFFFF", edgecolor=PAL["zoom_red"], linewidth=1.10, zorder=4)
-                    ax.add_patch(r_box)
-                    ax.text(0.36, cy + ch - 0.85, router_callout, ha="left", va="center",
-                            fontsize=6.65, fontweight="bold", color="#000000", zorder=5)
-                    b_wrap = textwrap.fill(body, width=96)
-                    ax.text(0.26, cy + ch - 1.28, b_wrap, ha="left", va="top", fontsize=6.85, color="#000000", linespacing=1.24)
-                else:
-                    b_wrap = textwrap.fill(body, width=96)
-                    ax.text(0.26, cy + ch - 0.48, b_wrap, ha="left", va="top", fontsize=6.85, color="#000000", linespacing=1.22)
+        # Node geometry (completely planar embedding; status embedded cleanly inside C & U)
+        nodes = {
+            "X": (1.42, 2.08, 2.15, 0.98, "#FFFFFF", "#334155", "-", 1.05, "Gender (X)", None),
+            "C": (4.92, 3.22, 2.65, 1.14, "#FBF2F2", col_burgundy, "-", 1.15, "Dept. Comp. (C)", "[Collider]"),
+            "U": (8.55, 3.22, 2.45, 1.14, "#F8FAFC", "#64748B", "--", 1.05, "Residency (U)", "(Unobserved)"),
+            "Y": (8.55, 1.28, 2.15, 0.98, "#F0F9F8", col_teal, "-", 1.15, "Freckles (Y)", None),
+        }
+
+        # Subtle dashed conditioning box around Collider C (standard Pearl conditioning cue)
+        ax_dag.add_patch(Rectangle(
+            (4.92 - 1.44, 3.22 - 0.67), 2.88, 1.34,
+            facecolor="none", edgecolor=col_burgundy, linestyle=":", linewidth=0.90, zorder=2,
+        ))
+
+        for key, (cx, cy, w, h, fc, ec, ls, lw, lbl, sub) in nodes.items():
+            ax_dag.add_patch(Ellipse(
+                (cx, cy), width=w, height=h, facecolor=fc, edgecolor=ec,
+                linestyle=ls, linewidth=lw, zorder=3,
+            ))
+            if sub is None:
+                ax_dag.text(cx, cy, lbl, ha="center", va="center",
+                            fontsize=7.8, fontweight="bold" if key == "Y" else "normal",
+                            color=col_ink, zorder=4)
+            else:
+                ax_dag.text(cx, cy + 0.16, lbl, ha="center", va="center",
+                            fontsize=7.6, fontweight="bold" if key == "C" else "normal",
+                            color=col_ink, zorder=4)
+                ax_dag.text(cx, cy - 0.22, sub, ha="center", va="center",
+                            fontsize=6.8, fontweight="bold" if key == "C" else "normal",
+                            style="italic" if key == "U" else "normal",
+                            color=col_burgundy if key == "C" else "#475569", zorder=4)
+
+        def dag_arrow(p0, p1, color="#475569", ls="-", lw=1.05, rad=0.0, ms=9.5, z=2):
+            arr = FancyArrowPatch(
+                p0, p1,
+                arrowstyle="-|>",
+                connectionstyle=f"arc3,rad={rad}",
+                color=color, linestyle=ls, linewidth=lw, mutation_scale=ms, zorder=z,
+            )
+            ax_dag.add_patch(arr)
+
+        # Exact 5 edges of CLADDER_17640 Arrowhead DAG (kissing ellipse perimeters cleanly)
+        dag_arrow((2.38, 2.40), (3.62, 2.94), color="#475569", ls="-", lw=1.05, ms=9.5)         # X -> C
+        dag_arrow((7.30, 3.22), (6.26, 3.22), color="#64748B", ls="--", lw=1.05, ms=9.5)        # U -> C
+        dag_arrow((5.92, 2.72), (7.62, 1.66), color="#475569", ls="-", lw=1.05, ms=9.5)         # C -> Y
+        dag_arrow((8.55, 2.63), (8.55, 1.80), color="#64748B", ls="--", lw=1.05, ms=9.5)        # U -> Y
+        dag_arrow((2.50, 1.94), (7.45, 1.38), color=col_teal, ls="-", lw=1.60, ms=10.5, z=3)    # X -> Y (direct/marginal)
+
+        # Spurious collider path cue arching cleanly ABOVE Collider C with wide whitespace
+        spurious = FancyArrowPatch(
+            (1.95, 2.70), (7.95, 3.92),
+            arrowstyle="<->",
+            connectionstyle="arc3,rad=-0.26",
+            color=col_burgundy, linestyle="--", linewidth=0.95, mutation_scale=8.5, zorder=2,
+        )
+        ax_dag.add_patch(spurious)
+        ax_dag.text(4.95, 4.92,
+                    "Method 1 (cond. on C): opens spurious path X \u2013 U \u2192 Y  (R1 fails)",
+                    ha="center", va="center", fontsize=7.35, fontweight="bold", color=col_burgundy, zorder=5)
+
+        # Clean OCCAM resolution strip directly beneath DAG
+        ax_dag.plot([0.15, 0.55], [0.35, 0.35], color=col_teal, linewidth=1.65, solid_capstyle="round")
+        ax_dag.text(0.70, 0.35,
+                    "OCCAM (\u226413 bits, INV_3 \u2192 REP_1): avoids C \u2192 marginal X \u2192 Y (No)",
+                    ha="left", va="center", fontsize=7.45, fontweight="bold", color=col_teal_dark)
+
+        # =====================================================================
+        # PANEL (b) TOP: 3-Field x 4-Year Staggered Harvest Gantt Timeline
+        # =====================================================================
+        ax_gantt = fig.add_axes([0.562, 0.545, 0.418, 0.335])
+        ax_gantt.set_xlim(-0.12, 4.62)
+        ax_gantt.set_ylim(-0.55, 2.95)
+        ax_gantt.spines["top"].set_visible(False)
+        ax_gantt.spines["right"].set_visible(False)
+        ax_gantt.spines["left"].set_linewidth(0.70)
+        ax_gantt.spines["bottom"].set_linewidth(0.70)
+
+        # Highlight continuous annual harvest zone (Yr 2 -> Yr 4)
+        ax_gantt.axvspan(2.0, 4.0, facecolor="#EFF8F7", edgecolor="none", zorder=0)
+        for yr in range(5):
+            ax_gantt.axvline(yr, color="#E2E8F0", linestyle="--", linewidth=0.65, zorder=1)
+
+        field_specs = [
+            (2, 0.0, 2.0, "Field 1"),
+            (1, 1.0, 3.0, "Field 2"),
+            (0, 2.0, 4.0, "Field 3"),
+        ]
+        bar_h = 0.48
+        for yi, x0, x1, _ in field_specs:
+            ax_gantt.add_patch(Rectangle(
+                (x0, yi - bar_h / 2), x1 - x0, bar_h,
+                facecolor="#CBE7E4", edgecolor=col_teal, linewidth=0.95, zorder=3,
+            ))
+            ax_gantt.text((x0 + x1) / 2, yi, "2-yr growth", ha="center", va="center",
+                          fontsize=7.3, fontweight="bold", color=col_teal_dark, zorder=4)
+            # Harvest marker at end of 2-year growth
+            ax_gantt.scatter([x1], [yi], marker="D", s=34, facecolor=col_teal,
+                             edgecolor="#FFFFFF", linewidth=0.75, zorder=5)
+            ax_gantt.text(x1 + 0.10, yi, f"Yr {int(x1)}", ha="left", va="center",
+                          fontsize=7.2, fontweight="bold", color=col_teal_dark, zorder=5)
+
+        # Clean 1-year stagger shift double-arrow inside empty staircase pocket
+        stagger_arr = FancyArrowPatch(
+            (0.03, 1.0), (0.97, 1.0),
+            arrowstyle="<->",
+            color="#334155", linewidth=0.90, mutation_scale=8.0, zorder=4,
+        )
+        ax_gantt.add_patch(stagger_arr)
+        ax_gantt.text(0.50, 1.18, "1-yr shift", ha="center", va="bottom",
+                      fontsize=7.2, fontweight="bold", color="#334155")
+
+        # Small crisp legend note in open bottom-left corner (Yr 0..1.85, y=0)
+        ax_gantt.scatter([0.16], [0.0], marker="D", s=26, facecolor=col_teal, edgecolor="#FFFFFF", linewidth=0.6, zorder=5)
+        ax_gantt.text(0.32, 0.0, "= Annual harvest", ha="left", va="center",
+                      fontsize=7.2, color="#334155")
+
+        # Top bracket over continuous annual harvest window (Yr 2..Yr 4)
+        ax_gantt.plot([2.0, 2.0, 4.0, 4.0], [2.44, 2.58, 2.58, 2.44], color=col_teal, linewidth=0.85, zorder=4)
+        ax_gantt.text(3.0, 2.66, "Continuous annual crop (Yr 2, 3, 4) \u2192 (A)",
+                      ha="center", va="bottom", fontsize=7.4, fontweight="bold", color=col_teal_dark)
+
+        ax_gantt.set_yticks([0, 1, 2])
+        ax_gantt.set_yticklabels(["Field 3", "Field 2", "Field 1"], fontsize=7.8, color=col_ink)
+        ax_gantt.set_xticks([0, 1, 2, 3, 4])
+        ax_gantt.set_xticklabels(["Yr 0", "Yr 1", "Yr 2", "Yr 3", "Yr 4"], fontsize=7.6, color=col_ink)
+        ax_gantt.tick_params(axis="both", length=3.0, width=0.65, pad=2.5)
+
+        # Clean OCCAM resolution strip aligned identically with Panel (a)
+        ax_note_b = fig.add_axes([0.515, 0.440, 0.470, 0.075])
+        ax_note_b.set_xlim(0.0, 10.0)
+        ax_note_b.set_ylim(0.0, 1.0)
+        ax_note_b.axis("off")
+        ax_note_b.plot([0.15, 0.55], [0.42, 0.42], color=col_teal, linewidth=1.65, solid_capstyle="round")
+        ax_note_b.text(0.70, 0.42,
+                       "OCCAM (\u226413 bits, META_2 \u2192 INV_4): maps 2-yr cycle \u2192 stagger (A)",
+                       ha="left", va="center", fontsize=7.45, fontweight="bold", color=col_teal_dark)
+
+        # =====================================================================
+        # BOTTOM ROW (BOTH PANELS): Minimalist Horizontal Token-Cost Bar Charts
+        # =====================================================================
+        bar_configs = [
+            {
+                "rect": [0.132, 0.105, 0.348, 0.300],
+                "toks": tok_a,
+                "xlim": 4300,
+                "xticks": [0, 1000, 2000],
+                "labels": [
+                    f"{tok_a[0]:,}t \u2192 Yes (Wrong, loops)",
+                    f"{tok_a[1]:,}t \u2192 Yes (Wrong)",
+                    f"{tok_a[2]:,}t \u2192 Yes (Wrong, bypass)",
+                    f"{tok_a[3]:,}t ({ratio_a:.1f}\u00d7) \u2192 No (Correct)",
+                ],
+            },
+            {
+                "rect": [0.632, 0.105, 0.348, 0.300],
+                "toks": tok_b,
+                "xlim": 5950,
+                "xticks": [0, 1000, 2000, 3000],
+                "labels": [
+                    f"{tok_b[0]:,}t \u2192 (D) (Wrong, loops)",
+                    f"{tok_b[1]:,}t \u2192 (D) (Wrong)",
+                    f"{tok_b[2]:,}t \u2192 (D) (Wrong)",
+                    f"{tok_b[3]:,}t ({ratio_b:.1f}\u00d7) \u2192 (A) (Correct)",
+                ],
+            },
+        ]
+
+        y_pos = [3, 2, 1, 0]
+        model_names = ["DeepSeek-R1-7B", "TokenSkip-50 ('25)", "R1-AdaptThink ('25)", "OCCAM (Ours)"]
+        bar_colors = [col_ochre, col_slate, col_slate, col_teal]
+
+        for cfg in bar_configs:
+            ax_b = fig.add_axes(cfg["rect"])
+            ax_b.set_xlim(0, cfg["xlim"])
+            ax_b.set_ylim(-0.58, 3.58)
+            ax_b.spines["top"].set_visible(False)
+            ax_b.spines["right"].set_visible(False)
+            ax_b.spines["left"].set_linewidth(0.70)
+            ax_b.spines["bottom"].set_linewidth(0.70)
+            ax_b.xaxis.grid(True, linestyle="--", linewidth=0.55, color="#E2E8F0", zorder=0)
+            ax_b.set_axisbelow(True)
+
+            # Soft highlight wash strictly on OCCAM (Ours) row at bottom
+            ax_b.axhspan(-0.46, 0.46, facecolor="#EDF7F6", edgecolor="none", zorder=0)
+
+            for yi, tv, col, txt in zip(y_pos, cfg["toks"], bar_colors, cfg["labels"]):
+                draw_v = max(tv, cfg["xlim"] * 0.008)  # Keep 7t sliver cleanly visible
+                ax_b.barh(yi, draw_v, height=0.50, color=col, edgecolor="none", zorder=3)
+                is_ours = (yi == 0)
+                ax_b.text(
+                    draw_v + cfg["xlim"] * 0.018, yi, txt,
+                    ha="left", va="center",
+                    fontsize=7.35,
+                    fontweight="bold" if is_ours else "normal",
+                    color=col_teal_dark if is_ours else (col_burgundy if yi == 3 else "#334155"),
+                    zorder=4,
+                )
+
+            ax_b.set_yticks(y_pos)
+            ax_b.set_yticklabels(model_names, fontsize=7.6, color=col_ink)
+            # Bold ONLY OCCAM (Ours) y-tick label
+            for lbl in ax_b.get_yticklabels():
+                if "OCCAM" in lbl.get_text():
+                    lbl.set_fontweight("bold")
+            ax_b.set_xticks(cfg["xticks"])
+            ax_b.set_xticklabels([f"{x:,}" for x in cfg["xticks"]], fontsize=7.3, color=col_ink)
+            ax_b.set_xlabel("Output Tokens (Lower is Better)", fontsize=7.6, color=col_ink, labelpad=2.5)
+            ax_b.tick_params(axis="both", length=2.8, width=0.65, pad=2.5)
 
         save_locked_canvas(fig, "fig7_qualitative_comparison")
 
@@ -1309,9 +1418,10 @@ def write_related_work_comparison_table():
         ("TokenSkip-50~\\cite{xia2025tokenskip}", "Surprisal Pruning", "None", "Degraded", "Yes", "Scalar Ratio", "1 GPU (SFT)"),
         ("LightThinker / Coconut~\\cite{zhang2025lightthinker,hao2024coconut}", "Latent / Gist Compression", "None", "No (Opaque)", "Yes", "No", "Multi-GPU / SFT"),
         ("DEER / ES-CoT~\\cite{yang2025deer,mao2025escot}", "Inference Early Exit", "None", "Yes", "Yes", "Confidence", "Training-Free"),
+        ("NoThinking / R1-NoThink~\\cite{ma2025nothinking}", "Empty-Think Bypass", "None", "Yes", "Yes", "No", "Training-Free"),
         ("Thinkless / AdaptThink~\\cite{fang2025thinkless,zhang2025adaptthink}", "Binary RL Mode Gate", "None", "Yes", "Yes", "Binary Gate", "Multi-GPU RL"),
         ("RouteLLM~\\cite{ong2025routellm}", "External Query Router", "None", "Yes", "No (Encoder)", "Model-Level", "External Clf."),
-        ("\\textbf{OCCAM (Ours)}", "\\textbf{Mental-Model + DecWiSE}", "\\textbf{$\\mathcal{M}_{16}$ Formal}", "\\textbf{Yes (Slots)}", "\\textbf{Yes (0 Prompt)}", "\\textbf{MDL Regime}", "\\textbf{1 RTX 3090}"),
+        ("\\textbf{OCCAM (Ours)}", "\\textbf{Mental-Model + DecWiSE}", "\\textbf{$\\mathcal{M}_{16}$ Schema}", "\\textbf{Yes (Slots)}", "\\textbf{Yes (0 Prompt)}", "\\textbf{MDL Regime}", "\\textbf{1 GPU (Train)}"),
     ]
     lines = [
         "\\begin{table*}[t]",
@@ -1319,15 +1429,15 @@ def write_related_work_comparison_table():
         "\\occamtabfont",
         "\\renewcommand{\\arraystretch}{1.08}",
         "\\setlength{\\tabcolsep}{\\occamtabsep}",
-        "\\caption{\\textbf{Structural Comparison of Representative Efficient Reasoning Paradigms (2022--2026) and OCCAM.} Prior methods optimize surface token ratios, opaque latent vectors, inference-only early stopping, or binary length switches without formal cognitive invariants. OCCAM unifies formal neuro-cognitive priors, zero-prompt compilation, step-level auditability, rate-distortion regime routing, and single-GPU post-training.}",
+        "\\caption{\\textbf{Structural Comparison of Representative Efficient Reasoning Paradigms (2022--2026) and OCCAM.} Prior methods optimize surface token ratios, opaque latent vectors, inference-only early stopping, or binary thinking switches without explicit reasoning schemas. OCCAM unifies structured reasoning primitives, zero-prompt compilation, step-level auditability, rate-distortion regime routing, and single-GPU post-training (1$\\times$ 24\\,GB RTX 3090 for all training and single-engine 7B/8B serving; two-model \\texttt{OCCAM-Router-7B+} combines 15.24B resident weights, $\\approx 30.5$\\,GB \\texttt{bf16}).}",
         "\\label{tab:related_comparison}",
         "\\begin{tabularx}{\\textwidth}{L c c c c c c}",
         "\\toprule",
-        "\\rowcolor{gray!12} \\textbf{Method / Paradigm} & \\textbf{Mechanism} & \\textbf{Cognitive Priors} & \\textbf{Auditable} & \\textbf{Zero Prompt} & \\textbf{Adaptivity} & \\textbf{Training Cost} \\\\",
+        "\\rowcolor{gray!10} \\textbf{Method / Paradigm} & \\textbf{Mechanism} & \\textbf{Cognitive Priors} & \\textbf{Auditable} & \\textbf{Zero Prompt} & \\textbf{Adaptivity} & \\textbf{Training Cost} \\\\",
         "\\midrule",
     ]
     for idx, r in enumerate(rows):
-        pref = "\\rowcolor{teal!12} " if idx == len(rows) - 1 else ("\\rowcolor{gray!5} " if idx % 2 == 1 else "")
+        pref = "\\rowcolor{teal!8} " if idx == len(rows) - 1 else ("\\rowcolor{gray!4} " if idx % 2 == 1 else "")
         lines.append(f"{pref}{r[0]} & {r[1]} & {r[2]} & {r[3]} & {r[4]} & {r[5]} & {r[6]} \\\\")
         if idx == len(rows) - 2:
             lines.append("\\midrule")
@@ -1337,44 +1447,43 @@ def write_related_work_comparison_table():
 
 def write_primitives_provenance_table():
     """
-    Main-Text Section III-B Table: Canonical Mathematical/Decision-Theoretic Lineage &
-    Prefrontal-Hippocampal Neuro-Computational Endorsement of All 16 Cognitive Primitives (M_16).
+    Clean, domain-authentic taxonomy of the 16 structured reasoning primitives (M_16)
+    organized across four functional families without pseudo-neuroscience padding.
     """
     rows_spec = [
-        # (ID, Dim, Archetype, Founding Authority, Brain Neural Mechanism)
-        ("META\\_1", "D1", "Backward Goal Inversion", "Jacobi (1842); P\\'olya~\\cite{polya1945}; Newell \\& Simon~\\cite{newell1972} [Turing/Nobel]", "rlPFC (BA10) hierarchical subgoal branching~\\cite{koechlin2007}"),
-        ("META\\_2", "D1", "Contrastive Structure Mapping", "Gentner~\\cite{gentner1983} [Rumelhart]; Holyoak \\& Thagard (1989)", "Frontopolar BA10 \\& dlPFC relational integration~\\cite{bunge2005}"),
-        ("META\\_3", "D1", "Cybernetic Feedback Backtrack", "Wiener~\\cite{wiener1948}; Nelson \\& Narens (1990)", "dACC conflict monitoring \\& executive control~\\cite{botvinick2001}"),
-        ("META\\_4", "D1", "Epistemic Closure Gating", "Stanovich~\\cite{stanovich2011}; Fleming \\& Dolan~\\cite{fleming2012}", "Anterior PFC metacognitive confidence gating~\\cite{fleming2012}"),
-        ("INV\\_1", "D2", "Axiomatic Reduction", "Hilbert (1899); Newell, Shaw \\& Simon~\\cite{newell1972} [Turing]", "vlPFC/dlPFC deductive rule network~\\cite{goel2003}"),
-        ("INV\\_2", "D2", "MDL Parsimony Razor", "Shannon~\\cite{shannon1948}; Rissanen~\\cite{rissanen1978}; Gr\\\"unwald~\\cite{grunwald2007}", "Cortical predictive coding \\& free-energy minimization~\\cite{friston2010}"),
-        ("INV\\_3", "D2", "Popperian Falsification", "Popper~\\cite{popper1959}; Wason (1960)", "rIFG/dlPFC confirmation-bias inhibition~\\cite{houde2000}"),
-        ("INV\\_4", "D2", "Symmetry \\& Conservation", "Noether~\\cite{noether1918}; Weyl (1952); P\\'olya~\\cite{polya1945}", "Intraparietal sulcus (IPS) invariance coding~\\cite{dehaene2004}"),
-        ("REP\\_1", "D3", "Structural Causal DAG", "Pearl~\\cite{pearl2009} [ACM Turing Award]; Forrester (1961)", "OFC--hippocampal causal transition map~\\cite{wikenheiser2016}"),
-        ("REP\\_2", "D3", "Min-Cut Bottleneck Lock", "Ford \\& Fulkerson~\\cite{ford1956}; Karp~\\cite{karp1972} [Turing]", "Dorsal attention network bottleneck gating~\\cite{marois2005}"),
-        ("REP\\_3", "D3", "Multi-Order DP State Tree", "Bellman~\\cite{bellman1957}; Howard (1960)", "Hippocampal--mPFC prospective episodic replay~\\cite{mattar2018}"),
-        ("REP\\_4", "D3", "Relational Graph Topology", "Tarjan~\\cite{tarjan1972} [Turing]; Anderson~\\cite{anderson1972} [Nobel]", "Entorhinal--hippocampal relational grid map~\\cite{behrens2018}"),
-        ("OP\\_1", "D4", "Bayesian Base-Rate Calibration", "Bayes (1763); Tversky \\& Kahneman~\\cite{tversky1974} [Nobel]", "LIP/dlPFC log-likelihood ratio accumulation~\\cite{yang2007}"),
-        ("OP\\_2", "D4", "Minimax / Blotto Assignment", "Borel~\\cite{borel1921}; von Neumann~\\cite{vonneumann1944}; Nash~\\cite{nash1950} [Nobel]; Kuhn~\\cite{kuhn1955}", "mPFC \\& TPJ strategic opponent modeling~\\cite{coricelli2009}"),
-        ("OP\\_3", "D4", "Jensen Convexity \\& Tail Risk", "Jensen~\\cite{jensen1906}; Arrow~\\cite{arrow1965} [Nobel]", "Anterior insula \\& striatum risk encoding~\\cite{preuschoff2006}"),
-        ("OP\\_4", "D4", "Marginal \\& Sunk-Cost Pruning", "Kantorovich~\\cite{kantorovich1939}; Samuelson~\\cite{samuelson1947}; Thaler~\\cite{thaler1980} [Nobel]", "vmPFC marginal subjective value coding~\\cite{kable2007}"),
+        ("META\\_1", "F1: Control", "Backward Goal Inversion", "Work backward from terminal target constraints to prune forward search branches~\\cite{polya1945,newell1972}", "Multi-step planning, constrained puzzles"),
+        ("META\\_2", "F1: Control", "Relational Structure Mapping", "Strip surface wording to map problem entities onto an isomorphic canonical structure~\\cite{gentner1983}", "Scientific framing, analogical transfer"),
+        ("META\\_3", "F1: Control", "Checkpoint Backtracking", "Audit intermediate state residuals and backtrack cleanly upon constraint violation~\\cite{newell1972}", "Deductive consistency, error recovery"),
+        ("META\\_4", "F1: Control", "Epistemic Closure Gating", "Separate stated premises from unstated background assumptions before concluding~\\cite{nelson1990}", "First-order logic, undecidable queries"),
+        ("INV\\_1", "F2: Invariants", "Axiomatic Reduction", "Strip heuristic shortcuts and derive answers strictly from governing definitions~\\cite{johnsonlaird1983}", "Formal logic, rule-based deduction"),
+        ("INV\\_2", "F2: Invariants", "MDL Parsimony Filtering", "Select the minimal sufficient hypothesis explaining all observed constraints~\\cite{shannon1948,rissanen1978,grunwald2007}", "Diagnostic selection, hypothesis elimination"),
+        ("INV\\_3", "F2: Invariants", "Counterexample Falsification", "Probe candidate claims via disconfirming edge cases or confounders before accepting~\\cite{popper1959}", "Causal traps, confirmation-bias tasks"),
+        ("INV\\_4", "F2: Invariants", "Symmetry \\& Conservation", "Exploit structural invariance or conservation laws to collapse search degree~\\cite{polya1945}", "Combinatorics, periodic/cyclic reasoning"),
+        ("REP\\_1", "F3: Structure", "Causal DAG Identification", "Construct the causal graph and separate observational association from intervention~\\cite{pearl2009}", "Causal inference (CLadder), collider traps"),
+        ("REP\\_2", "F3: Structure", "Bottleneck Localization", "Identify the single binding capacity or logical constraint while ignoring slack terms~\\cite{ford1956}", "Scheduling, rate-limiting word problems"),
+        ("REP\\_3", "F3: Structure", "Sequential State Tracking", "Maintain an explicit indexed state vector across ordered transition steps~\\cite{bellman1957}", "Object tracking, permutation sequences"),
+        ("REP\\_4", "F3: Structure", "Relational Graph Ordering", "Assemble pairwise comparisons into a global directed graph or topological order~\\cite{newell1972}", "Transitive ordering, entity relations"),
+        ("OP\\_1", "F4: Quantitative", "Bayesian Base-Rate Update", "Combine prior base rates with conditional likelihoods rather than inverse fallacies~\\cite{tversky1974}", "Probabilistic judgment, noisy evidence"),
+        ("OP\\_2", "F4: Quantitative", "Strategic Equilibrium Check", "Model agent incentives and best-response allocations over payoff matrices~\\cite{nash1950}", "Multi-agent allocation, competitive games"),
+        ("OP\\_3", "F4: Quantitative", "Convexity \\& Tail-Risk Bound", "Account for nonlinear payoff curvature and worst-case extrema instead of averages~\\cite{tversky1974}", "Risk evaluation, extremal bounds"),
+        ("OP\\_4", "F4: Quantitative", "Marginal Opportunity Calculus", "Prune sunk-cost distractors and evaluate strictly forward marginal rates~\\cite{tversky1974}", "Resource allocation, arithmetic optimization"),
     ]
     lines = [
         "\\begin{table*}[t]",
         "\\centering",
         "\\occamtabfont",
-        "\\renewcommand{\\arraystretch}{1.12}",
+        "\\renewcommand{\\arraystretch}{1.08}",
         "\\setlength{\\tabcolsep}{\\occamtabsep}",
-        "\\caption{\\textbf{Canonical Scientific Lineage and Cognitive Neuroscience Basis of the 16 Orthogonal Cognitive Primitives ($\\mathcal{M}_{16}$).} Every primitive satisfies dual mathematical and neuro-computational endorsement across Marr's four computational levels. Cortical abbreviations: rlPFC/dlPFC/vlPFC/aPFC/mPFC/vmPFC (rostrolateral, dorsolateral, ventrolateral, anterior, medial, and ventromedial prefrontal cortex), BA10 (Brodmann area 10), dACC (dorsal anterior cingulate cortex), rIFG (right inferior frontal gyrus), IPS (intraparietal sulcus), OFC (orbitofrontal cortex), DAN (dorsal attention network), TPJ (temporoparietal junction), and LIP (lateral intraparietal area).}",
+        "\\caption{\\textbf{Functional Taxonomy of the 16 Structured Reasoning Primitives ($\\mathcal{M}_{16}$).} Prefix codes \\texttt{META}, \\texttt{INV}, \\texttt{REP}, and \\texttt{OP} denote metacognitive search controls (F1), logical invariants (F2), structural representations (F3), and quantitative operators (F4) emitted inside \\texttt{<cog\\_router>} during Stage~1 compile-time distillation and zero-prompt inference.}",
         "\\label{tab:primitives_provenance}",
-        "\\begin{tabularx}{\\textwidth}{l c >{\\raggedright\\arraybackslash}p{0.21\\textwidth} L L}",
+        "\\begin{tabularx}{\\textwidth}{l c >{\\raggedright\\arraybackslash}p{0.20\\textwidth} L >{\\raggedright\\arraybackslash}p{0.22\\textwidth}}",
         "\\toprule",
-        "\\rowcolor{gray!12} \\textbf{ID} & \\textbf{Dim.} & \\textbf{Canonical Archetype} & \\textbf{Founding Scientific Authority} & \\textbf{Cortical / Neural Mechanism} \\\\",
+        "\\rowcolor{gray!10} \\textbf{ID} & \\textbf{Family} & \\textbf{Primitive Name} & \\textbf{Operational Role} & \\textbf{Primary Task Regime} \\\\",
         "\\midrule",
     ]
-    for idx, (pid, dim, arch, auth, brain) in enumerate(rows_spec):
-        shade = "\\rowcolor{gray!5} " if idx % 2 == 1 else ""
-        lines.append(f"{shade}\\texttt{{{pid}}} & {dim} & {arch} & {auth} & {brain} \\\\")
+    for idx, (pid, fam, name, role, regime) in enumerate(rows_spec):
+        shade = "\\rowcolor{gray!4} " if idx % 2 == 1 else ""
+        lines.append(f"{shade}\\texttt{{{pid}}} & {fam} & {name} & {role} & {regime} \\\\")
         if idx in (3, 7, 11):
             lines.append("\\midrule")
     lines.extend(["\\bottomrule", "\\end{tabularx}", "\\end{table*}"])
@@ -1418,24 +1527,24 @@ def write_latex_tables(metrics_map: Dict[str, dict], mcnemar_results: dict, flag
         "\\occamtabfont",
         "\\renewcommand{\\arraystretch}{1.02}",
         "\\setlength{\\tabcolsep}{\\occamtabsep}",
-        "\\caption{\\textbf{Main In-Distribution Evaluation Across Five Public Reasoning Benchmarks ($N=3,223$ Official Test Problems, $0.00\\%$ 13-Gram Overlap).} \\textbf{Frame-4} averages causal, compositional, scientific, and deductive suites ($N=2,723$). \\textbf{ID Micro} reports overall micro-accuracy ($\\pm 95\\%$ bootstrap confidence interval, CI), and \\textbf{KV} denotes dynamic 16-bit brain floating-point (\\texttt{bf16}) key--value cache memory per query (MB, accounting for architecture-specific KV head counts: $0.0352$ for 3B, $0.0547$ for Qwen2.5/R1-7B, and $0.1406$ MB/token for 36-layer Qwen3-8B). $^{\\dagger}$\\texttt{Ext-RouteLLM-7B} trains on our \\texttt{OCCAM-2K} regime labels with frozen embeddings ($+272.7$\\,s external pass) to dispatch unmodified \\texttt{Base-7B} versus \\texttt{DeepSeek-R1-7B}. \\texttt{OCCAM-Router-7B+ (DecWiSE)} applies zero-training decoupled attention-vs-FFN interpolation ($\\gamma_{\\text{attn}}{=}1.00, \\gamma_{\\text{ffn}}{=}0.25$) with the $3.5$\\,K prefill gate, surpassing both \\texttt{Ext-RouteLLM-7B} and 8.19B \\texttt{Qwen3-8B (/think)} while cutting tokens by $54.4\\%$ vs.\\ R1 and $67.3\\%$ vs.\\ Qwen3. Best values are \\textbf{bold}, second-best are \\underline{underlined}, and our models are shaded in pale teal.}",
+        "\\caption{\\textbf{Main In-Distribution Evaluation Across Five Public Reasoning Benchmarks ($N=3,223$ Official Test Problems, $0.00\\%$ 13-Gram Overlap).} \\textbf{Frame-4} is the unweighted macro average across causal, compositional, scientific, and deductive suites ($N=2,723$). \\textbf{ID Micro} reports sample-weighted micro-accuracy across all $N=3,223$ items ($\\pm 95\\%$ bootstrap confidence interval, CI; unweighted 5-benchmark ID Macro is $72.67\\%$ for \\texttt{OCCAM-Router-7B+}, $72.30\\%$ for \\texttt{Ext-RouteLLM-7B}, $69.51\\%$ for \\texttt{R1-7B}, and $68.60\\%$ for \\texttt{Qwen3-8B /think}). \\textbf{KV} denotes generated-output (decode) 16-bit brain floating-point (\\texttt{bf16}) key--value cache memory per query in binary MiB ($\\mathcal{M}_{\\mathrm{KV}}^{\\mathrm{gen}}(L_{\\mathrm{out}})$: $0.0352$ for 3B, $0.0547$ for 28-layer/4-KV-head Qwen2.5/R1-7B, and $0.1406$ MiB/token for 36-layer/8-KV-head Qwen3-8B). $^{\\dagger}$\\texttt{Ext-RouteLLM-7B} trains on our \\texttt{OCCAM-2K} regime labels with frozen embeddings ($+272.7$\\,s external pass) to dispatch unmodified \\texttt{Base-7B} versus \\texttt{DeepSeek-R1-7B}. \\texttt{OCCAM-Router-7B+ (DecWiSE)} (15.24B combined resident / 7.62B active) cuts same-architecture decode KV by $54.4\\%$ vs.\\ R1 ($36.4$ vs.\\ $79.7$\\,MiB) and cuts tokens by $67.3\\%$ vs.\\ 6k-capped \\texttt{Qwen3-8B (/think)}. Best values are \\textbf{bold}, second-best are \\underline{underlined} (among chain-of-thought methods for Tokens/KV), and our models are shaded in pale teal.}",
         "\\label{tab:main_results}",
         "\\begin{tabularx}{\\textwidth}{l Y Y Y Y Y c c Y Y}",
         "\\toprule",
-        "\\rowcolor{gray!12} \\textbf{Model / Paradigm} & \\textbf{CLad.} & \\textbf{BBH} & \\textbf{ARC-C} & \\textbf{LogiQA} & \\textbf{MATH} & \\textbf{Frame-4} & \\textbf{ID Micro} & \\textbf{Tokens} & \\textbf{KV} \\\\",
-        "\\rowcolor{gray!12} \\textit{(Backbone \\& Alignment)} & ($450$) & ($450$) & ($1172$) & ($651$) & ($500$) & (\\% $\\uparrow$) & (\\% $\\pm$ CI $\\uparrow$) & (Avg $\\downarrow$) & (MB $\\downarrow$) \\\\",
+        "\\rowcolor{gray!10} \\textbf{Model / Paradigm} & \\textbf{CLad.} & \\textbf{BBH} & \\textbf{ARC-C} & \\textbf{LogiQA} & \\textbf{MATH} & \\textbf{Frame-4} & \\textbf{ID Micro} & \\textbf{Tokens} & \\textbf{KV} \\\\",
+        "\\rowcolor{gray!10} \\textit{(Backbone \\& Alignment)} & ($450$) & ($450$) & ($1172$) & ($651$) & ($500$) & (Mac $\\uparrow$) & (\\% $\\pm$ CI $\\uparrow$) & (Avg $\\downarrow$) & (MiB $\\downarrow$) \\\\",
         "\\midrule",
     ]
     for entry in t1_order:
         if isinstance(entry, tuple):
             hdr_safe = entry[1].replace("&", "\\&")
-            lines1.append(f"\\rowcolor{{gray!6}} \\multicolumn{{10}}{{l}}{{\\textit{{\\textbf{{{hdr_safe}}}}}}} \\\\")
+            lines1.append(f"\\rowcolor{{gray!5}} \\multicolumn{{10}}{{l}}{{\\textit{{\\textbf{{{hdr_safe}}}}}}} \\\\")
             continue
         if entry not in metrics_map:
             continue
         m = metrics_map[entry]
         is_ours = (m["group"] == "G5_OCCAM") or ("OCCAM" in entry and m["group"] == "G6_Qwen3") or (entry == "Qwen3-8B-HybridGate")
-        row_pref = "\\rowcolor{teal!12} " if entry == flagship_id else ("\\rowcolor{teal!6} " if is_ours else "")
+        row_pref = "\\rowcolor{teal!8} " if entry == flagship_id else ("\\rowcolor{teal!4} " if is_ours else "")
         nm = MODEL_LATEX_LABEL.get(entry, tex_escape(m["display_name"]))
         bm_cells = [bm_fmt[bm][entry] for bm in ID_BENCHMARKS]
         f4_cell = f4_fmt[entry]
@@ -1464,7 +1573,14 @@ def write_latex_tables(metrics_map: Dict[str, dict], mcnemar_results: dict, flag
     ood_bm_fmt = {bm: format_rank_cells({m: metrics_map[m]["benchmark_acc"][bm] for m in ood_present}, True) for bm in OOD_BENCHMARKS}
     ood_mac_fmt = format_rank_cells({m: metrics_map[m]["macro_ood_acc"] for m in ood_present}, True)
     all8_fmt = format_rank_cells({m: metrics_map[m]["micro_all_acc"] for m in ood_present}, True)
+    ood_tok_fmt = format_rank_cells({m: metrics_map[m]["avg_tokens_all"] for m in ood_present}, False)
     r1_wall = metrics_map["R1-Distill-7B"]["wall_sec"]
+    spd_vals = {
+        m: r1_wall / max(1.0, metrics_map[m]["wall_sec"])
+        for m in ood_present
+        if not ("Qwen3" in m or m == "OCCAM-Qwen-7B-v3-Adaptive")
+    }
+    spd_fmt = format_rank_cells(spd_vals, True, fmt="{:.2f}$\\times$")
     ref_label = MODEL_LATEX_LABEL.get(flagship_id, flagship_id)
 
     lines2 = [
@@ -1473,22 +1589,21 @@ def write_latex_tables(metrics_map: Dict[str, dict], mcnemar_results: dict, flag
         "\\occamtabfont",
         "\\renewcommand{\\arraystretch}{1.03}",
         "\\setlength{\\tabcolsep}{\\occamtabsep}",
-        f"\\caption{{\\textbf{{Zero-Shot Out-of-Distribution (OOD) Generalization ($N=1,303$), Eight-Benchmark Overall Accuracy ($N=4,526$), Decoding Speedup, and Paired McNemar Significance.}} None of GSM8K ($N=800$), FOLIO ($N=203$), or StrategyQA ($N=300$) appear in training. \\textbf{{All-8}} reports micro-accuracy across all $4,526$ official items. Speedup is measured relative to unconstrained \\texttt{{DeepSeek-R1-Distill-7B}} wall-clock time on one RTX 3090 (omitted as --- for cross-architecture 8.19B Qwen3 rows whose token savings are reported directly). Exact two-sided paired McNemar $p$-values compare {ref_label} against each model across all $N=4,526$ items.}}",
+        f"\\caption{{\\textbf{{Zero-Shot Out-of-Distribution (OOD) Generalization ($N=1,303$), Eight-Benchmark Overall Accuracy ($N=4,526$), Decoding Speedup, and Paired McNemar Significance.}} None of GSM8K ($N=800$), FOLIO ($N=203$), or StrategyQA ($N=300$) appear in training. \\textbf{{OOD (Mac)}} reports the unweighted 3-suite macro mean ($\\pm 95\\%$ bootstrap CI on $N=1,303$), while \\textbf{{All-8 (Mic)}} reports sample-weighted micro-accuracy across all $4,526$ official items (unweighted 8-suite Macro is $74.16\\%$ for \\texttt{{OCCAM-Router-7B+}}, $74.72\\%$ for \\texttt{{Ext-RouteLLM-7B}}, $72.80\\%$ for \\texttt{{Qwen3-8B /think}}, and $72.06\\%$ for \\texttt{{R1-7B}}). Speedup is measured relative to unconstrained \\texttt{{DeepSeek-R1-Distill-7B}} wall-clock time on one RTX 3090 (omitted as --- for cross-architecture 8.19B Qwen3 rows). Best values are \\textbf{{bold}}, second-best are \\underline{{underlined}}, and our models are shaded in pale teal. Exact two-sided paired McNemar $p$-values compare {ref_label} against each model across all $N=4,526$ items.}}",
         "\\label{tab:ood_results}",
         "\\begin{tabularx}{\\textwidth}{l Y Y Y c Y Y Y Y}",
         "\\toprule",
-        "\\rowcolor{gray!12} \\textbf{Model / Paradigm} & \\textbf{GSM8K} & \\textbf{FOLIO} & \\textbf{StratQA} & \\textbf{OOD ($\\uparrow$)} & \\textbf{All-8 ($\\uparrow$)} & \\textbf{Tok ($\\downarrow$)} & \\textbf{Spd ($\\uparrow$)} & \\textbf{McNemar $p$} \\\\",
+        "\\rowcolor{gray!10} \\textbf{Model / Paradigm} & \\textbf{GSM8K} & \\textbf{FOLIO} & \\textbf{StratQA} & \\textbf{OOD ($\\uparrow$)} & \\textbf{All-8 ($\\uparrow$)} & \\textbf{Tok ($\\downarrow$)} & \\textbf{Spd ($\\uparrow$)} & \\textbf{McNemar $p$} \\\\",
         "\\midrule",
     ]
     for mid in ood_present:
         m = metrics_map[mid]
         is_ours = (m["group"] == "G5_OCCAM") or ("OCCAM" in mid and m["group"] == "G6_Qwen3") or (mid == "Qwen3-8B-HybridGate")
-        row_pref = "\\rowcolor{teal!12} " if mid == flagship_id else ("\\rowcolor{teal!6} " if is_ours else "")
+        row_pref = "\\rowcolor{teal!8} " if mid == flagship_id else ("\\rowcolor{teal!4} " if is_ours else "")
         nm = MODEL_LATEX_LABEL.get(mid, tex_escape(m["display_name"]))
         c_ood = [ood_bm_fmt[bm][mid] for bm in OOD_BENCHMARKS]
         mac_c = f"{ood_mac_fmt[mid]}{{\\tiny $\\pm${m['ci95_ood']:.1f}}}"
         all8_c = all8_fmt[mid]
-        spd = r1_wall / max(1.0, m["wall_sec"])
         p_info = mcnemar_results.get(f"{flagship_id}_vs_{mid}")
         if mid == flagship_id:
             p_str = "Ref."
@@ -1497,8 +1612,8 @@ def write_latex_tables(metrics_map: Dict[str, dict], mcnemar_results: dict, flag
             p_str = "$<10^{-4}$" if pv < 1e-4 else f"${pv:.4f}$"
         else:
             p_str = "---"
-        spd_str = "---" if ("Qwen3" in mid or mid == "OCCAM-Qwen-7B-v3-Adaptive") else f"{spd:.2f}$\\times$"
-        lines2.append(f"{row_pref}{nm} & {' & '.join(c_ood)} & {mac_c} & {all8_c} & {m['avg_tokens_all']:.1f} & {spd_str} & {p_str} \\\\")
+        spd_str = spd_fmt.get(mid, "---")
+        lines2.append(f"{row_pref}{nm} & {' & '.join(c_ood)} & {mac_c} & {all8_c} & {ood_tok_fmt[mid]} & {spd_str} & {p_str} \\\\")
         if mid in ("OCCAM-3B-Adaptive", "SC-Maj4-7B", "BoT-Retrieval-7B", "Ext-RouteLLM-7B", "OCCAM-Qwen3-8B-SimPO-DecWiSE-f15-SingleKing"):
             lines2.append("\\midrule")
     lines2.extend(["\\bottomrule", "\\end{tabularx}", "\\end{table*}"])
@@ -1557,13 +1672,13 @@ def write_latex_tables(metrics_map: Dict[str, dict], mcnemar_results: dict, flag
         "\\occamtabfont",
         "\\renewcommand{\\arraystretch}{1.02}",
         "\\setlength{\\tabcolsep}{\\occamtabsep}",
-        "\\caption{\\textbf{End-to-End Hardware Reproducibility, Hyperparameter Configuration, Model Complexity (Parameters, FLOPs, and Throughput), and RTX 3090 Compute Ledger (24\\,GB GDDR6X VRAM, 350\\,W TDP).} Every training duration and peak video random-access memory (VRAM) value is programmatically logged via \\texttt{time.perf\\_counter()} and \\texttt{torch.cuda.max\\_memory\\_allocated()} under \\texttt{bf16} (\\$0 commercial API cost, strictly $N=1,570$ locked seeds, cosine schedule with 8\\% warmup, LoRA dropout $0.05$, effective batch size $32$, SimPO $\\beta{=}2.0, \\gamma{=}0.5$). Inference compute uses $2N_{\\text{act}}(L_{\\text{in}} + L_{\\text{out}})$ with $L_{\\text{in}} \\approx 90$ tokens, and QPS denotes measured queries per second across all $N=4,526$ items.}",
+        "\\caption{\\textbf{End-to-End Hardware Reproducibility, Hyperparameter Configuration, Model Complexity (Parameters, FLOPs, and Throughput), and RTX 3090 Compute Ledger (24\\,GB GDDR6X VRAM, 350\\,W thermal design power, TDP).} Every training duration and peak video random-access memory (VRAM) value is programmatically logged via \\texttt{time.perf\\_counter()} and \\texttt{torch.cuda.max\\_memory\\_allocated()} under \\texttt{bf16} (\\$0 commercial API cost, strictly $N=1,570$ locked seeds, cosine schedule with 8\\% warmup, LoRA dropout $0.05$, effective batch size $32$, SimPO $\\beta{=}2.0, \\gamma{=}0.5$). Inference compute uses $2N_{\\text{act}}(L_{\\text{in}} + L_{\\text{out}})$ with $L_{\\text{in}} \\approx 90$ tokens, and QPS denotes measured queries per second across all $N=4,526$ items.}",
         "\\label{tab:compute_ledger}",
         "\\begin{tabularx}{\\textwidth}{l L c c c c}",
         "\\toprule",
-        "\\rowcolor{gray!12} \\textbf{Pipeline Stage / Model} & \\textbf{Configuration / Complexity Profile} & \\textbf{Scale / Params} & \\textbf{VRAM / FLOPs} & \\textbf{Time / QPS} & \\textbf{GPU h / Eff.} \\\\",
+        "\\rowcolor{gray!10} \\textbf{Pipeline Stage / Model} & \\textbf{Configuration / Complexity Profile} & \\textbf{Scale / Params} & \\textbf{VRAM / FLOPs} & \\textbf{Time / QPS} & \\textbf{GPU h / Eff.} \\\\",
         "\\midrule",
-        "\\rowcolor{gray!6} \\multicolumn{6}{l}{\\textit{\\textbf{Part A: Compile-Time Training \\& Evaluation Compute Ledger (Single RTX 3090, \\$0 API)}}} \\\\",
+        "\\rowcolor{gray!5} \\multicolumn{6}{l}{\\textit{\\textbf{Part A: Compile-Time Training \\& Evaluation Compute Ledger (Single RTX 3090, \\$0 API)}}} \\\\",
         f"Stage 1: Self-Distillation & \\texttt{{vLLM}} \\texttt{{bf16}}, SymPy + MDL Gate, $T{{=}}0.7/0.8$ & 1,570 pairs & 19.40\\,GB & {float(synth_stats['wall_time_sec'])/60.0:.1f}\\,m & {synth_h:.3f}\\,h \\\\",
     ]
     all_runs = dict(train_sum["runs"])
@@ -1582,7 +1697,7 @@ def write_latex_tables(metrics_map: Dict[str, dict], mcnemar_results: dict, flag
         rv = all_runs.get(rk)
         if not rv:
             continue
-        hi = "\\rowcolor{teal!6} " if "OCCAM-" in rk else ""
+        hi = "\\rowcolor{teal!4} " if "OCCAM-" in rk else ""
         lines3.append(
             f"{hi}\\texttt{{{tex_escape(disp_rk)}}} & {cfg_desc} & {rv['opt_steps']} steps & {rv['peak_vram_gb']:.2f}\\,GB & {rv['wall_time_sec']/60.0:.1f}\\,m & {rv['gpu_hours']:.3f}\\,h \\\\"
         )
@@ -1590,9 +1705,9 @@ def write_latex_tables(metrics_map: Dict[str, dict], mcnemar_results: dict, flag
     lines3.extend([
         f"Stage 2 Total ({n_adapters_total} Adapters) & Core + 2025 Baselines + Cardinality + Qwen3 + 3 Seeds & {n_adapters_total} Adapters & 18.51\\,GB & {tot_tr_sec/60.0:.1f}\\,m & {tot_tr_h:.2f}\\,h \\\\",
         f"Stage 3 Core + Frontier & \\texttt{{vLLM}} ({n_core_configs}$\\times$4,526 core + {n_hard_configs}$\\times$268 frontier) & {n_core_configs * 4526 + n_hard_configs * 268:,} traces & 20.80\\,GB & {(eval_core_sec + eval_hard_sec)/60.0:.1f}\\,m & {eval_gpu_h:.2f}\\,h \\\\",
-        f"\\rowcolor{{teal!12}} \\textbf{{Grand Total Compute}} & \\textbf{{Single RTX 3090 ($\\approx {kwh_est:.2f}$\\,kWh, \\$0 API)}} & \\textbf{{Full Study}} & \\textbf{{20.80\\,GB}} & \\textbf{{{grand_tot_min:.1f}\\,m}} & \\textbf{{{grand_tot_h:.2f}\\,h}} \\\\",
+        f"\\rowcolor{{teal!8}} \\textbf{{Grand Total Compute}} & \\textbf{{Single RTX 3090 ($\\approx {kwh_est:.2f}$\\,kWh, \\$0 API)}} & \\textbf{{Full Study}} & \\textbf{{20.80\\,GB}} & \\textbf{{{grand_tot_min:.1f}\\,m}} & \\textbf{{{grand_tot_h:.2f}\\,h}} \\\\",
         "\\midrule",
-        "\\rowcolor{gray!6} \\multicolumn{6}{l}{\\textit{\\textbf{Part B: Inference Footprint (Active Params, FLOPs/Query, and Measured Single-GPU Throughput)}}} \\\\",
+        "\\rowcolor{gray!5} \\multicolumn{6}{l}{\\textit{\\textbf{Part B: Inference Footprint (Active Params, FLOPs/Query, and Measured Single-GPU Throughput)}}} \\\\",
     ])
 
     r1_m = metrics_map["R1-Distill-7B"]
@@ -1602,8 +1717,8 @@ def write_latex_tables(metrics_map: Dict[str, dict], mcnemar_results: dict, flag
         ("R1-Distill-7B", "DeepSeek-R1-7B (8k)", "Unconstrained 8k Long-CoT Baseline", "7.62B act.", 7.62, 1.0, False),
         ("SC-Maj4-7B", "Qwen2.5-7B (SC maj@4)", "4-Chain Self-Consistency Voting", "7.62B ($4\\times$)", 7.62, 4.0, False),
         ("Ext-RouteLLM-7B", "Ext-RouteLLM ('25)", "External Embed Classifier (+273\\,s pass)", "7.62B + Enc.", 7.62, 1.0, False),
-        ("OCCAM-Router-7B-DecWiSE-a100-f25", "\\textbf{OCCAM-Router-7B+}", "DecWiSE (1.0/0.25) + 3.5K Gate (Top ID)", "7.62B act.", 7.62, 1.0, True),
-        ("OCCAM-Router-7B", "\\textbf{OCCAM-Router-7B}", "Native Zero-Prompt \\texttt{<cog\\_router>}", "7.62B act.", 7.62, 1.0, True),
+        ("OCCAM-Router-7B-DecWiSE-a100-f25", "\\textbf{OCCAM-Router-7B+}", "DecWiSE (1.0/0.25) + 3.5K Gate (2-Model)", "7.62B act. / 15.2B", 7.62, 1.0, True),
+        ("OCCAM-Router-7B", "\\textbf{OCCAM-Router-7B}", "Native Zero-Prompt \\texttt{<cog\\_router>} (2-Model)", "7.62B act. / 15.2B", 7.62, 1.0, True),
         ("OCCAM-Qwen-7B-DecWiSE-a100-f25-Direct", "\\textbf{OCCAM-7B DecWiSE}", "Single-Engine Direct (Beats Base-7B)", "7.62B merged", 7.62, 1.0, True),
         ("OCCAM-3B-Adaptive", "\\textbf{OCCAM-3B-Adapt.}", "Single-3B Gated (3-Seed $\\sigma{=}0.14\\%$)", "3.09B + 0.5\\%", 3.09, 1.0, True),
     ]
@@ -1614,7 +1729,7 @@ def write_latex_tables(metrics_map: Dict[str, dict], mcnemar_results: dict, flag
         tf_q = 2.0 * act_b * (90.2 * mult_p + mm["avg_tokens_all"]) / 1000.0
         qps_str = "---" if "Qwen3" in mid else f"{4526.0 / max(1.0, mm['wall_sec']):.2f}\\,QPS"
         fl_red = r1_tflops / max(0.01, tf_q)
-        hi = "\\rowcolor{teal!12} " if mid == flagship_id else ("\\rowcolor{teal!6} " if is_hi else "")
+        hi = "\\rowcolor{teal!8} " if mid == flagship_id else ("\\rowcolor{teal!4} " if is_hi else "")
         lines3.append(
             f"{hi}{short_nm} & {desc} & {p_lbl} & {tf_q:.2f}\\,TF & {qps_str} & {fl_red:.2f}$\\times$ \\\\"
         )
@@ -1645,16 +1760,16 @@ def write_frontier_and_surgical_tables():
 
     hard_rows = [
         ("HEADER", "Part A: Qwen2.5-7B & DeepSeek-R1-Distill-7B Family (6k Decode Cap, 0.00% 13-Gram Overlap)"),
-        ("Base-7B", "Qwen2.5-7B-Instruct (Zero-Shot CoT)", h2["Base-7B"], False, False, "4,049t Ref."),
-        ("OCCAM-Qwen-DecWiSE", "\\textbf{OCCAM-Qwen-7B (DecWiSE Single)}", h2["OCCAM-Qwen-DecWiSE"], True, False, "$-81.6\\%$ vs.\\ R1"),
-        ("R1-NoThink-7B", "R1-NoThink Bypass (NeurIPS '25)", h2["R1-NoThink-7B"], False, False, "$-88.6\\%$ vs.\\ R1"),
+        ("Base-7B", "Qwen2.5-7B-Instruct (Zero-Shot CoT)", h2["Base-7B"], False, False, "$-81.0\\%$ vs.\\ R1"),
+        ("R1-NoThink-7B", "R1-NoThink Bypass ('25)~\\cite{ma2025nothinking}", h2["R1-NoThink-7B"], False, False, "$-88.6\\%$ vs.\\ R1"),
         ("R1-Distill-7B-8k", "DeepSeek-R1-Distill-Qwen-7B (Unconstrained)", h2["R1-Distill-7B-8k"], False, False, "Ref.\\ (1.00$\\times$)"),
+        ("OCCAM-Qwen-DecWiSE", "\\textbf{OCCAM-Qwen-7B (DecWiSE Single)}", h2["OCCAM-Qwen-DecWiSE"], True, False, "$-81.6\\%$ vs.\\ R1"),
         ("OCCAM-Router-7B-DecWiSE", "\\textbf{OCCAM-Router-7B+ (DecWiSE, Ours)}", h2["OCCAM-Router-7B-DecWiSE"], True, True, "$-44.3\\%$ vs.\\ R1"),
         ("HEADER", "Part B: Cross-Generation Qwen3-8B Single-Backbone Hybrid-Thinking Suite (8.19B, 6k Cap)"),
         ("Qwen3-8B-NoThink", "Qwen3-8B (Native \\texttt{/no\\_think})", h3["Qwen3-8B-NoThink"], False, False, "$-75.6\\%$ vs.\\ Thk"),
         ("Qwen3-8B-Think", "Qwen3-8B (Native \\texttt{/think})", h3["Qwen3-8B-Think"], False, False, "Ref.\\ (1.00$\\times$)"),
         ("Qwen3-8B-HybridGate", "\\textbf{Qwen3-8B + 4K Prefill Gate (Ours)}", h3["Qwen3-8B-HybridGate"], True, False, "$-25.0\\%$ vs.\\ Thk"),
-        ("OCCAM-Qwen3-8B-SFT-Direct", "OCCAM-Qwen3-8B LayerLoRA-SFT (0.28\\%)", h3["OCCAM-Qwen3-8B-SFT-Direct"], True, False, "$-78.7\\%$ vs.\\ Thk"),
+        ("OCCAM-Qwen3-8B-SFT-Direct", "\\textbf{OCCAM-Qwen3-8B LayerLoRA-SFT (0.28\\%)}", h3["OCCAM-Qwen3-8B-SFT-Direct"], True, False, "$-78.7\\%$ vs.\\ Thk"),
         ("OCCAM-Qwen3-8B-SimPO-DecWiSE-f15-Direct", "\\textbf{OCCAM-Qwen3-8B DecWiSE (Single)}", h3["OCCAM-Qwen3-8B-SimPO-DecWiSE-f15-Direct"], True, False, "$-78.0\\%$ vs.\\ Thk"),
         ("OCCAM-Qwen3-8B-SimPO-Direct", "\\textbf{OCCAM-Qwen3-8B On-Policy SimPO (Single)}", h3["OCCAM-Qwen3-8B-SimPO-Direct"], True, True, "$-78.7\\%$ vs.\\ Thk"),
     ]
@@ -1664,6 +1779,7 @@ def write_frontier_and_surgical_tables():
     amc_fmt = format_rank_cells({r[0]: r[2]["AMC-2023"]["acc"] for r in data_rows}, True)
     gpqa_fmt = format_rank_cells({r[0]: r[2]["GPQA-Diamond"]["acc"] for r in data_rows}, True)
     allh_fmt = format_rank_cells({r[0]: r[2]["overall_acc"] for r in data_rows}, True)
+    tokh_fmt = format_rank_cells({r[0]: r[2]["overall_tokens"] for r in data_rows}, False)
 
     lines5 = [
         "\\begin{table*}[t]",
@@ -1671,23 +1787,23 @@ def write_frontier_and_surgical_tables():
         "\\occamtabfont",
         "\\renewcommand{\\arraystretch}{1.05}",
         "\\setlength{\\tabcolsep}{\\occamtabsep}",
-        "\\caption{\\textbf{Unseen Frontier Olympiad Mathematics and PhD-Level Science Evaluation ($N=268$: AIME-2024, AMC-2023, and GPQA-Diamond, $0.00\\%$ 13-Gram Overlap).} All models are evaluated locally on one RTX 3090 with greedy decoding under a unified SymPy and \\texttt{math\\_verify} grader. Single-backbone \\texttt{OCCAM-Qwen-7B (DecWiSE)} surpasses \\texttt{Base-7B} across all three frontier benchmarks ($+3.36\\%$ overall) with shorter outputs. Routed \\texttt{OCCAM-Router-7B+ (DecWiSE)} preserves $99.0\\%$ of unconstrained \\texttt{DeepSeek-R1-7B} accuracy ($p=1.00$, exact McNemar) while cutting frontier tokens by $44.3\\%$. Cross-generation single-backbone \\texttt{OCCAM-Qwen3-8B On-Policy SimPO} ($0.28\\%$ Layer-Selective LoRA on strictly $N=1,570$ seeds) achieves the highest GPQA-Diamond score across the entire study (\\textbf{33.8\\%}) and outperforms native \\texttt{Qwen3-8B (/think)} by $+5.2\\%$ overall at $4.70\\times$ fewer tokens ($1,016$ vs.\\ $4,774$ tokens) and \\texttt{Qwen3-8B (/no\\_think)} by $+6.0\\%$ ($p=0.044$). Note that published 32k--64k sampling scores for \\texttt{DeepSeek-R1-7B} and \\texttt{Qwen3-8B} in technical reports use $5$--$10\\times$ longer horizons and pass@1 sampling, whereas all entries here enforce a uniform single-GPU deployment budget.}",
+        "\\caption{\\textbf{Unseen Frontier Olympiad Mathematics and PhD-Level Science Evaluation ($N=268$: AIME-2024, AMC-2023, and GPQA-Diamond, $0.00\\%$ 13-Gram Overlap).} All models are evaluated locally on one RTX 3090 under a uniform 6k-context budget (5,120-token generation cap for long-thinking models) and identical SymPy / \\texttt{math\\_verify} grading: \\texttt{DeepSeek-R1-7B} uses its recommended sampling ($T{=}0.6, \\text{top\\_p}{=}0.95$), \\texttt{Qwen3-8B (/think)} uses its recommended sampling ($T{=}0.6, \\text{top\\_p}{=}0.95, \\text{top\\_k}{=}20$), and non-thinking instruct and OCCAM models use greedy decoding ($T{=}0.0$). Under this 5,120-token serving cap, \\texttt{Qwen3-8B (/think)} hits the length ceiling on $80.2\\%$ ($215/268$) of items ($79.8\\%$ on GPQA-Diamond), whereas single-engine \\texttt{OCCAM-Qwen3-8B On-Policy SimPO} ($0.28\\%$ Layer-Selective LoRA on $N=1,570$ seeds) finishes in $1,016.0$ mean tokens and achieves \\textbf{33.8\\%} on GPQA-Diamond ($+5.2\\%$ overall vs.\\ capped \\texttt{/think} at $4.70\\times$ fewer tokens, and $+6.0\\%$ vs.\\ \\texttt{/no\\_think}, $p=0.044$). Routed \\texttt{OCCAM-Router-7B+ (DecWiSE)} (15.2B combined weights, 7.62B active) matches unconstrained R1 ($37.3\\%$ vs.\\ $37.7\\%$, $p=1.00$) at $-44.3\\%$ tokens. Best values are \\textbf{bold}, second-best are \\underline{underlined}, and our models are shaded in pale teal. Note that technical-report scores for R1-7B and Qwen3-8B reflect 32k--64k horizons ($6$--$12\\times$ larger budgets).}",
         "\\label{tab:frontier_hard}",
         "\\begin{tabularx}{\\textwidth}{l Y Y Y Y Y c}",
         "\\toprule",
-        "\\rowcolor{gray!12} \\textbf{Model / Paradigm} & \\textbf{AIME-24} & \\textbf{AMC-23} & \\textbf{GPQA-D} & \\textbf{Overall} & \\textbf{Avg Tok} & \\textbf{Token Delta} \\\\",
-        "\\rowcolor{gray!12} \\textit{(Strictly $N=1,570$ Locked Seeds)} & ($30$) & ($40$) & ($198$) & ($268, \\%\\uparrow$) & ($\\downarrow$) & (vs.\\ Long-CoT) \\\\",
+        "\\rowcolor{gray!10} \\textbf{Model / Paradigm} & \\textbf{AIME-24} & \\textbf{AMC-23} & \\textbf{GPQA-D} & \\textbf{Overall} & \\textbf{Avg Tok} & \\textbf{Token Delta} \\\\",
+        "\\rowcolor{gray!10} \\textit{(Strictly $N=1,570$ Locked Seeds)} & ($30$) & ($40$) & ($198$) & ($268, \\%\\uparrow$) & ($\\downarrow$) & (vs.\\ Long-CoT) \\\\",
         "\\midrule",
     ]
     for row in hard_rows:
         if row[0] == "HEADER":
             hdr_safe = row[1].replace("&", "\\&").replace("%", "\\%")
-            lines5.append(f"\\rowcolor{{gray!6}} \\multicolumn{{7}}{{l}}{{\\textit{{\\textbf{{{hdr_safe}}}}}}} \\\\")
+            lines5.append(f"\\rowcolor{{gray!5}} \\multicolumn{{7}}{{l}}{{\\textit{{\\textbf{{{hdr_safe}}}}}}} \\\\")
             continue
         mid, lbl, d, is_ours, is_star, delta_s = row
-        pref = "\\rowcolor{teal!12} " if is_star else ("\\rowcolor{teal!6} " if is_ours else "")
+        pref = "\\rowcolor{teal!8} " if is_star else ("\\rowcolor{teal!4} " if is_ours else "")
         lines5.append(
-            f"{pref}{lbl} & {aime_fmt[mid]} & {amc_fmt[mid]} & {gpqa_fmt[mid]} & {allh_fmt[mid]} & {d['overall_tokens']:.1f} & {delta_s} \\\\"
+            f"{pref}{lbl} & {aime_fmt[mid]} & {amc_fmt[mid]} & {gpqa_fmt[mid]} & {allh_fmt[mid]} & {tokh_fmt[mid]} & {delta_s} \\\\"
         )
         if mid == "OCCAM-Router-7B-DecWiSE":
             lines5.append("\\midrule")
@@ -1727,59 +1843,94 @@ def write_frontier_and_surgical_tables():
     uni_all8 = 100.0 * np.mean([r["correct"] for r in uni_r])
     uni_tok = float(np.mean([r["tokens"] for r in uni_r if r["split_group"] == "ID"]))
 
-    # Panel D (prepended cleanly into Table 6): Component & FFN-Frozen Diagnostic Ablations so ZERO data is lost!
+    # Panel A: Component & FFN-Memory Diagnostic Ablations (with best bold / second-best underlined)
     diag_ids = [
-        ("Ablation-Jargon-Only-7B", "Jargon-Only SFT (No Slots)", "Surface primitive labels without slot deduction"),
-        ("Ablation-wo-Router-7B", "w/o \\texttt{<cog\\_router>}", "Removes upfront routing prefix"),
-        ("Ablation-Uniform-SimPO-7B", "Uniform SimPO ($\\alpha_r{=}1.0$)", "Equal token weights (no router upweighting)"),
-        ("OCCAM-Qwen-7B-Attn-Direct", "FFN-Frozen AttnLoRA (0.13\\%)", "Attention-only LoRA (all FFN frozen)"),
+        ("Ablation-Jargon-Only-7B", "Jargon-Only SFT (No Slots)", "Surface primitive labels without slot deduction", False),
+        ("Ablation-wo-Router-7B", "w/o \\texttt{<cog\\_router>}", "Removes upfront routing prefix", False),
+        ("Ablation-Uniform-SimPO-7B", "Uniform SimPO ($\\alpha_r{=}1.0$)", "Equal token weights (no router upweighting)", False),
+        ("OCCAM-Qwen-7B-Attn-Direct", "\\textbf{FFN-Frozen AttnLoRA (0.13\\%)}", "Attention-only LoRA (all FFN frozen, Ours)", True),
     ]
-    diag_rows_tex = []
-    for did, dnm, ddesc in diag_ids:
+    diag_stats = {}
+    for did, _, _, _ in diag_ids:
         tr = load_trace_jsonl(did)
         if not tr:
             continue
         idr = [r for r in tr if r["split_group"] == "ID"]
-        id_a = 100.0 * np.mean([r["correct"] for r in idr])
-        fr4_a = float(np.mean([100.0 * np.mean([r["correct"] for r in tr if r["benchmark"] == b]) for b in FRAMING_BENCHMARKS]))
-        ood_a = float(np.mean([100.0 * np.mean([r["correct"] for r in tr if r["benchmark"] == b]) for b in OOD_BENCHMARKS]))
-        all_a = 100.0 * np.mean([r["correct"] for r in tr])
-        tk_a = float(np.mean([r["tokens"] for r in idr]))
-        diag_rows_tex.append(f"{dnm} & {ddesc} & {id_a:.2f} & {fr4_a:.2f} & {ood_a:.2f} & {all_a:.2f} & {tk_a:.1f} \\\\")
+        diag_stats[did] = {
+            "id": 100.0 * np.mean([r["correct"] for r in idr]),
+            "fr4": float(np.mean([100.0 * np.mean([r["correct"] for r in tr if r["benchmark"] == b]) for b in FRAMING_BENCHMARKS])),
+            "ood": float(np.mean([100.0 * np.mean([r["correct"] for r in tr if r["benchmark"] == b]) for b in OOD_BENCHMARKS])),
+            "all8": 100.0 * np.mean([r["correct"] for r in tr]),
+            "tok": float(np.mean([r["tokens"] for r in idr])),
+        }
+    pa_id = format_rank_cells({k: v["id"] for k, v in diag_stats.items()}, True, "{:.2f}")
+    pa_fr = format_rank_cells({k: v["fr4"] for k, v in diag_stats.items()}, True, "{:.2f}")
+    pa_od = format_rank_cells({k: v["ood"] for k, v in diag_stats.items()}, True, "{:.2f}")
+    pa_a8 = format_rank_cells({k: v["all8"] for k, v in diag_stats.items()}, True, "{:.2f}")
+    pa_tk = format_rank_cells({k: v["tok"] for k, v in diag_stats.items()}, False, "{:.1f}")
+    diag_rows_tex = []
+    for did, dnm, ddesc, is_ours_a in diag_ids:
+        if did not in diag_stats:
+            continue
+        pref = "\\rowcolor{teal!4} " if is_ours_a else ""
+        diag_rows_tex.append(f"{pref}{dnm} & {ddesc} & {pa_id[did]} & {pa_fr[did]} & {pa_od[did]} & {pa_a8[did]} & {pa_tk[did]} \\\\")
+
+    # Panel B: DecWiSE Sweep (Baselines Top -> Ours Flagship Configs Strictly at Bottom!)
+    pb_entries = [
+        ("layer", "Post-Hoc LayerWiSE (top-8)", "Discontinuous FFN ($0.05$ L0--19 / $0.80$ L20--27)", dw_m["OCCAM-Router-7B-LayerWiSE-top8"]["micro_id_acc"], dw_m["OCCAM-Router-7B-LayerWiSE-top8"]["framing_macro_acc"], dw_m["OCCAM-Router-7B-LayerWiSE-top8"]["macro_ood_acc"], dw_m["OCCAM-Router-7B-LayerWiSE-top8"]["micro_all_acc"], dw_m["OCCAM-Router-7B-LayerWiSE-top8"]["avg_tokens_id"], ""),
+        ("uni", "Uniform WiSE-FT ($\\gamma{=}0.65$)", "Equal attention \\& FFN scaling ($0.65 / 0.65$)", uni_id, uni_fr4, uni_ood, uni_all8, uni_tok, ""),
+        ("f35", "DecWiSE ($1.00 / 0.35$)", "Full attention, moderate FFN damping", dw_m["OCCAM-Router-7B-DecWiSE-a100-f35"]["micro_id_acc"], dw_m["OCCAM-Router-7B-DecWiSE-a100-f35"]["framing_macro_acc"], dw_m["OCCAM-Router-7B-DecWiSE-a100-f35"]["macro_ood_acc"], dw_m["OCCAM-Router-7B-DecWiSE-a100-f35"]["micro_all_acc"], dw_m["OCCAM-Router-7B-DecWiSE-a100-f35"]["avg_tokens_id"], ""),
+        ("f15", "DecWiSE ($1.00 / 0.15$)", "Full attention, ultra-low FFN shift", dw_m["OCCAM-Router-7B-DecWiSE-a100-f15"]["micro_id_acc"], dw_m["OCCAM-Router-7B-DecWiSE-a100-f15"]["framing_macro_acc"], dw_m["OCCAM-Router-7B-DecWiSE-a100-f15"]["macro_ood_acc"], dw_m["OCCAM-Router-7B-DecWiSE-a100-f15"]["micro_all_acc"], dw_m["OCCAM-Router-7B-DecWiSE-a100-f15"]["avg_tokens_id"], ""),
+        ("f10", "\\textbf{DecWiSE ($0.90 / 0.10$, OOD-Opt)}", "High attention, minimal FFN drift (Top OOD/All-8)", dw_m["OCCAM-Router-7B-DecWiSE-a90-f10"]["micro_id_acc"], dw_m["OCCAM-Router-7B-DecWiSE-a90-f10"]["framing_macro_acc"], dw_m["OCCAM-Router-7B-DecWiSE-a90-f10"]["macro_ood_acc"], dw_m["OCCAM-Router-7B-DecWiSE-a90-f10"]["micro_all_acc"], dw_m["OCCAM-Router-7B-DecWiSE-a90-f10"]["avg_tokens_id"], "\\rowcolor{teal!4} "),
+        ("f25", "\\textbf{DecWiSE ($1.00 / 0.25$, Primary)}", "\\textbf{Full attention, strong FFN preservation (Ours)}", dw_m["OCCAM-Router-7B-DecWiSE-a100-f25"]["micro_id_acc"], dw_m["OCCAM-Router-7B-DecWiSE-a100-f25"]["framing_macro_acc"], dw_m["OCCAM-Router-7B-DecWiSE-a100-f25"]["macro_ood_acc"], dw_m["OCCAM-Router-7B-DecWiSE-a100-f25"]["micro_all_acc"], dw_m["OCCAM-Router-7B-DecWiSE-a100-f25"]["avg_tokens_id"], "\\rowcolor{teal!8} "),
+    ]
+    pb_id = format_rank_cells({e[0]: e[3] for e in pb_entries}, True, "{:.2f}")
+    pb_fr = format_rank_cells({e[0]: e[4] for e in pb_entries}, True, "{:.2f}")
+    pb_od = format_rank_cells({e[0]: e[5] for e in pb_entries}, True, "{:.2f}")
+    pb_a8 = format_rank_cells({e[0]: e[6] for e in pb_entries}, True, "{:.2f}")
+    pb_tk = format_rank_cells({e[0]: e[7] for e in pb_entries}, False, "{:.1f}")
+    pb_rows_tex = [
+        f"{e[8]}{e[1]} & {e[2]} & {pb_id[e[0]]} & {pb_fr[e[0]]} & {pb_od[e[0]]} & {pb_a8[e[0]]} & {pb_tk[e[0]]} \\\\"
+        for e in pb_entries
+    ]
+
+    # Panel C: Cardinality Scaling (Best Bold / Second Underlined)
+    pc_id_d = format_rank_cells({"m4": card_m["m4"]["micro_id_acc"], "m8": card_m["m8"]["micro_id_acc"], "m16": card_m["m16"]["micro_id_acc"]}, True, "{:.2f}")
+    pc_id_r = format_rank_cells({"m4": rc4["id"], "m8": rc8["id"], "m16": rc16["id"]}, True, "{:.2f}")
+    pc_fr = format_rank_cells({"m4": card_m["m4"]["framing_macro_acc"], "m8": card_m["m8"]["framing_macro_acc"], "m16": card_m["m16"]["framing_macro_acc"]}, True, "{:.2f}")
+    pc_od = format_rank_cells({"m4": card_m["m4"]["macro_ood_acc"], "m8": card_m["m8"]["macro_ood_acc"], "m16": card_m["m16"]["macro_ood_acc"]}, True, "{:.2f}")
+    pc_a8_d = format_rank_cells({"m4": card_m["m4"]["micro_all_acc"], "m8": card_m["m8"]["micro_all_acc"], "m16": card_m["m16"]["micro_all_acc"]}, True, "{:.2f}")
+    pc_a8_r = format_rank_cells({"m4": rc4["all8"], "m8": rc8["all8"], "m16": rc16["all8"]}, True, "{:.2f}")
+    pc_tk = format_rank_cells({"m4": card_m["m4"]["avg_tokens_id"], "m8": card_m["m8"]["avg_tokens_id"], "m16": card_m["m16"]["avg_tokens_id"]}, False, "{:.1f}")
 
     lines6 = [
         "\\begin{table*}[t]",
         "\\centering",
-        "\\occamtabfont",
+        "\\fontsize{7.3pt}{8.7pt}\\selectfont",
         "\\renewcommand{\\arraystretch}{1.03}",
         "\\setlength{\\tabcolsep}{\\occamtabsep}",
-        "\\caption{\\textbf{Unified Controlled Ablations Under Strictly Locked Training Data ($N=1,570$ Seeds, \\$0 API).} \\textbf{Panel A} verifies causal component contributions (deduction slots, routing prefix, router credit weighting, and FFN-frozen Attention-LoRA). \\textbf{Panel B} sweeps zero-training decoupled attention-versus-FFN weight interpolation ($\\gamma_{\\text{attn}}, \\gamma_{\\text{ffn}}$) against uniform WiSE-FT ($\\gamma{=}0.65$) and discontinuous post-hoc layer gating. \\textbf{Panel C} isolates cognitive basis cardinality $M \\in \\{4, 8, 16\\}$ under matched $0.25\\%$ Layer-Selective LoRA and a compact 12-token router. \\textbf{Panel D} verifies that strictly on-policy iterative \\texttt{OCCAM-SimPO} reverses offline likelihood displacement while zero-training entropy-guided early exit trims Symbolic rollout tokens by $34.8\\%$.}",
+        "\\caption{\\textbf{Unified Controlled Ablations Under Strictly Locked Training Data ($N=1,570$ Seeds, \\$0 API).} \\textbf{Panel A} verifies causal component contributions (deduction slots, routing prefix, router credit weighting, and FFN-frozen Attention-LoRA). \\textbf{Panel B} sweeps zero-training decoupled attention-versus-FFN weight interpolation ($\\gamma_{\\text{attn}}, \\gamma_{\\text{ffn}}$) against uniform WiSE-FT ($\\gamma{=}0.65$) and discontinuous post-hoc layer gating. \\textbf{Panel C} isolates cognitive basis cardinality $M \\in \\{4, 8, 16\\}$ under matched $0.25\\%$ Layer-Selective LoRA and a compact 12-token router. \\textbf{Panel D} verifies that strictly on-policy iterative \\texttt{OCCAM-SimPO} reverses offline likelihood displacement while zero-training entropy-guided early exit trims Symbolic rollout tokens by $34.8\\%$. Within each panel, best values are \\textbf{bold}, second-best are \\underline{underlined}, and our primary configurations are shaded in pale teal.}",
         "\\label{tab:surgical_ablations}",
         "\\begin{tabularx}{\\textwidth}{l L c c c c c}",
         "\\toprule",
-        "\\rowcolor{gray!12} \\textbf{Ablation Variant} & \\textbf{Controlled Design Factor} & \\textbf{ID (\\%)} & \\textbf{Fr4 (\\%)} & \\textbf{OOD (\\%)} & \\textbf{All-8 (\\%)} & \\textbf{Tok ($\\downarrow$)} \\\\",
+        "\\rowcolor{gray!10} \\textbf{Ablation Variant} & \\textbf{Controlled Design Factor} & \\textbf{ID (\\%)} & \\textbf{Fr4 (\\%)} & \\textbf{OOD (\\%)} & \\textbf{All-8 (\\%)} & \\textbf{Tok ($\\downarrow$)} \\\\",
         "\\midrule",
-        "\\rowcolor{gray!6} \\multicolumn{7}{l}{\\textit{\\textbf{Panel A: Component \\& FFN-Memory Diagnostic Ablations (Single 7B Backbone)}}} \\\\",
+        "\\rowcolor{gray!5} \\multicolumn{7}{l}{\\textit{\\textbf{Panel A: Component \\& FFN-Memory Diagnostic Ablations (Single 7B Backbone)}}} \\\\",
         *diag_rows_tex,
         "\\midrule",
-        "\\rowcolor{gray!6} \\multicolumn{7}{l}{\\textit{\\textbf{Panel B: Zero-Training Decoupled Attention-vs-FFN WiSE-FT (Routed, 0 Extra Train Sec)}}} \\\\",
-        f"Post-Hoc LayerWiSE (top-8) & Discontinuous FFN ($0.05$ L0--19 / $0.80$ L20--27) & {dw_m['OCCAM-Router-7B-LayerWiSE-top8']['micro_id_acc']:.2f} & {dw_m['OCCAM-Router-7B-LayerWiSE-top8']['framing_macro_acc']:.2f} & {dw_m['OCCAM-Router-7B-LayerWiSE-top8']['macro_ood_acc']:.2f} & {dw_m['OCCAM-Router-7B-LayerWiSE-top8']['micro_all_acc']:.2f} & {dw_m['OCCAM-Router-7B-LayerWiSE-top8']['avg_tokens_id']:.1f} \\\\",
-        f"Uniform WiSE-FT ($\\gamma{{=}}0.65$) & Equal attention \\& FFN scaling ($0.65 / 0.65$) & {uni_id:.2f} & {uni_fr4:.2f} & {uni_ood:.2f} & {uni_all8:.2f} & {uni_tok:.1f} \\\\",
-        f"DecWiSE ($1.00 / 0.35$) & Full attention, moderate FFN damping & {dw_m['OCCAM-Router-7B-DecWiSE-a100-f35']['micro_id_acc']:.2f} & {dw_m['OCCAM-Router-7B-DecWiSE-a100-f35']['framing_macro_acc']:.2f} & {dw_m['OCCAM-Router-7B-DecWiSE-a100-f35']['macro_ood_acc']:.2f} & {dw_m['OCCAM-Router-7B-DecWiSE-a100-f35']['micro_all_acc']:.2f} & {dw_m['OCCAM-Router-7B-DecWiSE-a100-f35']['avg_tokens_id']:.1f} \\\\",
-        f"\\rowcolor{{teal!12}} \\textbf{{DecWiSE ($1.00 / 0.25$, Primary)}} & \\textbf{{Full attention, strong FFN preservation}} & \\textbf{{{dw_m['OCCAM-Router-7B-DecWiSE-a100-f25']['micro_id_acc']:.2f}}} & \\textbf{{{dw_m['OCCAM-Router-7B-DecWiSE-a100-f25']['framing_macro_acc']:.2f}}} & {dw_m['OCCAM-Router-7B-DecWiSE-a100-f25']['macro_ood_acc']:.2f} & {dw_m['OCCAM-Router-7B-DecWiSE-a100-f25']['micro_all_acc']:.2f} & \\textbf{{{dw_m['OCCAM-Router-7B-DecWiSE-a100-f25']['avg_tokens_id']:.1f}}} \\\\",
-        f"DecWiSE ($1.00 / 0.15$) & Full attention, ultra-low FFN shift & {dw_m['OCCAM-Router-7B-DecWiSE-a100-f15']['micro_id_acc']:.2f} & {dw_m['OCCAM-Router-7B-DecWiSE-a100-f15']['framing_macro_acc']:.2f} & {dw_m['OCCAM-Router-7B-DecWiSE-a100-f15']['macro_ood_acc']:.2f} & {dw_m['OCCAM-Router-7B-DecWiSE-a100-f15']['micro_all_acc']:.2f} & {dw_m['OCCAM-Router-7B-DecWiSE-a100-f15']['avg_tokens_id']:.1f} \\\\",
-        f"\\rowcolor{{teal!6}} \\textbf{{DecWiSE ($0.90 / 0.10$, OOD-Opt)}} & High attention, minimal FFN drift (Top OOD/All-8) & {dw_m['OCCAM-Router-7B-DecWiSE-a90-f10']['micro_id_acc']:.2f} & {dw_m['OCCAM-Router-7B-DecWiSE-a90-f10']['framing_macro_acc']:.2f} & \\textbf{{{dw_m['OCCAM-Router-7B-DecWiSE-a90-f10']['macro_ood_acc']:.2f}}} & \\textbf{{{dw_m['OCCAM-Router-7B-DecWiSE-a90-f10']['micro_all_acc']:.2f}}} & {dw_m['OCCAM-Router-7B-DecWiSE-a90-f10']['avg_tokens_id']:.1f} \\\\",
+        "\\rowcolor{gray!5} \\multicolumn{7}{l}{\\textit{\\textbf{Panel B: Zero-Training Decoupled Attention-vs-FFN WiSE-FT (Routed, 0 Extra Train Sec)}}} \\\\",
+        *pb_rows_tex,
         "\\midrule",
-        "\\rowcolor{gray!6} \\multicolumn{7}{l}{\\textit{\\textbf{Panel C: Primitive Cardinality Scaling ($M \\in \\{4, 8, 16\\}$, 0.25\\% Layer-Selective LoRA, 12-Token Compact Router)}}} \\\\",
-        f"Basis $M{{=}}4$ (4 Dimensions) & Single-7B Direct / Routed with 3.5K Gate & {card_m['m4']['micro_id_acc']:.2f} / {rc4['id']:.2f} & {card_m['m4']['framing_macro_acc']:.2f} & {card_m['m4']['macro_ood_acc']:.2f} & {card_m['m4']['micro_all_acc']:.2f} / {rc4['all8']:.2f} & {card_m['m4']['avg_tokens_id']:.1f} \\\\",
-        f"\\rowcolor{{teal!6}} \\textbf{{Basis $M{{=}}8$ (Active-8 Pruned)}} & Single-7B Direct / Routed (ID Peak) & \\textbf{{{card_m['m8']['micro_id_acc']:.2f}}} / \\textbf{{{rc8['id']:.2f}}} & \\textbf{{{card_m['m8']['framing_macro_acc']:.2f}}} & {card_m['m8']['macro_ood_acc']:.2f} & \\textbf{{{card_m['m8']['micro_all_acc']:.2f}}} / \\textbf{{{rc8['all8']:.2f}}} & \\textbf{{{card_m['m8']['avg_tokens_id']:.1f}}} \\\\",
-        f"\\rowcolor{{teal!6}} \\textbf{{Basis $M{{=}}16$ (Full Canonical)}} & Single-7B Direct / Routed (OOD Peak) & {card_m['m16']['micro_id_acc']:.2f} / {rc16['id']:.2f} & {card_m['m16']['framing_macro_acc']:.2f} & \\textbf{{{card_m['m16']['macro_ood_acc']:.2f}}} & {card_m['m16']['micro_all_acc']:.2f} / {rc16['all8']:.2f} & {card_m['m16']['avg_tokens_id']:.1f} \\\\",
+        "\\rowcolor{gray!5} \\multicolumn{7}{l}{\\textit{\\textbf{Panel C: Primitive Cardinality Scaling ($M \\in \\{4, 8, 16\\}$, 0.25\\% Layer-Selective LoRA, 12-Token Compact Router)}}} \\\\",
+        f"Basis $M{{=}}4$ (4 Dimensions) & Single-7B Direct / Routed with 3.5K Gate & {pc_id_d['m4']} / {pc_id_r['m4']} & {pc_fr['m4']} & {pc_od['m4']} & {pc_a8_d['m4']} / {pc_a8_r['m4']} & {pc_tk['m4']} \\\\",
+        f"\\rowcolor{{teal!4}} \\textbf{{Basis $M{{=}}8$ (Active-8 Pruned)}} & Single-7B Direct / Routed (ID Peak) & {pc_id_d['m8']} / {pc_id_r['m8']} & {pc_fr['m8']} & {pc_od['m8']} & {pc_a8_d['m8']} / {pc_a8_r['m8']} & {pc_tk['m8']} \\\\",
+        f"\\rowcolor{{teal!4}} \\textbf{{Basis $M{{=}}16$ (Full Canonical)}} & Single-7B Direct / Routed (OOD Peak) & {pc_id_d['m16']} / {pc_id_r['m16']} & {pc_fr['m16']} & {pc_od['m16']} & {pc_a8_d['m16']} / {pc_a8_r['m16']} & {pc_tk['m16']} \\\\",
         "\\midrule",
-        "\\rowcolor{gray!6} \\multicolumn{7}{l}{\\textit{\\textbf{Panel D: On-Policy Iterative OCCAM-SimPO \\& Zero-Training Symbolic Early Exit}}} \\\\",
+        "\\rowcolor{gray!5} \\multicolumn{7}{l}{\\textit{\\textbf{Panel D: On-Policy Iterative OCCAM-SimPO \\& Zero-Training Symbolic Early Exit}}} \\\\",
         f"R1 Single-Engine SFT (0.25\\%) & On-policy R1 self-distill + 3.5K Gate & {r1_sk_sft['id']:.2f} & {r1_sk_sft['fr4']:.2f} & {r1_sk_sft['ood']:.2f} & {r1_sk_sft['all8']:.2f} & {r1_sk_sft['tok']:.1f} \\\\",
-        f"\\rowcolor{{teal!6}} \\textbf{{R1 Single-Engine On-Policy SimPO}} & Iterative SimPO ($\\eta_{{\\text{{nll}}}}{{=}}0.60$, all metrics $\\uparrow$, tok $\\downarrow$) & \\textbf{{{r1_sk_simpo['id']:.2f}}} & \\textbf{{{r1_sk_simpo['fr4']:.2f}}} & \\textbf{{{r1_sk_simpo['ood']:.2f}}} & \\textbf{{{r1_sk_simpo['all8']:.2f}}} & \\textbf{{{r1_sk_simpo['tok']:.1f}}} \\\\",
-        f"Symbolic Baseline (R1, $N{{=}}1,715$) & Unconstrained Symbolic-Regime Rollout & --- & --- & --- & {ee['r1_acc']:.2f} & {ee['r1_avg_tokens']:.1f} \\\\",
-        f"\\rowcolor{{teal!6}} \\textbf{{+ Entropy Early Exit ($-34.8\\%$ Tok)}} & Zero-train stability gate (ARC $95.2\\%$, LogiQA $-58\\%$ tok) & --- & --- & --- & {ee['entropy_exit_acc']:.2f} & \\textbf{{{ee['entropy_exit_avg_tokens']:.1f}}} \\\\",
+        f"\\rowcolor{{teal!4}} \\textbf{{R1 Single-Engine On-Policy SimPO}} & Iterative SimPO ($\\eta_{{\\text{{nll}}}}{{=}}0.60$, all metrics $\\uparrow$, tok $\\downarrow$) & \\textbf{{{r1_sk_simpo['id']:.2f}}} & \\textbf{{{r1_sk_simpo['fr4']:.2f}}} & \\textbf{{{r1_sk_simpo['ood']:.2f}}} & \\textbf{{{r1_sk_simpo['all8']:.2f}}} & \\textbf{{{r1_sk_simpo['tok']:.1f}}} \\\\",
+        f"Symbolic Baseline (R1, $N{{=}}1,715$) & Unconstrained Symbolic-Regime Rollout & --- & --- & --- & \\textbf{{{ee['r1_acc']:.2f}}} & {ee['r1_avg_tokens']:.1f} \\\\",
+        f"\\rowcolor{{teal!4}} \\textbf{{+ Entropy Early Exit ($-34.8\\%$ Tok)}} & Zero-train stability gate (ARC $95.2\\%$, LogiQA $-58\\%$ tok) & --- & --- & --- & {ee['entropy_exit_acc']:.2f} & \\textbf{{{ee['entropy_exit_avg_tokens']:.1f}}} \\\\",
         "\\bottomrule",
         "\\end{tabularx}",
         "\\end{table*}",
@@ -1827,7 +1978,7 @@ def write_qualitative_case_table(cases: dict):
         "\\occamtabfont",
         "\\renewcommand{\\arraystretch}{1.16}",
         "\\setlength{\\tabcolsep}{6pt}",
-        f"\\caption{{\\textbf{{Side-by-Side Qualitative Trajectory Comparison on Official Test Problem \\texttt{{{uid}}} (CLadder Causal Inference, Ground Truth = \\texttt{{{gt}}}).}} Unconstrained 8k Long-CoT (\\texttt{{DeepSeek-R1-Distill-Qwen-7B}}) enters a repetitive verification loop spanning {r1_tok:,} tokens and conflates observational correlation with causal structure, whereas zero-prompt \\textbf{{OCCAM}} emits a $<12$-bit \\texttt{{<cog\\_router>}} prefix and solves the causal graph cleanly in {occ_tok} tokens (\\textbf{{{ratio:.1f}$\\times$ shorter}}).}}",
+        f"\\caption{{\\textbf{{Side-by-Side Qualitative Trajectory Comparison on Official Test Problem \\texttt{{{uid}}} (CLadder Causal Inference, Ground Truth = \\texttt{{{gt}}}).}} Unconstrained 8k Long-CoT (\\texttt{{DeepSeek-R1-Distill-Qwen-7B}}) enters a repetitive verification loop spanning {r1_tok:,} tokens and conflates observational correlation with causal structure, whereas zero-prompt \\textbf{{OCCAM}} emits a $\\le 13$-bit \\texttt{{<cog\\_router>}} prefix and solves the causal graph cleanly in {occ_tok} tokens (\\textbf{{{ratio:.1f}$\\times$ shorter}}).}}",
         "\\label{tab:qualitative_case}",
         "\\begin{tabularx}{\\textwidth}{L L}",
         "\\toprule",

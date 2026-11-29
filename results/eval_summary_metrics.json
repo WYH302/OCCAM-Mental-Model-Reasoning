@@ -507,7 +507,7 @@
     },
     "R1-NoThink-7B": {
       "model_id": "R1-NoThink-7B",
-      "display_name": "R1-NoThink Empty Bypass (NeurIPS '25)",
+      "display_name": "R1-NoThink Empty Bypass ('25)",
       "group": "G3_LongCoT",
       "benchmark_acc": {
         "CLadder": 32.44,

@@ -40,7 +40,8 @@ plt.rcParams.update({
     "pdf.fonttype": 42,
     "ps.fonttype": 42,
     "svg.fonttype": "none",
-    "font.family": "Comic Sans MS",
+    "font.family": "sans-serif",
+    "font.sans-serif": ["Arial", "DejaVu Sans", "Liberation Sans"],
 })
 
 W_IN = 12.00
@@ -181,24 +182,24 @@ class DiagramBuilder:
                 ax.text(
                     cx, y_title, b["title"],
                     fontsize=b["title_pt"], fontweight="bold", color=b["title_color"],
-                    ha=ha, va="center", linespacing=1.15, fontfamily="Comic Sans MS", zorder=b["zorder"] + 2,
+                    ha=ha, va="center", linespacing=1.15, fontfamily="sans-serif", zorder=b["zorder"] + 2,
                 )
                 ax.text(
                     cx, y_body, b["body"],
                     fontsize=b["body_pt"], fontweight="normal", color=b["body_color"],
-                    ha=ha, va="center", linespacing=1.22, fontfamily="Comic Sans MS", zorder=b["zorder"] + 2,
+                    ha=ha, va="center", linespacing=1.22, fontfamily="sans-serif", zorder=b["zorder"] + 2,
                 )
             elif b["title"]:
                 ax.text(
                     cx, b["y"] + b["h"] / 2.0, b["title"],
                     fontsize=b["title_pt"], fontweight="bold", color=b["title_color"],
-                    ha=ha, va="center", linespacing=1.16, fontfamily="Comic Sans MS", zorder=b["zorder"] + 2,
+                    ha=ha, va="center", linespacing=1.16, fontfamily="sans-serif", zorder=b["zorder"] + 2,
                 )
             elif b["body"]:
                 ax.text(
                     cx, b["y"] + b["h"] / 2.0, b["body"],
                     fontsize=b["body_pt"], fontweight="normal", color=b["body_color"],
-                    ha=ha, va="center", linespacing=1.20, fontfamily="Comic Sans MS", zorder=b["zorder"] + 2,
+                    ha=ha, va="center", linespacing=1.20, fontfamily="sans-serif", zorder=b["zorder"] + 2,
                 )
 
         for pl in self.polylines:
@@ -221,7 +222,7 @@ class DiagramBuilder:
                 fontweight="bold" if lb["bold"] else "normal",
                 fontstyle="italic" if lb["italic"] else "normal",
                 color=lb["color"], ha=lb["ha"], va=lb["va"],
-                fontfamily="Comic Sans MS", zorder=lb["zorder"],
+                fontfamily="sans-serif", zorder=lb["zorder"],
             )
 
         fig.savefig(pdf_path, facecolor="white")
@@ -275,7 +276,7 @@ class DiagramBuilder:
                 y0_px = sy(yc_in) - (len(parts) - 1) * lh / 2.0 + px_sz * 0.34
                 for pi, seg in enumerate(parts):
                     lines.append(
-                        f'  <text x="{tx:.2f}" y="{y0_px + pi * lh:.2f}" font-family="Comic Sans MS, Comic Neue, cursive, sans-serif" '
+                        f'  <text x="{tx:.2f}" y="{y0_px + pi * lh:.2f}" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" '
                         f'font-size="{px_sz:.2f}" font-weight="{wt}" fill="{col_s}" text-anchor="{anchor}">{html.escape(seg)}</text>'
                     )
 
@@ -317,7 +318,7 @@ class DiagramBuilder:
             wt = "bold" if lb["bold"] else "normal"
             st = "italic" if lb["italic"] else "normal"
             lines.append(
-                f'  <text x="{tx:.2f}" y="{ty + px_sz * 0.34:.2f}" font-family="Comic Sans MS, Comic Neue, cursive, sans-serif" '
+                f'  <text x="{tx:.2f}" y="{ty + px_sz * 0.34:.2f}" font-family="Arial, Helvetica, DejaVu Sans, sans-serif" '
                 f'font-size="{px_sz:.2f}" font-weight="{wt}" font-style="{st}" fill="{lb["color"]}" text-anchor="{anc}">{html.escape(lb["text"])}</text>'
             )
 
@@ -363,7 +364,7 @@ class DiagramBuilder:
                     p.alignment = align_p
                     run = p.add_run()
                     run.text = tseg
-                    run.font.name = "Comic Sans MS"
+                    run.font.name = "Arial"
                     run.font.size = Pt(b["title_pt"])
                     run.font.bold = True
                     run.font.color.rgb = RGBColor(*hex_to_rgb(b["title_color"]))
@@ -375,7 +376,7 @@ class DiagramBuilder:
                     p.space_before = Pt(2.0 if bi == 0 and first_used else 0.5)
                     run = p.add_run()
                     run.text = line_txt
-                    run.font.name = "Comic Sans MS"
+                    run.font.name = "Arial"
                     run.font.size = Pt(b["body_pt"])
                     run.font.bold = False
                     run.font.color.rgb = RGBColor(*hex_to_rgb(b["body_color"]))
@@ -405,7 +406,7 @@ class DiagramBuilder:
             p.alignment = {"center": PP_ALIGN.CENTER, "left": PP_ALIGN.LEFT, "right": PP_ALIGN.RIGHT}[lb["ha"]]
             run = p.add_run()
             run.text = lb["text"]
-            run.font.name = "Comic Sans MS"
+            run.font.name = "Arial"
             run.font.size = Pt(lb["pt"])
             run.font.bold = lb["bold"]
             run.font.italic = lb["italic"]
@@ -427,200 +428,200 @@ def build_occam_architecture() -> DiagramBuilder:
     # =========================================================================
     # PANEL (a): PROBLEM MOTIVATION (x = 0.12 .. 3.22, w = 3.10)
     # =========================================================================
-    db.add_box(0.12, 0.14, 3.10, 4.66, fill="#FFF1F2", edge="#EA580C", lw=1.35, rad=0.11, shadow=True, zorder=1)
+    db.add_box(0.12, 0.14, 3.10, 4.66, fill="#FAF6F5", edge="#A84A44", lw=1.20, rad=0.10, shadow=True, zorder=1)
     db.add_box(
         0.12, 4.32, 3.10, 0.48,
-        fill="#C2410C", edge="#C2410C", lw=1.0, rad=0.09,
+        fill="#9B3B3B", edge="#9B3B3B", lw=0.9, rad=0.09,
         title="(a) Bottleneck: Long-CoT Overthinking",
-        title_color="#FFFFFF", title_pt=8.8, zorder=3,
+        title_color="#FFFFFF", title_pt=8.7, zorder=3,
     )
     # Input Query Card
     db.add_box(
         0.46, 3.74, 2.42, 0.44,
-        fill="#FFFFFF", edge="#FDA4AF", lw=1.0, rad=0.07,
+        fill="#FFFFFF", edge="#D9A8A4", lw=0.95, rad=0.07,
         title="Input Query x",
         body="Causal / Deductive / Math Problem",
-        title_pt=8.0, body_pt=6.8, zorder=3,
+        title_color="#000000", body_color="#1E293B", title_pt=8.0, body_pt=6.8, zorder=3,
     )
-    db.add_arrow(1.67, 3.74, 1.67, 3.52, color="#C2410C", lw=1.55)
+    db.add_arrow(1.67, 3.74, 1.67, 3.52, color="#9B3B3B", lw=1.35)
 
     # Tangle Overthinking Card
     db.add_box(
         0.26, 2.04, 2.82, 1.46,
-        fill="#FFFFFF", edge="#FB7185", lw=1.2, rad=0.08, linestyle="dashed",
+        fill="#FFFFFF", edge="#C98984", lw=1.05, rad=0.08, linestyle="dashed",
         title="", body="", zorder=3,
     )
-    db.add_text(1.67, 3.32, '"Wait, let me re-check..." (1,458 tokens)', pt=7.6, color="#9A3412", bold=True, zorder=5)
-    db.add_scribble_loop(1.67, 2.74, 0.72, 0.36, color="#1E293B", lw=1.15, zorder=5)
-    db.add_text(1.67, 2.22, "Repetitive self-doubt loops (p95 = 5,821t)", pt=6.9, color="#475569", italic=True, zorder=5)
+    db.add_text(1.67, 3.32, '"Wait, let me re-check..." (1,458 tokens)', pt=7.5, color="#7C2D2D", bold=True, zorder=5)
+    db.add_scribble_loop(1.67, 2.74, 0.72, 0.36, color="#1E293B", lw=1.05, zorder=5)
+    db.add_text(1.67, 2.22, "Repetitive self-doubt loops (p95 = 5,821t)", pt=6.8, color="#334155", italic=True, zorder=5)
 
-    # Two solid Crimson diagnostic pills
-    db.add_arrow(1.02, 2.04, 1.02, 1.80, color="#C2410C", lw=1.45)
-    db.add_arrow(2.32, 2.04, 2.32, 1.80, color="#C2410C", lw=1.45)
+    # Two muted crimson diagnostic pills
+    db.add_arrow(1.02, 2.04, 1.02, 1.80, color="#9B3B3B", lw=1.30)
+    db.add_arrow(2.32, 2.04, 2.32, 1.80, color="#9B3B3B", lw=1.30)
     db.add_box(
         0.26, 1.12, 1.36, 0.66,
-        fill="#C2410C", edge="#9A3412", lw=0.9, rad=0.07,
-        title="Heavy KV-Cache",
-        body="79.7 MB / query",
-        title_color="#FFFFFF", body_color="#FFE4E6", title_pt=7.7, body_pt=6.8, zorder=3,
+        fill="#9B3B3B", edge="#7C2D2D", lw=0.85, rad=0.07,
+        title="Heavy Decode KV",
+        body="79.7 MiB / query",
+        title_color="#FFFFFF", body_color="#FCE8E8", title_pt=7.5, body_pt=6.7, zorder=3,
     )
     db.add_box(
         1.72, 1.12, 1.36, 0.66,
-        fill="#C2410C", edge="#9A3412", lw=0.9, rad=0.07,
-        title="Framing Collapse",
-        body="-12.6% ARC-C",
-        title_color="#FFFFFF", body_color="#FFE4E6", title_pt=7.7, body_pt=6.8, zorder=3,
+        fill="#9B3B3B", edge="#7C2D2D", lw=0.85, rad=0.07,
+        title="Framing Drop",
+        body="-12.5% ARC vs Base",
+        title_color="#FFFFFF", body_color="#FCE8E8", title_pt=7.5, body_pt=6.6, zorder=3,
     )
 
     # Rate-Distortion Diagnosis Card
     db.add_box(
         0.26, 0.26, 2.82, 0.74,
-        fill="#FFFFFF", edge="#FDA4AF", lw=1.0, rad=0.07,
+        fill="#FFFFFF", edge="#D9A8A4", lw=0.95, rad=0.07,
         title="Rate-Distortion Dichotomy (Prop. 1)",
-        body="Naive 200t budget cap crashes R1 (-30.9%).\nCompression must adapt to task regime!",
-        title_color="#9A3412", body_color="#334155", title_pt=7.6, body_pt=6.7, zorder=3,
+        body="Naive 200t cap drops R1 (-30.9% ID).\nCompression must adapt to task regime.",
+        title_color="#7C2D2D", body_color="#000000", title_pt=7.5, body_pt=6.6, zorder=3,
     )
 
     # =========================================================================
     # PANEL (b): COMPILE-TIME INTERNALIZATION (x = 3.54 .. 7.72, w = 4.18)
     # =========================================================================
-    db.add_box(3.54, 0.14, 4.18, 4.66, fill="#EFF6FF", edge="#0072B2", lw=1.35, rad=0.11, shadow=True, zorder=1)
+    db.add_box(3.54, 0.14, 4.18, 4.66, fill="#F4F7FB", edge="#4A77A8", lw=1.20, rad=0.10, shadow=True, zorder=1)
     db.add_box(
         3.54, 4.32, 4.18, 0.48,
-        fill="#0072B2", edge="#0072B2", lw=1.0, rad=0.09,
-        title="(b) Pillars I & II: M16 Basis & MemComp (1 GPU)",
-        title_color="#FFFFFF", title_pt=8.6, zorder=3,
+        fill="#3B628D", edge="#3B628D", lw=0.9, rad=0.09,
+        title="(b) Pillars I & II: M16 Basis & MemComp (1 GPU Train)",
+        title_color="#FFFFFF", title_pt=8.4, zorder=3,
     )
 
-    # B1: Canonical 16-Primitive Basis
-    db.add_box(3.68, 2.98, 3.90, 1.24, fill="#FFFFFF", edge="#93C5FD", lw=1.05, rad=0.08, shadow=True, zorder=2)
+    # B1: Clean Structured 16-Primitive Basis (Four Functional Families, ZERO pseudo-neuroscience!)
+    db.add_box(3.68, 2.98, 3.90, 1.24, fill="#FFFFFF", edge="#9BB6D3", lw=0.95, rad=0.08, shadow=True, zorder=2)
     db.add_text(
         5.63, 4.08,
-        "Canonical Basis M16 (Nobel/Turing & PFC-Hippocampal Brain Taxonomy)",
-        pt=7.25, color="#1E40AF", bold=True, zorder=4,
+        "Structured 16-Primitive Basis M16 (4 Functional Families, <=13 bits)",
+        pt=7.15, color="#1E3A5F", bold=True, zorder=4,
     )
     chips = [
-        (3.78, 3.54, 1.81, 0.42, "#E0F2FE", "#0284C7", "D1 Meta-Control (rlPFC/dACC)", "Inversion, Isomorphism, Backtrack"),
-        (5.67, 3.54, 1.81, 0.42, "#EDE9FE", "#7C3AED", "D2 Invariants (Friston MDL/IPS)", "Axioms, MDL Razor, Falsification"),
-        (3.78, 3.06, 1.81, 0.42, "#CCFBF1", "#0D9488", "D3 Representations (OFC-Hipp.)", "Causal DAG, Min-Cut, Graph Rank"),
-        (5.67, 3.06, 1.81, 0.42, "#FEF3C7", "#D97706", "D4 Strategic Ops (mPFC-TPJ)", "Bayes, Blotto/Nash, Convexity"),
+        (3.78, 3.54, 1.81, 0.42, "#EDF4FA", "#4A77A8", "F1: Search & Control", "Inversion, Analogy, Backtrack, Closure"),
+        (5.67, 3.54, 1.81, 0.42, "#F1F5F9", "#475569", "F2: Deductive Invariants", "Axioms, MDL Razor, Falsify, Symmetry"),
+        (3.78, 3.06, 1.81, 0.42, "#ECF6F5", "#1F6F6D", "F3: State Representations", "Causal DAG, Min-Cut, Recursion, Order"),
+        (5.67, 3.06, 1.81, 0.42, "#FAF4EA", "#B8843B", "F4: Quantitative Ops", "Bayes Update, Equilibrium, Convexity"),
     ]
     for cx, cy, cw, ch, cf, ce, ct, cb in chips:
-        db.add_box(cx, cy, cw, ch, fill=cf, edge=ce, lw=0.85, rad=0.05,
-                   title=ct, body=cb, title_color="#0F172A", body_color="#334155",
-                   title_pt=6.65, body_pt=6.05, zorder=4)
+        db.add_box(cx, cy, cw, ch, fill=cf, edge=ce, lw=0.80, rad=0.05,
+                   title=ct, body=cb, title_color="#000000", body_color="#1E293B",
+                   title_pt=6.55, body_pt=5.85, zorder=4)
 
-    db.add_arrow(5.63, 2.98, 5.63, 2.76, color="#0072B2", lw=1.65)
+    db.add_arrow(5.63, 2.98, 5.63, 2.76, color="#3B628D", lw=1.40)
 
     # B2: Local Self-Distillation & SymPy Gate
-    db.add_box(3.68, 1.72, 3.90, 1.02, fill="#FFFFFF", edge="#93C5FD", lw=1.05, rad=0.08, shadow=True, zorder=2)
+    db.add_box(3.68, 1.72, 3.90, 1.02, fill="#FFFFFF", edge="#9BB6D3", lw=0.95, rad=0.08, shadow=True, zorder=2)
     db.add_text(
         5.63, 2.60,
         "Pillar II-A: Local Self-Distillation & SymPy Gate (OCCAM-2K, $0 API)",
-        pt=7.45, color="#1E3A8A", bold=True, zorder=4,
+        pt=7.30, color="#1E3A5F", bold=True, zorder=4,
     )
     db.add_box(
         3.78, 1.82, 1.74, 0.62,
-        fill="#CCFBF1", edge="#007A5A", lw=0.95, rad=0.06,
+        fill="#ECF6F5", edge="#1F6F6D", lw=0.90, rad=0.06,
         title="Verified Chosen y+ (233t)",
         body="<cog_router> + <cog_trace>\nRegime Tag • 0.00% Overlap",
-        title_color="#007A5A", body_color="#134E4A", title_pt=7.0, body_pt=6.2, zorder=4,
+        title_color="#144D4B", body_color="#000000", title_pt=6.9, body_pt=6.1, zorder=4,
     )
     db.add_box(
         5.74, 1.82, 1.74, 0.62,
-        fill="#FEF3C7", edge="#D97706", lw=0.95, rad=0.06,
+        fill="#FAF4EA", edge="#B8843B", lw=0.90, rad=0.06,
         title="Verbose Negative y- (544t)",
         body="Unstructured CoT Rollouts\n1,570 Verified Pairs",
-        title_color="#B45309", body_color="#78350F", title_pt=7.0, body_pt=6.2, zorder=4,
+        title_color="#8A5E22", body_color="#000000", title_pt=6.9, body_pt=6.1, zorder=4,
     )
-    db.add_text(5.63, 2.13, "vs.", pt=7.3, color="#475569", bold=True, zorder=5)
+    db.add_text(5.63, 2.13, "vs.", pt=7.2, color="#334155", bold=True, zorder=5)
 
-    db.add_arrow(5.63, 1.72, 5.63, 1.50, color="#0072B2", lw=1.65)
+    db.add_arrow(5.63, 1.72, 5.63, 1.50, color="#3B628D", lw=1.40)
 
     # B3: Strip-Prompt Layer-Selective LoRA + On-Policy OCCAM-SimPO + DecWiSE
     db.add_box(
         3.68, 0.26, 3.90, 1.22,
-        fill="#FFFFFF", edge="#0072B2", lw=1.35, rad=0.08, shadow=True,
+        fill="#FFFFFF", edge="#3B628D", lw=1.15, rad=0.08, shadow=True,
         title="Pillar II-B (MemComp): Layer-LoRA, On-Policy SimPO & DecWiSE",
         body="• Strip M16 prompt -> Layer-Selective LoRA (0.25%-0.28% params)\n"
              "• On-policy OCCAM-SimPO (alpha_r=2.0, NLL anchor) cures drift\n"
-             "• Zero-train Decoupled WiSE-FT (attn=1.0, ffn=0.25) saves facts\n"
-             "• Single 24 GB GPU: <=18.1 GB bf16 VRAM (N=1,570, $0 API)",
-        title_color="#0072B2", body_color="#1E293B", title_pt=7.45, body_pt=6.55,
+             "• Zero-train DecWiSE (attn=1.0, ffn=0.25) bounds SwiGLU shift\n"
+             "• Single 24 GB RTX 3090 train: <=18.5 GB bf16 (N=1,570, $0 API)",
+        title_color="#1E3A5F", body_color="#000000", title_pt=7.25, body_pt=6.40,
         align="left", zorder=3,
     )
 
     # =========================================================================
     # PANEL (c): ZERO-PROMPT REGIME-ADAPTIVE INFERENCE (x = 8.04 .. 11.88, w = 3.84)
     # =========================================================================
-    db.add_box(8.04, 0.14, 3.84, 4.66, fill="#F0FDFA", edge="#009E73", lw=1.35, rad=0.11, shadow=True, zorder=1)
+    db.add_box(8.04, 0.14, 3.84, 4.66, fill="#F3F9F8", edge="#1F6F6D", lw=1.20, rad=0.10, shadow=True, zorder=1)
     db.add_box(
         8.04, 4.32, 3.84, 0.48,
-        fill="#007A5A", edge="#007A5A", lw=1.0, rad=0.09,
+        fill="#1F6F6D", edge="#1F6F6D", lw=0.9, rad=0.09,
         title="(c) Pillar III: Zero-Prompt Adaptive Execution",
-        title_color="#FFFFFF", title_pt=8.6, zorder=3,
+        title_color="#FFFFFF", title_pt=8.5, zorder=3,
     )
 
     # Bare test query
     db.add_box(
         8.46, 3.74, 3.00, 0.44,
-        fill="#FFFFFF", edge="#5EEAD4", lw=1.0, rad=0.07,
+        fill="#FFFFFF", edge="#8ABCB9", lw=0.95, rad=0.07,
         title="Bare Test Query x (Zero System Prompt)",
         body="No External Schema • No Benchmark Tag",
-        title_pt=7.75, body_pt=6.65, zorder=3,
+        title_color="#000000", body_color="#1E293B", title_pt=7.65, body_pt=6.55, zorder=3,
     )
-    db.add_arrow(9.96, 3.74, 9.96, 3.52, color="#007A5A", lw=1.55)
+    db.add_arrow(9.96, 3.74, 9.96, 3.52, color="#1F6F6D", lw=1.35)
 
-    # Phase 1 Router Switch
+    # Phase 1 Router Switch (Harmonized router lengths: 12t compact / 33t full / 0t prefill gate!)
     db.add_box(
         8.18, 2.66, 3.56, 0.84,
-        fill="#FFFFFF", edge="#007A5A", lw=1.35, rad=0.08, shadow=True,
+        fill="#FFFFFF", edge="#1F6F6D", lw=1.15, rad=0.08, shadow=True,
         title="Phase 1: Internalized <cog_router> / 3.5K Prefill Gate",
-        body="[Topology] • [Bias Pruned] • [Primitives P_i -> P_j]\n"
-             "Native <cog_router> (~55t) or 3.5K Prefill Linear Gate",
-        title_color="#007A5A", body_color="#1E293B", title_pt=7.45, body_pt=6.55, zorder=3,
+        body="[Regime r] • [Primitives P_i -> P_j] (<=13 bits)\n"
+             "Native <cog_router> (12t-33t) or 3.5K Prefill Gate (0t)",
+        title_color="#144D4B", body_color="#000000", title_pt=7.30, body_pt=6.45, zorder=3,
     )
 
     # Clean split arrows
-    db.add_arrow(9.18, 2.66, 9.04, 2.34, color="#007A5A", lw=1.7)
-    db.add_arrow(10.74, 2.66, 10.88, 2.34, color="#D97706", lw=1.7)
+    db.add_arrow(9.18, 2.66, 9.04, 2.34, color="#1F6F6D", lw=1.45)
+    db.add_arrow(10.74, 2.66, 10.88, 2.34, color="#B8843B", lw=1.45)
 
-    # Regime I Branch (Rich Deep Emerald-Teal Card matching high-contrast academic style!)
+    # Regime I Branch (Deep Academic Teal)
     db.add_box(
         8.18, 1.06, 1.72, 1.26,
-        fill="#007A5A", edge="#115E59", lw=1.1, rad=0.08, shadow=True,
+        fill="#1F6F6D", edge="#144D4B", lw=0.95, rad=0.08, shadow=True,
         title="Regime I:\nStructural Framing",
-        body="OCCAM DecWiSE (a1/f.25)\nCompact <cog_trace> (180t)\n-74% Token Entropy\nCures Overthinking",
-        title_color="#FFFFFF", body_color="#CCFBF1", title_pt=7.35, body_pt=6.35, zorder=3,
+        body="OCCAM DecWiSE (1.0/0.25)\nCompact <cog_trace> (180t)\n-74.4% Trace Entropy\nCures Overthinking",
+        title_color="#FFFFFF", body_color="#E6F5F4", title_pt=7.25, body_pt=6.25, zorder=3,
     )
 
-    # Regime II Branch (Rich Warm Amber Card!)
+    # Regime II Branch (Muted Warm Ochre)
     db.add_box(
         10.02, 1.06, 1.72, 1.26,
-        fill="#D97706", edge="#B45309", lw=1.1, rad=0.08, shadow=True,
+        fill="#B8843B", edge="#8A5E22", lw=0.95, rad=0.08, shadow=True,
         title="Regime II:\nSymbolic Rollout",
         body="Uncompressed Rollout\n(R1 / Qwen3 + Early Exit)\nRespects Fano Floor\n87.6% MATH • 85% AMC23",
-        title_color="#FFFFFF", body_color="#FEF3C7", title_pt=7.35, body_pt=6.35, zorder=3,
+        title_color="#FFFFFF", body_color="#FEF8EC", title_pt=7.25, body_pt=6.25, zorder=3,
     )
 
     # Merge arrows into Final Answer Banner
-    db.add_arrow(9.04, 1.06, 9.54, 0.78, color="#007A5A", lw=1.7)
-    db.add_arrow(10.88, 1.06, 10.38, 0.78, color="#D97706", lw=1.7)
+    db.add_arrow(9.04, 1.06, 9.54, 0.78, color="#1F6F6D", lw=1.45)
+    db.add_arrow(10.88, 1.06, 10.38, 0.78, color="#B8843B", lw=1.45)
 
     db.add_box(
         8.18, 0.26, 3.56, 0.50,
-        fill="#0F172A", edge="#0F172A", lw=1.0, rad=0.08,
-        title="OCCAM-Router-7B+ (DecWiSE) & Qwen3-8B Single-Engine",
+        fill="#1E293B", edge="#0F172A", lw=0.95, rad=0.08,
+        title="Single-Engine (7B/8B) & Two-Model Routed (15.2B)",
         body="75.9% ID • 68.9% Fr4 • 77.6% All-8 (-54% Tok) • 33.8% GPQA-D",
-        title_color="#FFFFFF", body_color="#E2E8F0", title_pt=7.25, body_pt=6.40, zorder=4,
+        title_color="#FFFFFF", body_color="#E2E8F0", title_pt=7.10, body_pt=6.25, zorder=4,
     )
 
     # Inter-Panel Connecting Arrows
-    db.add_arrow(3.22, 2.48, 3.54, 2.48, color="#1E293B", lw=2.1, zorder=7)
-    db.add_text(3.38, 2.70, "Solve", pt=7.1, color="#1E293B", bold=True, zorder=8)
+    db.add_arrow(3.22, 2.48, 3.54, 2.48, color="#1E293B", lw=1.8, zorder=7)
+    db.add_text(3.38, 2.70, "Compile", pt=6.9, color="#000000", bold=True, zorder=8)
 
-    db.add_arrow(7.72, 2.48, 8.04, 2.48, color="#007A5A", lw=2.1, zorder=7)
-    db.add_text(7.88, 2.70, "Deploy", pt=7.1, color="#007A5A", bold=True, zorder=8)
+    db.add_arrow(7.72, 2.48, 8.04, 2.48, color="#1F6F6D", lw=1.8, zorder=7)
+    db.add_text(7.88, 2.70, "Deploy", pt=6.9, color="#144D4B", bold=True, zorder=8)
 
     return db
 
