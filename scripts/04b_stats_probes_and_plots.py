@@ -29,23 +29,23 @@ plt.rcParams.update({
     "ps.fonttype": 42,
     "font.family": "sans-serif",
     "font.sans-serif": ["Arial", "DejaVu Sans", "Liberation Sans"],
-    "font.size": 9.0,
+    "font.size": 10.6,
     "text.color": "#000000",
     "axes.labelcolor": "#000000",
     "axes.titlecolor": "#000000",
-    "axes.labelsize": 9.3,
-    "axes.titlesize": 10.2,
+    "axes.labelsize": 11.4,
+    "axes.titlesize": 12.4,
     "axes.titleweight": "bold",
     "axes.edgecolor": "#000000",
     "axes.linewidth": 0.70,
     "xtick.major.width": 0.65,
     "ytick.major.width": 0.65,
-    "legend.fontsize": 7.6,
+    "legend.fontsize": 9.0,
     "legend.labelcolor": "#000000",
     "xtick.color": "#000000",
     "ytick.color": "#000000",
-    "xtick.labelsize": 8.1,
-    "ytick.labelsize": 8.1,
+    "xtick.labelsize": 9.8,
+    "ytick.labelsize": 9.8,
     "axes.spines.top": False,
     "axes.spines.right": False,
     "figure.constrained_layout.use": True,
@@ -460,7 +460,7 @@ def mine_real_case_studies(raw_traces: Dict[str, List[dict]]) -> dict:
 # UNIFORM-SCALE VECTOR PLOTS (LOCKED 12.00-in CANVAS, REFINED LINE WEIGHTS)
 # =========================================================================
 def plot_fig1_dichotomy(metrics_map: Dict[str, dict]):
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 3.90), gridspec_kw={"width_ratios": [1.18, 1.04]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.45), gridspec_kw={"width_ratios": [1.18, 1.04]})
 
     models_show = [
         ("R1-NoThink-7B", "R1-NoThink\n('25)"),
@@ -499,15 +499,15 @@ def plot_fig1_dichotomy(metrics_map: Dict[str, dict]):
     for b, v in zip(bars, f_vals):
         ax1.annotate(
             f"{v:.1f}%", (b.get_x() + b.get_width() / 2, v),
-            xytext=(0, 3), textcoords="offset points",
-            ha="center", fontsize=7.0, fontweight="bold", color=PAL["ink"],
+            xytext=(0, 3.5), textcoords="offset points",
+            ha="center", fontsize=8.8, fontweight="bold", color=PAL["ink"],
             bbox=dict(boxstyle="round,pad=0.06", facecolor="white", edgecolor="none", alpha=0.86),
             zorder=6,
         )
 
     ax1.set_xticks(x)
-    ax1.set_xticklabels([l for _, l in present], fontsize=6.9, color="#000000")
-    ax1.set_ylim(34, 86.0)
+    ax1.set_xticklabels([l.replace("\n", " ") for _, l in present], fontsize=8.8, color="#000000", rotation=22, ha="right", rotation_mode="anchor")
+    ax1.set_ylim(34, 88.0)
     ax1.set_ylabel("Framing-4 Macro Accuracy (%)", color="#000000")
     ax1.set_title("(a) Framing Accuracy vs. 2025 Baselines & Qwen3-8B", loc="center", fontweight="bold", color="#000000")
     ax1.grid(axis="y", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
@@ -516,19 +516,19 @@ def plot_fig1_dichotomy(metrics_map: Dict[str, dict]):
     ax1_r.spines["top"].set_visible(False)
     ax1_r.spines["right"].set_linewidth(0.70)
     ln_tok, = ax1_r.plot(
-        x, tok_vals, color=PAL["danger"], marker="D", linewidth=1.10,
-        markersize=3.8, markeredgewidth=0.0, linestyle="-.", zorder=4, label="Avg Output Tokens"
+        x, tok_vals, color=PAL["danger"], marker="D", linewidth=1.20,
+        markersize=4.4, markeredgewidth=0.0, linestyle="-.", zorder=4, label="Avg Output Tokens"
     )
     ax1_r.set_ylabel("Avg Output Length (Tokens)", color="#000000")
     ax1_r.tick_params(axis="y", labelcolor="#000000")
-    ax1_r.set_ylim(0, 3450)
+    ax1_r.set_ylim(0, 3550)
     for xi, (fv, tv) in enumerate(zip(f_vals, tok_vals)):
         bar_norm = (fv - 34.0) / (ax1.get_ylim()[1] - 34.0)
         tok_norm = tv / ax1_r.get_ylim()[1]
-        dy_pt = 8 if (tok_norm >= bar_norm + 0.08 or tok_norm < bar_norm - 0.16) else -13
+        dy_pt = 9 if (tok_norm >= bar_norm + 0.08 or tok_norm < bar_norm - 0.16) else -15
         ax1_r.annotate(
             f"{tv:.0f}t", (xi, tv), textcoords="offset points", xytext=(0, dy_pt),
-            ha="center", fontsize=6.5, color="#000000", fontweight="bold",
+            ha="center", fontsize=8.2, color="#000000", fontweight="bold",
             bbox=dict(boxstyle="round,pad=0.10", facecolor="white", edgecolor="#CBD5E1", linewidth=0.35, alpha=0.92),
             zorder=5,
         )
@@ -536,7 +536,7 @@ def plot_fig1_dichotomy(metrics_map: Dict[str, dict]):
     from matplotlib.patches import Patch
     proxy_bar = Patch(facecolor=PAL["occam_r1"], edgecolor="none", linewidth=0, label="Framing-4 Macro Acc (%)")
     ax1.legend([proxy_bar, ln_tok], ["Framing-4 Macro Acc (%)", "Avg Output Tokens"],
-               loc="upper left", frameon=True, facecolor="white", edgecolor="#94A3B8", framealpha=0.96, fontsize=6.9).get_frame().set_linewidth(0.55)
+               loc="upper left", frameon=True, facecolor="white", edgecolor="#94A3B8", framealpha=0.96, fontsize=8.6).get_frame().set_linewidth(0.55)
 
     # Panel (b): Per-Benchmark Comparison Across Reasoning Regimes (Restrained 4-Hue Palette, Ours Rightmost)
     bms = ["CLadder", "LogiQA", "BBH-Hard", "ARC-Challenge", "MATH-500"]
@@ -565,24 +565,24 @@ def plot_fig1_dichotomy(metrics_map: Dict[str, dict]):
 
     ax2.axvline(3.52, color="#475569", linestyle="--", linewidth=0.90, alpha=0.80)
     ax2.axvspan(-0.5, 3.52, color="#F1F5F9", alpha=0.60, zorder=0)
-    ax2.text(1.5, 110.0, "Structural Framing Regime", ha="center", fontsize=7.6, color="#000000", fontweight="bold")
-    ax2.text(4.02, 106.5, "Symbolic\nRollout", ha="center", fontsize=7.3, color="#000000", fontweight="bold")
+    ax2.text(1.5, 114.0, "Structural Framing Regime", ha="center", fontsize=9.6, color="#000000", fontweight="bold")
+    ax2.text(4.02, 110.5, "Symbolic\nRollout", ha="center", fontsize=9.0, color="#000000", fontweight="bold")
 
     ax2.set_xticks(xb)
-    ax2.set_xticklabels(bm_lbls, fontsize=7.6, color="#000000")
-    ax2.set_ylim(32, 118)
+    ax2.set_xticklabels(bm_lbls, fontsize=9.2, color="#000000")
+    ax2.set_ylim(32, 122)
     ax2.set_ylabel("Benchmark Accuracy (%)", color="#000000")
     ax2.set_title("(b) Per-Benchmark Accuracy Across Reasoning Regimes", loc="center", fontweight="bold", color="#000000")
     ax2.grid(axis="y", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
     leg2 = ax2.legend(loc="upper left", bbox_to_anchor=(0.01, 0.87), ncol=2, frameon=True, facecolor="white",
-                      edgecolor="#CBD5E1", framealpha=0.96, fontsize=6.5, columnspacing=0.8, handlelength=1.4)
+                      edgecolor="#CBD5E1", framealpha=0.96, fontsize=8.3, columnspacing=0.8, handlelength=1.4)
     leg2.get_frame().set_linewidth(0.55)
 
     save_locked_canvas(fig, "fig1_dichotomy_overview")
 
 
 def plot_fig2_pareto(metrics_map: Dict[str, dict]):
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.05), gridspec_kw={"width_ratios": [1.22, 0.96]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.0, 4.75), gridspec_kw={"width_ratios": [1.16, 1.04]})
 
     palette = {
         "G1_Base": (PAL["base_dark"], "o", "Unaligned CoT & Self-Consistency"),
@@ -592,27 +592,27 @@ def plot_fig2_pareto(metrics_map: Dict[str, dict]):
         "G4_Ablation": (PAL["ablation"], "v", "Diagnostic Ablations"),
         "G5_OCCAM": (PAL["occam_r1"], "*", "OCCAM Mental-Model (Ours)"),
     }
-    # Clean, uncluttered direct labels: ONLY the 3 tightly adjacent top-frontier markers use subtle short pointers!
+    # Clean, large-font direct labels with zero collisions across the entire Pareto scatter
     plot_specs = [
-        ("SoT-EMNLP25-7B", "SoT ('25)", (-10, 9), False),
-        ("Concise-CoD-7B", "Chain-of-Draft", (7, -3), False),
-        ("OCCAM-Qwen-7B-DecWiSE-a100-f25-Direct", "OCCAM-7B DecWiSE", (-72, 10), False),
-        ("R1-Budget200-7B", "R1-Budget200", (7, -3), False),
-        ("R1-NoThink-7B", "R1-NoThink", (7, -3), False),
-        ("OCCAM-3B-Adaptive", "OCCAM-3B", (-54, -3), False),
-        ("Base-7B", "Qwen2.5-7B", (-22, 8), False),
-        ("Base-3B", "Qwen2.5-3B", (7, -3), False),
-        ("Qwen3-8B-NoThink", "Qwen3 /no_think", (-70, -3), False),
-        ("TokenSkip-50-SFT-7B", "TokenSkip-50", (-22, -14), False),
-        ("BoT-Retrieval-7B", "BoT-RAG", (7, -2), False),
-        ("LIMO-LongCoT-SFT-7B", "LIMO", (-12, 8), False),
-        ("R1-AdaptThink-Gated-7B", "AdaptThink", (7, -3), False),
-        ("OCCAM-Router-7B-DecWiSE-a100-f25", "OCCAM-Rtr+ (DecWiSE, 75.89%)", (-96, 16), True),
-        ("OCCAM-Router-7B", "OCCAM-Rtr (74.84%)", (-8, -48), True),
-        ("Ext-RouteLLM-7B", "RouteLLM (75.55%)", (14, 15), True),
-        ("SC-Maj4-7B", "SC maj@4", (-26, 8), False),
-        ("R1-Distill-7B", "DeepSeek-R1 (8k)", (-10, -14), False),
-        ("Qwen3-8B-Think", "Qwen3-8B /think", (-14, 9), False),
+        ("SoT-EMNLP25-7B", "SoT ('25)", (-8, 10), False),
+        ("Concise-CoD-7B", "Chain-of-Draft", (8, -4), False),
+        ("OCCAM-Qwen-7B-DecWiSE-a100-f25-Direct", "OCCAM-7B DecWiSE", (-96, 12), False),
+        ("R1-Budget200-7B", "R1-Budget200", (8, -4), False),
+        ("R1-NoThink-7B", "R1-NoThink", (8, -4), False),
+        ("OCCAM-3B-Adaptive", "OCCAM-3B", (-68, -4), False),
+        ("Base-7B", "Qwen2.5-7B", (-42, 10), False),
+        ("Base-3B", "Qwen2.5-3B", (8, -4), False),
+        ("Qwen3-8B-NoThink", "Qwen3 /no_think", (-92, -5), False),
+        ("TokenSkip-50-SFT-7B", "TokenSkip-50", (-38, -18), False),
+        ("BoT-Retrieval-7B", "BoT-RAG", (9, -3), False),
+        ("LIMO-LongCoT-SFT-7B", "LIMO", (-16, 10), False),
+        ("R1-AdaptThink-Gated-7B", "AdaptThink", (8, -4), False),
+        ("OCCAM-Router-7B-DecWiSE-a100-f25", "OCCAM-Rtr+ (75.89%)", (-118, 19), True),
+        ("OCCAM-Router-7B", "OCCAM-Rtr (74.84%)", (2, -56), True),
+        ("Ext-RouteLLM-7B", "RouteLLM (75.55%)", (14, 18), True),
+        ("SC-Maj4-7B", "SC maj@4", (-24, 9), False),
+        ("R1-Distill-7B", "DeepSeek-R1 (8k)", (-16, -18), False),
+        ("Qwen3-8B-Think", "Qwen3-8B /think", (-12, 12), False),
     ]
 
     pts = [metrics_map[k] for k, _, _, _ in plot_specs if k in metrics_map]
@@ -626,7 +626,7 @@ def plot_fig2_pareto(metrics_map: Dict[str, dict]):
         ax1.plot(
             [p["avg_tokens_id"] for p in frontier],
             [p["micro_id_acc"] for p in frontier],
-            linestyle="--", linewidth=1.15, color=PAL["occam_r1"], alpha=0.90,
+            linestyle="--", linewidth=1.25, color=PAL["occam_r1"], alpha=0.90,
             label="Pareto Frontier", zorder=2,
         )
 
@@ -640,7 +640,7 @@ def plot_fig2_pareto(metrics_map: Dict[str, dict]):
             col = PAL["danger"]
         elif mid == "OCCAM-Router-7B":
             col = PAL["occam_sft"]
-        sz = 165 if mid == "OCCAM-Router-7B-DecWiSE-a100-f25" else (115 if mk == "*" else 38)
+        sz = 205 if mid == "OCCAM-Router-7B-DecWiSE-a100-f25" else (140 if mk == "*" else 48)
         return col, sz
 
     seen_grp = set()
@@ -660,11 +660,11 @@ def plot_fig2_pareto(metrics_map: Dict[str, dict]):
             seen_grp.add(grp)
         ax1.scatter(p["avg_tokens_id"], p["micro_id_acc"], c=col, marker=mk, s=sz, edgecolors="#000000", linewidths=0.20, zorder=4, label=lbl)
         if short_lbl:
-            arr_kw = dict(arrowstyle="-", color="#000000" if grp == "G5_OCCAM" else "#64748B", lw=0.50, shrinkA=0, shrinkB=4) if use_arr else None
+            arr_kw = dict(arrowstyle="-", color="#000000" if grp == "G5_OCCAM" else "#64748B", lw=0.55, shrinkA=0, shrinkB=4) if use_arr else None
             ax1.annotate(
                 short_lbl,
                 (p["avg_tokens_id"], p["micro_id_acc"]),
-                textcoords="offset points", xytext=offset, fontsize=6.6,
+                textcoords="offset points", xytext=offset, fontsize=8.8,
                 fontweight="bold" if grp == "G5_OCCAM" else "normal",
                 color="#000000",
                 arrowprops=arr_kw,
@@ -672,50 +672,53 @@ def plot_fig2_pareto(metrics_map: Dict[str, dict]):
             )
 
     ax1.set_xscale("log")
-    ax1.set_xlim(24, 3800)
-    ax1.set_ylim(max(35, min_y - 3.0), max_y + 7.2)
+    ax1.set_xlim(22, 4800)
+    ax1.set_ylim(max(35, min_y - 3.5), max_y + 8.5)
     ax1.set_xlabel("Average Output Tokens (Log Scale, Lower is Better)", color="#000000")
     ax1.set_ylabel("In-Distribution Micro Accuracy (%)", color="#000000")
     ax1.set_title("(a) Accuracy-Token Pareto Frontier (N = 3,223)", loc="center", fontweight="bold", color="#000000")
     ax1.grid(True, which="both", linestyle=":", linewidth=0.50, color=PAL["grid"], alpha=0.65)
-    leg_p = ax1.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#94A3B8", fontsize=6.2, framealpha=0.96, markerscale=0.85)
+    leg_p = ax1.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#94A3B8", fontsize=8.2, framealpha=0.96, markerscale=0.80)
     leg_p.get_frame().set_linewidth(0.55)
 
-    # Panel (b): Generated-Output Decode KV-Cache Footprint (Exact Binary MiB, Explicit 36L/8KV vs 28L/4KV!)
+    # Panel (b): Generated-Output Decode KV-Cache Footprint — Borderless Vertical Bars + Angled Model Labels!
     serve_candidates = [
-        ("Qwen3-8B-Think", "Qwen3-8B /think (36L/8KV)", PAL["base_dark"]),
-        ("R1-Distill-7B", "DeepSeek-R1 8k (28L/4KV)", PAL["r1_long"]),
-        ("SC-Maj4-7B", "SC maj@4 (4x, 28L/4KV)", PAL["ablation"]),
+        ("Qwen3-8B-Think", "Qwen3-8B /think\n(36L/8KV)", PAL["base_dark"]),
+        ("R1-Distill-7B", "DeepSeek-R1 8k\n(28L/4KV)", PAL["r1_long"]),
+        ("SC-Maj4-7B", "SC maj@4\n(4x, 28L/4KV)", PAL["ablation"]),
         ("Ext-RouteLLM-7B", "Ext-RouteLLM ('25)", PAL["scaffold"]),
         ("TokenSkip-50-SFT-7B", "TokenSkip-50 ('25)", PAL["base_light"]),
         ("OCCAM-Router-7B-DecWiSE-a100-f25", "OCCAM-Rtr+ (Ours)", PAL["occam_r1"]),
         ("OCCAM-Qwen-7B-DecWiSE-a100-f25-Direct", "OCCAM-7B Single (Ours)", PAL["occam_simpo"]),
     ]
     sp = [(m, l, c) for m, l, c in serve_candidates if m in metrics_map][:7]
-    ys = np.arange(len(sp))
+    xs_kv = np.arange(len(sp))
     kvs = [metrics_map[m]["kv_cache_mb"] for m, _, _ in sp]
     toks_s = [metrics_map[m]["avg_tokens_id"] for m, _, _ in sp]
     cols_b = [c for _, _, c in sp]
 
-    bars_kv = ax2.barh(ys, kvs, height=0.54, color=cols_b, edgecolor="none", linewidth=0, alpha=0.95, zorder=3)
-    ax2.axhline(4.5, color="#64748B", linestyle="--", linewidth=0.75, alpha=0.75)
+    bars_kv = ax2.bar(xs_kv, kvs, width=0.58, color=cols_b, edgecolor="none", linewidth=0, alpha=0.95, zorder=3)
+    ax2.axvline(4.5, color="#64748B", linestyle="--", linewidth=0.80, alpha=0.80)
     for idx_b, (bar, kv, tk) in enumerate(zip(bars_kv, kvs, toks_s)):
         ax2.annotate(
-            f" {kv:.1f} MiB ({tk:.0f}t)",
-            (kv, bar.get_y() + bar.get_height() / 2),
-            va="center", ha="left", fontsize=7.0,
+            f"{kv:.1f}\n({tk:.0f}t)",
+            (bar.get_x() + bar.get_width() / 2, kv),
+            xytext=(0, 3.5), textcoords="offset points",
+            va="bottom", ha="center", fontsize=8.8,
             fontweight="bold" if idx_b >= 5 else "normal",
             color=PAL["ink"],
         )
-    ax2.set_yticks(ys)
-    ax2.set_yticklabels([l for _, l, _ in sp], fontsize=7.1, color="#000000")
-    for tl in ax2.get_yticklabels()[5:]:
+    ax2.set_xticks(xs_kv)
+    ax2.set_xticklabels(
+        [l.replace("\n", " ") for _, l, _ in sp],
+        fontsize=9.2, color="#000000", rotation=28, ha="right", rotation_mode="anchor",
+    )
+    for tl in ax2.get_xticklabels()[5:]:
         tl.set_fontweight("bold")
-    ax2.invert_yaxis()
-    ax2.set_xlim(0, max(kvs) * 1.48)
-    ax2.set_xlabel("Generated-Output bf16 KV-Cache per Query (MiB)", color="#000000")
+    ax2.set_ylim(0, max(kvs) * 1.24)
+    ax2.set_ylabel("Decode bf16 KV-Cache / Query (MiB)", color="#000000")
     ax2.set_title("(b) Decode KV-Cache Footprint & Token Length", loc="center", fontweight="bold", color="#000000")
-    ax2.grid(axis="x", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
+    ax2.grid(axis="y", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
 
     save_locked_canvas(fig, "fig2_pareto_frontier")
 
@@ -724,8 +727,8 @@ def plot_fig6_radar_and_distribution(metrics_map: Dict[str, dict], raw_traces: D
     from matplotlib.patches import Rectangle, ConnectionPatch
 
     with plt.rc_context({"figure.constrained_layout.use": False}):
-        fig = plt.figure(figsize=(12.0, 4.55))
-        ax_rad = fig.add_axes([0.04, 0.11, 0.35, 0.59], polar=True)
+        fig = plt.figure(figsize=(12.0, 4.65))
+        ax_rad = fig.add_axes([0.05, 0.13, 0.33, 0.55], polar=True)
         ax_dist = fig.add_axes([0.50, 0.14, 0.48, 0.64])
 
         axes_labels = [
@@ -766,12 +769,12 @@ def plot_fig6_radar_and_distribution(metrics_map: Dict[str, dict], raw_traces: D
         ax_rad.set_theta_offset(np.pi / 2)
         ax_rad.set_theta_direction(-1)
         ax_rad.set_xticks(angles[:-1])
-        ax_rad.set_xticklabels(axes_labels, fontsize=7.8, fontweight="bold", color="#000000")
-        ax_rad.tick_params(axis="x", pad=12)
+        ax_rad.set_xticklabels(axes_labels, fontsize=9.4, fontweight="bold", color="#000000")
+        ax_rad.tick_params(axis="x", pad=20)
         ax_rad.set_ylim(0, 100)
         ax_rad.set_rlabel_position(22)
         ax_rad.set_yticks([25, 50, 75, 100])
-        ax_rad.set_yticklabels(["25", "50", "75", "100"], fontsize=6.5, color="#000000")
+        ax_rad.set_yticklabels(["25", "50", "75", "100"], fontsize=8.0, color="#000000")
         for lbl_r in ax_rad.get_yticklabels():
             lbl_r.set_bbox(dict(facecolor="white", edgecolor="none", pad=0.5, alpha=0.80))
             lbl_r.set_zorder(10)
@@ -791,12 +794,12 @@ def plot_fig6_radar_and_distribution(metrics_map: Dict[str, dict], raw_traces: D
 
         leg_top = fig.legend(
             handles_top, labels_top, loc="upper center", bbox_to_anchor=(0.50, 0.99),
-            ncol=5, frameon=True, facecolor="#F8FAFC", edgecolor="#94A3B8", fontsize=7.1,
-            columnspacing=0.85, handlelength=1.9
+            ncol=5, frameon=True, facecolor="#F8FAFC", edgecolor="#94A3B8", fontsize=8.5,
+            columnspacing=0.80, handlelength=1.8
         )
         leg_top.get_frame().set_linewidth(0.55)
-        fig.text(0.22, 0.865, "(a) Holistic 6-Axis Profile vs. 2025 Baselines & Qwen3", ha="center", va="center", fontsize=9.6, fontweight="bold", color="#000000")
-        fig.text(0.74, 0.865, "(b) Bimodal Regime-Adaptive Token Distribution", ha="center", va="center", fontsize=9.6, fontweight="bold", color="#000000")
+        fig.text(0.22, 0.865, "(a) Holistic 6-Axis Profile vs. 2025 Baselines & Qwen3", ha="center", va="center", fontsize=11.4, fontweight="bold", color="#000000")
+        fig.text(0.74, 0.865, "(b) Bimodal Regime-Adaptive Token Distribution", ha="center", va="center", fontsize=11.4, fontweight="bold", color="#000000")
 
         dist_cands = [
             ("Qwen3-8B-Think", "Qwen3-8B (/think)", PAL["base_dark"], 0.11),
@@ -838,12 +841,12 @@ def plot_fig6_radar_and_distribution(metrics_map: Dict[str, dict], raw_traces: D
         axins_d.set_xlim(1800, 6800)
         axins_d.set_ylim(0, 1.58)
         axins_d.set_xticks([2000, 4000, 6000])
-        axins_d.set_xticklabels(["2k", "4k", "6k"], fontsize=6.0, color="#000000")
+        axins_d.set_xticklabels(["2k", "4k", "6k"], fontsize=7.8, color="#000000")
         axins_d.set_yticks([0.0, 0.7, 1.4])
-        axins_d.set_yticklabels(["0.0", "0.7", "1.4"], fontsize=6.0, color="#000000")
+        axins_d.set_yticklabels(["0.0", "0.7", "1.4"], fontsize=7.8, color="#000000")
         axins_d.tick_params(length=2.0, width=0.55, pad=1.5)
         axins_d.grid(True, linestyle=":", linewidth=0.45, color=PAL["grid"], alpha=0.65)
-        axins_d.set_title("Zoom: Extreme Tail (>1.8k t)", fontsize=6.4, fontweight="bold", color="#000000", pad=2.2)
+        axins_d.set_title("Zoom: Extreme Tail (>1.8k t)", fontsize=8.2, fontweight="bold", color="#000000", pad=2.5)
 
         con_d = ConnectionPatch(xyA=(1800, 1.55), coordsA=ax_dist.transData, xyB=(1.0, 0.80), coordsB=axins_d.transAxes,
                                 color=PAL["zoom_red"], linewidth=0.75, linestyle="--", alpha=0.80)
@@ -857,7 +860,7 @@ def plot_fig6_radar_and_distribution(metrics_map: Dict[str, dict], raw_traces: D
         ax_dist.set_xlabel("Generated Tokens per Query (Log Scale, N = 4,526)", color="#000000")
         ax_dist.set_ylabel("Log-Token Probability Density", color="#000000")
         ax_dist.grid(True, which="major", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
-        leg_d = ax_dist.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=6.7, framealpha=0.96)
+        leg_d = ax_dist.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=8.2, framealpha=0.96)
         leg_d.get_frame().set_linewidth(0.55)
 
         save_locked_canvas(fig, "fig6_radar_and_length_dist")
@@ -870,43 +873,43 @@ def plot_fig3_mechanistic_and_3b(metrics_map: Dict[str, dict]):
     ent = pdata["entropy_probe"]
     cf = pdata["counterfactual_router_intervention"]
 
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(12.0, 3.75), gridspec_kw={"width_ratios": [1.18, 0.96, 0.96]})
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(12.0, 4.25), gridspec_kw={"width_ratios": [1.18, 0.96, 0.96]})
 
     bins = np.arange(1, ent["total_bins"] + 1) * 2.0
     rb = ent["router_boundary_bin"] * 2.0
-    ax1.plot(bins, ent["base_50bin_curve"], color=PAL["r1_long"], linestyle="--", linewidth=1.15, label=f"Base-7B ({ent['base_cot_mean_bits']:.2f} b/t)")
-    ax1.plot(bins, ent["occam_50bin_curve"], color=PAL["occam_r1"], linewidth=1.25, label=f"OCCAM-7B trace ({ent['occam_trace_mean_bits']:.2f} b/t)")
-    ax1.axvline(rb, color=PAL["occam_simpo"], linestyle="-.", linewidth=0.90, label="</cog_router>")
+    ax1.plot(bins, ent["base_50bin_curve"], color=PAL["r1_long"], linestyle="--", linewidth=1.25, label=f"Base-7B ({ent['base_cot_mean_bits']:.2f} b/t)")
+    ax1.plot(bins, ent["occam_50bin_curve"], color=PAL["occam_r1"], linewidth=1.35, label=f"OCCAM-7B trace ({ent['occam_trace_mean_bits']:.2f} b/t)")
+    ax1.axvline(rb, color=PAL["occam_simpo"], linestyle="-.", linewidth=0.95, label="</cog_router>")
     ax1.axvspan(0, rb, color=PAL["occam_r1"], alpha=0.07)
 
     # Honest mechanistic annotations explaining peak (0.47), deterministic XML close dip (0.00), and trace mean (0.15 vs Base 0.60)
     ax1.annotate(
         "Primitive choice\npeak (0.47 b/t)",
-        xy=(10.0, 0.4708), xytext=(14.5, 0.78),
-        fontsize=6.4, color="#000000", ha="left",
-        arrowprops=dict(arrowstyle="->", color="#475569", lw=0.65, shrinkA=0, shrinkB=3),
+        xy=(10.0, 0.4708), xytext=(15.5, 0.77),
+        fontsize=8.2, color="#000000", ha="left",
+        arrowprops=dict(arrowstyle="->", color="#475569", lw=0.70, shrinkA=0, shrinkB=3),
     )
     ax1.annotate(
         "XML close\n(0.00 b/t)",
-        xy=(30.0, 0.002), xytext=(37.0, 0.02),
-        fontsize=6.0, color="#475569", ha="left",
-        arrowprops=dict(arrowstyle="->", color="#64748B", lw=0.55, shrinkA=0, shrinkB=2),
+        xy=(30.0, 0.002), xytext=(38.0, 0.01),
+        fontsize=7.8, color="#475569", ha="left",
+        arrowprops=dict(arrowstyle="->", color="#64748B", lw=0.60, shrinkA=0, shrinkB=2),
     )
     ax1.annotate(
         "Trace mean: 0.15 b/t\n(-74.4% vs. Base 0.60)",
-        xy=(64.0, 0.16), xytext=(46.0, 0.36),
-        fontsize=6.5, fontweight="bold", color="#000000", ha="left",
+        xy=(64.0, 0.16), xytext=(42.0, 0.36),
+        fontsize=8.3, fontweight="bold", color="#000000", ha="left",
         bbox=dict(boxstyle="round,pad=0.22", facecolor="#FFFFFF", edgecolor="#CBD5E1", linewidth=0.55, alpha=0.95),
-        arrowprops=dict(arrowstyle="->", color=PAL["occam_r1"], lw=0.70, shrinkA=0, shrinkB=3),
+        arrowprops=dict(arrowstyle="->", color=PAL["occam_r1"], lw=0.75, shrinkA=0, shrinkB=3),
     )
-    ax1.text(15.0, 0.96, "<cog_router>", ha="center", va="top", fontsize=6.6, fontweight="bold", color="#000000")
+    ax1.text(15.0, 0.98, "<cog_router>", ha="center", va="top", fontsize=8.4, fontweight="bold", color="#000000")
 
-    ax1.set_ylim(-0.04, 1.05)
+    ax1.set_ylim(-0.04, 1.08)
     ax1.set_xlabel("Normalized Trajectory Position (%)", color="#000000")
     ax1.set_ylabel("Conditional Entropy [bits]", color="#000000")
     ax1.set_title("(a) Token Entropy Profile vs. Base-7B", loc="center", fontweight="bold", color="#000000")
     ax1.grid(True, linestyle=":", linewidth=0.50, color=PAL["grid"], alpha=0.65)
-    ax1.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=6.7, framealpha=0.96).get_frame().set_linewidth(0.55)
+    ax1.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=8.0, framealpha=0.96).get_frame().set_linewidth(0.55)
 
     bms_cf = ["BBH-Hard", "CLadder", "ARC-Challenge"]
     xb = np.arange(len(bms_cf))
@@ -918,14 +921,14 @@ def plot_fig3_mechanistic_and_3b(metrics_map: Dict[str, dict]):
     ax2.bar(xb - w_off, nat_v, width=w_bar, color=PAL["occam_r1"], edgecolor="none", linewidth=0, zorder=3, label="Natural Router")
     ax2.bar(xb + w_off, swp_v, width=w_bar, color=PAL["r1_long"], edgecolor="none", linewidth=0, zorder=3, label="Swapped Router")
     for idx_b, (nv, sv) in enumerate(zip(nat_v, swp_v)):
-        ax2.annotate(f"{sv - nv:.1f}%", (xb[idx_b] + w_off, sv), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=7.4, fontweight="bold", color="#000000")
+        ax2.annotate(f"{sv - nv:.1f}%", (xb[idx_b] + w_off, sv), xytext=(0, 3.5), textcoords="offset points", ha="center", fontsize=9.2, fontweight="bold", color="#000000")
     ax2.set_xticks(xb)
-    ax2.set_xticklabels(["BBH-Hard", "CLadder", "ARC-C"], fontsize=7.9, color="#000000")
-    ax2.set_ylim(35, 96)
+    ax2.set_xticklabels(["BBH-Hard", "CLadder", "ARC-C"], fontsize=9.6, color="#000000")
+    ax2.set_ylim(35, 97)
     ax2.set_ylabel("Accuracy (%)", color="#000000")
     ax2.set_title("(b) Counterfactual Router Swap", loc="center", fontweight="bold", color="#000000")
     ax2.grid(axis="y", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
-    ax2.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=6.9, framealpha=0.96).get_frame().set_linewidth(0.55)
+    ax2.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=8.6, framealpha=0.96).get_frame().set_linewidth(0.55)
 
     occam3 = "OCCAM-3B-SFT" if "OCCAM-3B-SFT" in metrics_map else "OCCAM-3B-Adaptive"
     c3_models = [
@@ -939,15 +942,15 @@ def plot_fig3_mechanistic_and_3b(metrics_map: Dict[str, dict]):
     ax3.bar(xc - w_off, bbh_v, width=w_bar, color=PAL["occam_simpo"], edgecolor="none", linewidth=0, zorder=3, label="BBH-Hard (%)")
     ax3.bar(xc + w_off, f4_v, width=w_bar, color=PAL["occam_r1"], edgecolor="none", linewidth=0, zorder=3, label="Framing-4 (%)")
     for xi, (bv, fv) in enumerate(zip(bbh_v, f4_v)):
-        ax3.annotate(f"{bv:.1f}", (xi - w_off, bv), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=7.2, fontweight="bold", color="#000000")
-        ax3.annotate(f"{fv:.1f}", (xi + w_off, fv), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=7.2, fontweight="bold", color="#000000")
+        ax3.annotate(f"{bv:.1f}", (xi - w_off, bv), xytext=(0, 3.5), textcoords="offset points", ha="center", fontsize=9.0, fontweight="bold", color="#000000")
+        ax3.annotate(f"{fv:.1f}", (xi + w_off, fv), xytext=(0, 3.5), textcoords="offset points", ha="center", fontsize=9.0, fontweight="bold", color="#000000")
     ax3.set_xticks(xc)
-    ax3.set_xticklabels([l for _, l in c3_models], fontsize=7.6, color="#000000")
-    ax3.set_ylim(30, max(74, max(bbh_v) + 12))
+    ax3.set_xticklabels([l for _, l in c3_models], fontsize=9.4, color="#000000")
+    ax3.set_ylim(30, max(76, max(bbh_v) + 14))
     ax3.set_ylabel("Accuracy (%)", color="#000000")
     ax3.set_title("(c) 3B Internalization vs. 7B Harness", loc="center", fontweight="bold", color="#000000")
     ax3.grid(axis="y", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
-    ax3.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=6.9, framealpha=0.96).get_frame().set_linewidth(0.55)
+    ax3.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#CBD5E1", fontsize=8.6, framealpha=0.96).get_frame().set_linewidth(0.55)
 
     save_locked_canvas(fig, "fig3_mechanistic_probes")
 
@@ -967,20 +970,20 @@ def plot_fig4_blind_heatmap(delta_mat: np.ndarray, prim_labels: List[str], cv_f1
     im = ax.imshow(delta_mat, cmap=acad_div, vmin=-vmax, vmax=vmax, aspect="auto")
     cbar = fig.colorbar(im, ax=ax, fraction=0.024, pad=0.018)
     cbar.outline.set_linewidth(0.65)
-    cbar.set_label("Tag-Stripped Prose Shift $\\Delta$ (%)", fontsize=8.8, color="#000000")
+    cbar.set_label("Tag-Stripped Prose Shift $\\Delta$ (%)", fontsize=10.6, color="#000000")
     cbar.ax.tick_params(labelcolor="#000000", width=0.6)
 
     for i in range(delta_mat.shape[0]):
         for j in range(delta_mat.shape[1]):
             val = delta_mat[i, j]
             txt_col = "white" if abs(val) > 0.62 * vmax else PAL["ink"]
-            ax.text(j, i, f"{val:+.1f}", ha="center", va="center", fontsize=7.4, color=txt_col, fontweight="bold" if abs(val) >= 5.0 else "normal")
+            ax.text(j, i, f"{val:+.1f}", ha="center", va="center", fontsize=8.8, color=txt_col, fontweight="bold" if abs(val) >= 5.0 else "normal")
 
     ax.axvline(4.5, color=PAL["ink"], linewidth=1.10, linestyle="--")
     ax.set_xticks(np.arange(len(ALL_BENCHMARKS)))
-    ax.set_xticklabels(ALL_BENCHMARKS, fontsize=8.3, color="#000000")
+    ax.set_xticklabels(ALL_BENCHMARKS, fontsize=9.8, color="#000000")
     ax.set_yticks(np.arange(len(prim_labels)))
-    ax.set_yticklabels(prim_labels, fontsize=7.8, color="#000000")
+    ax.set_yticklabels(prim_labels, fontsize=9.2, color="#000000")
     ax.set_xlabel("In-Distribution Benchmarks (Left 5)   |   Zero-Shot OOD Benchmarks (Right 3)", color="#000000")
     ax.set_ylabel("16 Canonical Cognitive Primitives", color="#000000")
     ax.set_title(f"Tag-Stripped Blind Semantic Probe Activation Shift (5-Fold CV-F1 = {cv_f1:.1f}%)", loc="center", fontweight="bold", color="#000000")
@@ -992,7 +995,7 @@ def plot_fig5_ablation_and_horizon(metrics_map: Dict[str, dict]):
     t2 = json.loads((ASSETS_DIR / "tier2_surgical_summary.json").read_text(encoding="utf-8"))
     t3 = json.loads((ASSETS_DIR / "tier3_qwen3_8b_summary.json").read_text(encoding="utf-8"))
 
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(12.0, 3.70), gridspec_kw={"width_ratios": [1.14, 0.92, 1.22]})
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(12.0, 4.35), gridspec_kw={"width_ratios": [1.14, 0.90, 1.24]})
 
     # Panel (a): Decoupled Attention-vs-FFN WiSE-FT Sweep (Zero Extra Training)
     dw_specs = [
@@ -1013,52 +1016,55 @@ def plot_fig5_ablation_and_horizon(metrics_map: Dict[str, dict]):
     ood_dw = [dw_src[k]["macro_ood_acc"] for k, _ in dw_specs]
     b1 = ax1.bar(x1 - w1_off, id_dw, width=w1_bar, color=PAL["occam_simpo"], edgecolor="none", linewidth=0, zorder=3, label="ID Micro (%)")
     b2 = ax1.bar(x1 + w1_off, ood_dw, width=w1_bar, color=PAL["occam_r1"], edgecolor="none", linewidth=0, zorder=3, label="Zero-Shot OOD (%)")
-    for r in list(b1) + list(b2):
+    for r in b1:
         h = r.get_height()
-        ax1.annotate(f"{h:.1f}", (r.get_x() + r.get_width() / 2, h), xytext=(0, 2.2), textcoords="offset points", ha="center", fontsize=6.5, fontweight="bold", color="#000000")
+        ax1.annotate(f"{h:.1f}", (r.get_x() + r.get_width() / 2, h), xytext=(-1.2, 2.5), textcoords="offset points", ha="center", fontsize=7.9, fontweight="bold", color="#000000")
+    for r in b2:
+        h = r.get_height()
+        ax1.annotate(f"{h:.1f}", (r.get_x() + r.get_width() / 2, h), xytext=(1.2, 2.5), textcoords="offset points", ha="center", fontsize=7.9, fontweight="bold", color="#000000")
     ax1.set_xticks(x1)
-    ax1.set_xticklabels([l for _, l in dw_specs], fontsize=6.7, color="#000000")
-    ax1.set_ylim(68, 82.0)
+    ax1.set_xticklabels([l.replace("\n", " ") for _, l in dw_specs], fontsize=8.6, color="#000000", rotation=24, ha="right", rotation_mode="anchor")
+    ax1.set_ylim(68, 82.5)
     ax1.set_ylabel("Accuracy (%)", color="#000000")
     ax1.set_title("(a) Decoupled WiSE-FT (0 Train Sec)", loc="center", fontweight="bold", color="#000000")
     ax1.grid(axis="y", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
-    ax1.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#94A3B8", fontsize=6.6, framealpha=0.96).get_frame().set_linewidth(0.55)
+    ax1.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#94A3B8", fontsize=8.2, framealpha=0.96).get_frame().set_linewidth(0.55)
 
-    # Panel (b): Primitive Cardinality Scaling (M in {4, 8, 16}) — Thin refined lines!
+    # Panel (b): Primitive Cardinality Scaling (M in {4, 8, 16}) — Crisp readable typography!
     card = t2["surgery6_cardinality_ablation"]["eval"]
     ms = [4, 8, 16]
     c_id = [card[f"m{m}"]["micro_id_acc"] for m in ms]
     c_ood = [card[f"m{m}"]["macro_ood_acc"] for m in ms]
     c_fol = [card[f"m{m}"]["benchmark_acc"]["FOLIO"] for m in ms]
-    ax2.plot(ms, c_id, marker="o", linewidth=1.20, markersize=4.4, markeredgewidth=0.0, color=PAL["occam_simpo"], label="ID Micro (%)")
-    ax2.plot(ms, c_ood, marker="s", linewidth=1.25, markersize=4.4, markeredgewidth=0.0, color=PAL["occam_r1"], label="Zero-Shot OOD (%)")
-    ax2.plot(ms, c_fol, marker="^", linestyle="--", linewidth=1.15, markersize=4.4, markeredgewidth=0.0, color=PAL["r1_long"], label="FOLIO Logic (%)")
+    ax2.plot(ms, c_id, marker="o", linewidth=1.35, markersize=5.2, markeredgewidth=0.0, color=PAL["occam_simpo"], label="ID Micro (%)")
+    ax2.plot(ms, c_ood, marker="s", linewidth=1.40, markersize=5.2, markeredgewidth=0.0, color=PAL["occam_r1"], label="Zero-Shot OOD (%)")
+    ax2.plot(ms, c_fol, marker="^", linestyle="--", linewidth=1.30, markersize=5.2, markeredgewidth=0.0, color=PAL["r1_long"], label="FOLIO Logic (%)")
     for m_v, yi, yo, yf in zip(ms, c_id, c_ood, c_fol):
-        ax2.annotate(f"{yo:.1f}", (m_v, yo), xytext=(0, 5.2), textcoords="offset points", ha="center", fontsize=6.6, fontweight="bold", color="#000000")
-        ax2.annotate(f"{yi:.1f}", (m_v, yi), xytext=(0, -10.0), textcoords="offset points", ha="center", fontsize=6.5, fontweight="bold", color="#000000")
-        ax2.annotate(f"{yf:.1f}", (m_v, yf), xytext=(0, -10.0), textcoords="offset points", ha="center", fontsize=6.6, fontweight="bold", color="#000000")
+        ax2.annotate(f"{yo:.1f}", (m_v, yo), xytext=(0, 6.0), textcoords="offset points", ha="center", fontsize=8.5, fontweight="bold", color="#000000")
+        ax2.annotate(f"{yi:.1f}", (m_v, yi), xytext=(0, -12.5), textcoords="offset points", ha="center", fontsize=8.4, fontweight="bold", color="#000000")
+        ax2.annotate(f"{yf:.1f}", (m_v, yf), xytext=(0, -12.5), textcoords="offset points", ha="center", fontsize=8.5, fontweight="bold", color="#000000")
     ax2.set_xticks(ms)
-    ax2.set_xticklabels(["M=4\n(4-Dim)", "M=8\n(Pruned)", "M=16\n(Full Basis)"], fontsize=7.3, color="#000000")
-    ax2.set_xlim(2.6, 17.4)
-    ax2.set_ylim(63.0, 75.5)
+    ax2.set_xticklabels(["M=4\n(4-Dim)", "M=8\n(Pruned)", "M=16\n(Full Basis)"], fontsize=9.2, color="#000000")
+    ax2.set_xlim(2.4, 17.6)
+    ax2.set_ylim(62.5, 76.0)
     ax2.set_ylabel("Single-7B Accuracy (%)", color="#000000")
     ax2.set_title("(b) Basis Cardinality (0.25% LoRA)", loc="center", fontweight="bold", color="#000000")
     ax2.grid(True, linestyle=":", linewidth=0.50, color=PAL["grid"], alpha=0.65)
-    ax2.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#94A3B8", fontsize=6.5, framealpha=0.96).get_frame().set_linewidth(0.55)
+    ax2.legend(loc="lower right", frameon=True, facecolor="white", edgecolor="#94A3B8", fontsize=8.0, framealpha=0.96).get_frame().set_linewidth(0.55)
 
     # Panel (c): Frontier Hard Benchmarks (Baselines Left -> Ours Strictly Rightmost!)
     h2 = t2["surgery7_hard_frontier"]
     h3 = t3["unified_regraded_hard"]
     h_specs = [
         ("Base-7B", h2["Base-7B"], PAL["base_light"]),
-        ("R1-7B\n(8k)", h2["R1-Distill-7B-8k"], PAL["r1_long"]),
-        ("Qwen3-8B\n(/think)", h3["Qwen3-8B-Think"], PAL["base_dark"]),
-        ("OCCAM-7B\nDecWiSE", h2["OCCAM-Qwen-DecWiSE"], PAL["occam_simpo"]),
-        ("OCCAM-Q3\nSimPO", h3["OCCAM-Qwen3-8B-SimPO-Direct"], PAL["occam_sft"]),
-        ("OCCAM-Rtr+\nDecWiSE", h2["OCCAM-Router-7B-DecWiSE"], PAL["occam_r1"]),
+        ("R1-7B (8k)", h2["R1-Distill-7B-8k"], PAL["r1_long"]),
+        ("Qwen3-8B (/think)", h3["Qwen3-8B-Think"], PAL["base_dark"]),
+        ("OCCAM-7B DecWiSE", h2["OCCAM-Qwen-DecWiSE"], PAL["occam_simpo"]),
+        ("OCCAM-Q3 SimPO", h3["OCCAM-Qwen3-8B-SimPO-Direct"], PAL["occam_sft"]),
+        ("OCCAM-Rtr+ DecWiSE", h2["OCCAM-Router-7B-DecWiSE"], PAL["occam_r1"]),
     ]
     x3 = np.arange(len(h_specs))
-    w3 = 0.54
+    w3 = 0.56
     h_acc = [d["overall_acc"] for _, d, _ in h_specs]
     h_tok = [d["overall_tokens"] for _, d, _ in h_specs]
     h_col = [c for _, _, c in h_specs]
@@ -1066,15 +1072,15 @@ def plot_fig5_ablation_and_horizon(metrics_map: Dict[str, dict]):
     ax3.axvline(2.5, color="#64748B", linestyle="--", linewidth=0.75, alpha=0.75)
     for bar, v in zip(bh, h_acc):
         ax3.annotate(
-            f"{v:.1f}%", (bar.get_x() + bar.get_width() / 2, v), xytext=(0, 2.5), textcoords="offset points",
-            ha="center", fontsize=6.7, fontweight="bold", color="#000000",
+            f"{v:.1f}%", (bar.get_x() + bar.get_width() / 2, v), xytext=(0, 3.0), textcoords="offset points",
+            ha="center", fontsize=8.4, fontweight="bold", color="#000000",
             bbox=dict(boxstyle="round,pad=0.06", facecolor="white", edgecolor="none", alpha=0.86), zorder=6,
         )
     ax3.set_xticks(x3)
-    ax3.set_xticklabels([l for l, _, _ in h_specs], fontsize=6.5, color="#000000")
+    ax3.set_xticklabels([l for l, _, _ in h_specs], fontsize=8.5, color="#000000", rotation=24, ha="right", rotation_mode="anchor")
     for tl in ax3.get_xticklabels()[3:]:
         tl.set_fontweight("bold")
-    ax3.set_ylim(18, 46.5)
+    ax3.set_ylim(18, 47.5)
     ax3.set_ylabel("Frontier Hard Accuracy (%)", color="#000000")
     ax3.set_title("(c) Frontier Hard (AIME24/AMC23/GPQA-D)", loc="center", fontweight="bold", color="#000000")
     ax3.grid(axis="y", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
@@ -1082,20 +1088,20 @@ def plot_fig5_ablation_and_horizon(metrics_map: Dict[str, dict]):
     ax3_r = ax3.twinx()
     ax3_r.spines["top"].set_visible(False)
     ax3_r.spines["right"].set_linewidth(0.70)
-    ln_ht, = ax3_r.plot(x3, h_tok, color=PAL["danger"], marker="D", linewidth=1.05, markersize=3.8, markeredgewidth=0.0, linestyle="-.", zorder=4, label="Avg Tokens")
+    ln_ht, = ax3_r.plot(x3, h_tok, color=PAL["danger"], marker="D", linewidth=1.15, markersize=4.4, markeredgewidth=0.0, linestyle="-.", zorder=4, label="Avg Tokens")
     ax3_r.set_ylabel("Avg Tokens", color="#000000")
     ax3_r.tick_params(axis="y", labelcolor="#000000")
-    ax3_r.set_ylim(0, 6800)
+    ax3_r.set_ylim(0, 7000)
     for xi, (av, tv) in enumerate(zip(h_acc, h_tok)):
-        dy = 7 if tv > 4200 else -12
+        dy = 8 if tv > 4200 else -14
         ax3_r.annotate(
             f"{tv/1000:.1f}k" if tv >= 1000 else f"{tv:.0f}t",
-            (xi, tv), xytext=(0, dy), textcoords="offset points", ha="center", fontsize=6.3, fontweight="bold", color="#000000",
+            (xi, tv), xytext=(0, dy), textcoords="offset points", ha="center", fontsize=8.0, fontweight="bold", color="#000000",
             bbox=dict(boxstyle="round,pad=0.08", facecolor="white", edgecolor="#CBD5E1", linewidth=0.35, alpha=0.92), zorder=5,
         )
     from matplotlib.patches import Patch
     pb3 = Patch(facecolor=PAL["occam_r1"], edgecolor="none", linewidth=0, label="Frontier Acc (%)")
-    ax3.legend([pb3, ln_ht], ["Frontier Acc (%)", "Avg Tokens"], loc="upper left", frameon=True, facecolor="white", edgecolor="#94A3B8", fontsize=6.4, framealpha=0.96).get_frame().set_linewidth(0.55)
+    ax3.legend([pb3, ln_ht], ["Frontier Acc (%)", "Avg Tokens"], loc="upper left", frameon=True, facecolor="white", edgecolor="#94A3B8", fontsize=8.0, framealpha=0.96).get_frame().set_linewidth(0.55)
 
     save_locked_canvas(fig, "fig5_ablation_and_horizon")
 
@@ -1144,13 +1150,13 @@ def plot_fig7_qualitative_comparison(raw_traces: Dict[str, List[dict]]):
     col_ink = "#000000"
 
     with plt.rc_context({"figure.constrained_layout.use": False}):
-        fig = plt.figure(figsize=(12.0, 3.85), facecolor="white")
+        fig = plt.figure(figsize=(12.0, 4.30), facecolor="white")
 
         # Centered bold pure-black panel titles + whisper-thin vertical center divider
-        fig.text(0.252, 0.968, "(a) Causal Collider Trap (CLadder: CLADDER_17640, GT = No)",
-                 ha="center", va="top", fontsize=9.6, fontweight="bold", color=col_ink)
-        fig.text(0.752, 0.968, "(b) Scientific Framing Trap (ARC-C: MEAP_2005_5_12, GT = A)",
-                 ha="center", va="top", fontsize=9.6, fontweight="bold", color=col_ink)
+        fig.text(0.252, 0.972, "(a) Causal Collider Trap (CLadder: CLADDER_17640, GT = No)",
+                 ha="center", va="top", fontsize=11.0, fontweight="bold", color=col_ink)
+        fig.text(0.752, 0.972, "(b) Scientific Framing Trap (ARC-C: MEAP_2005_5_12, GT = A)",
+                 ha="center", va="top", fontsize=11.0, fontweight="bold", color=col_ink)
         sep = fig.add_axes([0.0, 0.0, 1.0, 1.0], zorder=0)
         sep.axis("off")
         sep.plot([0.502, 0.502], [0.04, 0.93], color="#D8DEE6", linewidth=0.75)
@@ -1184,14 +1190,14 @@ def plot_fig7_qualitative_comparison(raw_traces: Dict[str, List[dict]]):
             ))
             if sub is None:
                 ax_dag.text(cx, cy, lbl, ha="center", va="center",
-                            fontsize=7.8, fontweight="bold" if key == "Y" else "normal",
+                            fontsize=9.2, fontweight="bold" if key == "Y" else "normal",
                             color=col_ink, zorder=4)
             else:
-                ax_dag.text(cx, cy + 0.16, lbl, ha="center", va="center",
-                            fontsize=7.6, fontweight="bold" if key == "C" else "normal",
+                ax_dag.text(cx, cy + 0.17, lbl, ha="center", va="center",
+                            fontsize=8.8, fontweight="bold" if key == "C" else "normal",
                             color=col_ink, zorder=4)
-                ax_dag.text(cx, cy - 0.22, sub, ha="center", va="center",
-                            fontsize=6.8, fontweight="bold" if key == "C" else "normal",
+                ax_dag.text(cx, cy - 0.23, sub, ha="center", va="center",
+                            fontsize=8.0, fontweight="bold" if key == "C" else "normal",
                             style="italic" if key == "U" else "normal",
                             color=col_burgundy if key == "C" else "#475569", zorder=4)
 
@@ -1221,13 +1227,13 @@ def plot_fig7_qualitative_comparison(raw_traces: Dict[str, List[dict]]):
         ax_dag.add_patch(spurious)
         ax_dag.text(4.95, 4.92,
                     "Method 1 (cond. on C): opens spurious path X \u2013 U \u2192 Y  (R1 fails)",
-                    ha="center", va="center", fontsize=7.35, fontweight="bold", color=col_burgundy, zorder=5)
+                    ha="center", va="center", fontsize=8.6, fontweight="bold", color=col_burgundy, zorder=5)
 
         # Clean OCCAM resolution strip directly beneath DAG
         ax_dag.plot([0.15, 0.55], [0.35, 0.35], color=col_teal, linewidth=1.65, solid_capstyle="round")
         ax_dag.text(0.70, 0.35,
                     "OCCAM (\u226413 bits, INV_3 \u2192 REP_1): avoids C \u2192 marginal X \u2192 Y (No)",
-                    ha="left", va="center", fontsize=7.45, fontweight="bold", color=col_teal_dark)
+                    ha="left", va="center", fontsize=8.6, fontweight="bold", color=col_teal_dark)
 
         # =====================================================================
         # PANEL (b) TOP: 3-Field x 4-Year Staggered Harvest Gantt Timeline
@@ -1257,12 +1263,12 @@ def plot_fig7_qualitative_comparison(raw_traces: Dict[str, List[dict]]):
                 facecolor="#CBE7E4", edgecolor=col_teal, linewidth=0.95, zorder=3,
             ))
             ax_gantt.text((x0 + x1) / 2, yi, "2-yr growth", ha="center", va="center",
-                          fontsize=7.3, fontweight="bold", color=col_teal_dark, zorder=4)
+                          fontsize=8.6, fontweight="bold", color=col_teal_dark, zorder=4)
             # Harvest marker at end of 2-year growth
-            ax_gantt.scatter([x1], [yi], marker="D", s=34, facecolor=col_teal,
+            ax_gantt.scatter([x1], [yi], marker="D", s=38, facecolor=col_teal,
                              edgecolor="#FFFFFF", linewidth=0.75, zorder=5)
             ax_gantt.text(x1 + 0.10, yi, f"Yr {int(x1)}", ha="left", va="center",
-                          fontsize=7.2, fontweight="bold", color=col_teal_dark, zorder=5)
+                          fontsize=8.6, fontweight="bold", color=col_teal_dark, zorder=5)
 
         # Clean 1-year stagger shift double-arrow inside empty staircase pocket
         stagger_arr = FancyArrowPatch(
@@ -1272,22 +1278,22 @@ def plot_fig7_qualitative_comparison(raw_traces: Dict[str, List[dict]]):
         )
         ax_gantt.add_patch(stagger_arr)
         ax_gantt.text(0.50, 1.18, "1-yr shift", ha="center", va="bottom",
-                      fontsize=7.2, fontweight="bold", color="#334155")
+                      fontsize=8.5, fontweight="bold", color="#334155")
 
         # Small crisp legend note in open bottom-left corner (Yr 0..1.85, y=0)
-        ax_gantt.scatter([0.16], [0.0], marker="D", s=26, facecolor=col_teal, edgecolor="#FFFFFF", linewidth=0.6, zorder=5)
+        ax_gantt.scatter([0.16], [0.0], marker="D", s=28, facecolor=col_teal, edgecolor="#FFFFFF", linewidth=0.6, zorder=5)
         ax_gantt.text(0.32, 0.0, "= Annual harvest", ha="left", va="center",
-                      fontsize=7.2, color="#334155")
+                      fontsize=8.4, color="#334155")
 
         # Top bracket over continuous annual harvest window (Yr 2..Yr 4)
         ax_gantt.plot([2.0, 2.0, 4.0, 4.0], [2.44, 2.58, 2.58, 2.44], color=col_teal, linewidth=0.85, zorder=4)
         ax_gantt.text(3.0, 2.66, "Continuous annual crop (Yr 2, 3, 4) \u2192 (A)",
-                      ha="center", va="bottom", fontsize=7.4, fontweight="bold", color=col_teal_dark)
+                      ha="center", va="bottom", fontsize=8.6, fontweight="bold", color=col_teal_dark)
 
         ax_gantt.set_yticks([0, 1, 2])
-        ax_gantt.set_yticklabels(["Field 3", "Field 2", "Field 1"], fontsize=7.8, color=col_ink)
+        ax_gantt.set_yticklabels(["Field 3", "Field 2", "Field 1"], fontsize=9.2, color=col_ink)
         ax_gantt.set_xticks([0, 1, 2, 3, 4])
-        ax_gantt.set_xticklabels(["Yr 0", "Yr 1", "Yr 2", "Yr 3", "Yr 4"], fontsize=7.6, color=col_ink)
+        ax_gantt.set_xticklabels(["Yr 0", "Yr 1", "Yr 2", "Yr 3", "Yr 4"], fontsize=9.0, color=col_ink)
         ax_gantt.tick_params(axis="both", length=3.0, width=0.65, pad=2.5)
 
         # Clean OCCAM resolution strip aligned identically with Panel (a)
@@ -1298,16 +1304,16 @@ def plot_fig7_qualitative_comparison(raw_traces: Dict[str, List[dict]]):
         ax_note_b.plot([0.15, 0.55], [0.42, 0.42], color=col_teal, linewidth=1.65, solid_capstyle="round")
         ax_note_b.text(0.70, 0.42,
                        "OCCAM (\u226413 bits, META_2 \u2192 INV_4): maps 2-yr cycle \u2192 stagger (A)",
-                       ha="left", va="center", fontsize=7.45, fontweight="bold", color=col_teal_dark)
+                       ha="left", va="center", fontsize=8.6, fontweight="bold", color=col_teal_dark)
 
         # =====================================================================
         # BOTTOM ROW (BOTH PANELS): Minimalist Horizontal Token-Cost Bar Charts
         # =====================================================================
         bar_configs = [
             {
-                "rect": [0.132, 0.105, 0.348, 0.300],
+                "rect": [0.155, 0.115, 0.330, 0.295],
                 "toks": tok_a,
-                "xlim": 4300,
+                "xlim": 4800,
                 "xticks": [0, 1000, 2000],
                 "labels": [
                     f"{tok_a[0]:,}t \u2192 Yes (Wrong, loops)",
@@ -1317,9 +1323,9 @@ def plot_fig7_qualitative_comparison(raw_traces: Dict[str, List[dict]]):
                 ],
             },
             {
-                "rect": [0.632, 0.105, 0.348, 0.300],
+                "rect": [0.655, 0.115, 0.330, 0.295],
                 "toks": tok_b,
-                "xlim": 5950,
+                "xlim": 6700,
                 "xticks": [0, 1000, 2000, 3000],
                 "labels": [
                     f"{tok_b[0]:,}t \u2192 (D) (Wrong, loops)",
@@ -1355,21 +1361,21 @@ def plot_fig7_qualitative_comparison(raw_traces: Dict[str, List[dict]]):
                 ax_b.text(
                     draw_v + cfg["xlim"] * 0.018, yi, txt,
                     ha="left", va="center",
-                    fontsize=7.35,
+                    fontsize=8.5,
                     fontweight="bold" if is_ours else "normal",
                     color=col_teal_dark if is_ours else (col_burgundy if yi == 3 else "#334155"),
                     zorder=4,
                 )
 
             ax_b.set_yticks(y_pos)
-            ax_b.set_yticklabels(model_names, fontsize=7.6, color=col_ink)
+            ax_b.set_yticklabels(model_names, fontsize=8.8, color=col_ink)
             # Bold ONLY OCCAM (Ours) y-tick label
             for lbl in ax_b.get_yticklabels():
                 if "OCCAM" in lbl.get_text():
                     lbl.set_fontweight("bold")
             ax_b.set_xticks(cfg["xticks"])
-            ax_b.set_xticklabels([f"{x:,}" for x in cfg["xticks"]], fontsize=7.3, color=col_ink)
-            ax_b.set_xlabel("Output Tokens (Lower is Better)", fontsize=7.6, color=col_ink, labelpad=2.5)
+            ax_b.set_xticklabels([f"{x:,}" for x in cfg["xticks"]], fontsize=8.6, color=col_ink)
+            ax_b.set_xlabel("Output Tokens (Lower is Better)", fontsize=9.0, color=col_ink, labelpad=2.5)
             ax_b.tick_params(axis="both", length=2.8, width=0.65, pad=2.5)
 
         save_locked_canvas(fig, "fig7_qualitative_comparison")
