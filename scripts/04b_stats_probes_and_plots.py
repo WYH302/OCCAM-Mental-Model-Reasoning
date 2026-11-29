@@ -507,7 +507,7 @@ def plot_fig1_dichotomy(metrics_map: Dict[str, dict]):
 
     ax1.set_xticks(x)
     ax1.set_xticklabels([l.replace("\n", " ") for _, l in present], fontsize=8.8, color="#000000", rotation=22, ha="right", rotation_mode="anchor")
-    ax1.set_ylim(34, 88.0)
+    ax1.set_ylim(34, 78.5)
     ax1.set_ylabel("Framing-4 Macro Accuracy (%)", color="#000000")
     ax1.set_title("(a) Framing Accuracy vs. 2025 Baselines & Qwen3-8B", loc="center", fontweight="bold", color="#000000")
     ax1.grid(axis="y", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
@@ -521,7 +521,7 @@ def plot_fig1_dichotomy(metrics_map: Dict[str, dict]):
     )
     ax1_r.set_ylabel("Avg Output Length (Tokens)", color="#000000")
     ax1_r.tick_params(axis="y", labelcolor="#000000")
-    ax1_r.set_ylim(0, 3550)
+    ax1_r.set_ylim(0, 2650)
     for xi, (fv, tv) in enumerate(zip(f_vals, tok_vals)):
         bar_norm = (fv - 34.0) / (ax1.get_ylim()[1] - 34.0)
         tok_norm = tv / ax1_r.get_ylim()[1]
@@ -565,12 +565,12 @@ def plot_fig1_dichotomy(metrics_map: Dict[str, dict]):
 
     ax2.axvline(3.52, color="#475569", linestyle="--", linewidth=0.90, alpha=0.80)
     ax2.axvspan(-0.5, 3.52, color="#F1F5F9", alpha=0.60, zorder=0)
-    ax2.text(1.5, 114.0, "Structural Framing Regime", ha="center", fontsize=9.6, color="#000000", fontweight="bold")
-    ax2.text(4.02, 110.5, "Symbolic\nRollout", ha="center", fontsize=9.0, color="#000000", fontweight="bold")
+    ax2.text(1.5, 108.0, "Structural Framing Regime", ha="center", fontsize=9.6, color="#000000", fontweight="bold")
+    ax2.text(4.02, 104.5, "Symbolic\nRollout", ha="center", fontsize=9.0, color="#000000", fontweight="bold")
 
     ax2.set_xticks(xb)
     ax2.set_xticklabels(bm_lbls, fontsize=9.2, color="#000000")
-    ax2.set_ylim(32, 122)
+    ax2.set_ylim(32, 114)
     ax2.set_ylabel("Benchmark Accuracy (%)", color="#000000")
     ax2.set_title("(b) Per-Benchmark Accuracy Across Reasoning Regimes", loc="center", fontweight="bold", color="#000000")
     ax2.grid(axis="y", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
@@ -673,7 +673,7 @@ def plot_fig2_pareto(metrics_map: Dict[str, dict]):
 
     ax1.set_xscale("log")
     ax1.set_xlim(22, 4800)
-    ax1.set_ylim(max(35, min_y - 3.5), max_y + 8.5)
+    ax1.set_ylim(max(35, min_y - 3.0), max_y + 5.8)
     ax1.set_xlabel("Average Output Tokens (Log Scale, Lower is Better)", color="#000000")
     ax1.set_ylabel("In-Distribution Micro Accuracy (%)", color="#000000")
     ax1.set_title("(a) Accuracy-Token Pareto Frontier (N = 3,223)", loc="center", fontweight="bold", color="#000000")
@@ -715,7 +715,7 @@ def plot_fig2_pareto(metrics_map: Dict[str, dict]):
     )
     for tl in ax2.get_xticklabels()[5:]:
         tl.set_fontweight("bold")
-    ax2.set_ylim(0, max(kvs) * 1.24)
+    ax2.set_ylim(0, max(kvs) * 1.16)
     ax2.set_ylabel("Decode bf16 KV-Cache / Query (MiB)", color="#000000")
     ax2.set_title("(b) Decode KV-Cache Footprint & Token Length", loc="center", fontweight="bold", color="#000000")
     ax2.grid(axis="y", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
@@ -885,7 +885,7 @@ def plot_fig3_mechanistic_and_3b(metrics_map: Dict[str, dict]):
     # Honest mechanistic annotations explaining peak (0.47), deterministic XML close dip (0.00), and trace mean (0.15 vs Base 0.60)
     ax1.annotate(
         "Primitive choice\npeak (0.47 b/t)",
-        xy=(10.0, 0.4708), xytext=(15.5, 0.77),
+        xy=(10.0, 0.4708), xytext=(15.5, 0.72),
         fontsize=8.2, color="#000000", ha="left",
         arrowprops=dict(arrowstyle="->", color="#475569", lw=0.70, shrinkA=0, shrinkB=3),
     )
@@ -897,14 +897,14 @@ def plot_fig3_mechanistic_and_3b(metrics_map: Dict[str, dict]):
     )
     ax1.annotate(
         "Trace mean: 0.15 b/t\n(-74.4% vs. Base 0.60)",
-        xy=(64.0, 0.16), xytext=(42.0, 0.36),
+        xy=(64.0, 0.16), xytext=(42.0, 0.34),
         fontsize=8.3, fontweight="bold", color="#000000", ha="left",
         bbox=dict(boxstyle="round,pad=0.22", facecolor="#FFFFFF", edgecolor="#CBD5E1", linewidth=0.55, alpha=0.95),
         arrowprops=dict(arrowstyle="->", color=PAL["occam_r1"], lw=0.75, shrinkA=0, shrinkB=3),
     )
-    ax1.text(15.0, 0.98, "<cog_router>", ha="center", va="top", fontsize=8.4, fontweight="bold", color="#000000")
+    ax1.text(15.0, 0.90, "<cog_router>", ha="center", va="top", fontsize=8.4, fontweight="bold", color="#000000")
 
-    ax1.set_ylim(-0.04, 1.08)
+    ax1.set_ylim(-0.03, 0.93)
     ax1.set_xlabel("Normalized Trajectory Position (%)", color="#000000")
     ax1.set_ylabel("Conditional Entropy [bits]", color="#000000")
     ax1.set_title("(a) Token Entropy Profile vs. Base-7B", loc="center", fontweight="bold", color="#000000")
@@ -924,7 +924,7 @@ def plot_fig3_mechanistic_and_3b(metrics_map: Dict[str, dict]):
         ax2.annotate(f"{sv - nv:.1f}%", (xb[idx_b] + w_off, sv), xytext=(0, 3.5), textcoords="offset points", ha="center", fontsize=9.2, fontweight="bold", color="#000000")
     ax2.set_xticks(xb)
     ax2.set_xticklabels(["BBH-Hard", "CLadder", "ARC-C"], fontsize=9.6, color="#000000")
-    ax2.set_ylim(35, 97)
+    ax2.set_ylim(35, 90.0)
     ax2.set_ylabel("Accuracy (%)", color="#000000")
     ax2.set_title("(b) Counterfactual Router Swap", loc="center", fontweight="bold", color="#000000")
     ax2.grid(axis="y", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
@@ -946,7 +946,7 @@ def plot_fig3_mechanistic_and_3b(metrics_map: Dict[str, dict]):
         ax3.annotate(f"{fv:.1f}", (xi + w_off, fv), xytext=(0, 3.5), textcoords="offset points", ha="center", fontsize=9.0, fontweight="bold", color="#000000")
     ax3.set_xticks(xc)
     ax3.set_xticklabels([l for _, l in c3_models], fontsize=9.4, color="#000000")
-    ax3.set_ylim(30, max(76, max(bbh_v) + 14))
+    ax3.set_ylim(30, 67.5)
     ax3.set_ylabel("Accuracy (%)", color="#000000")
     ax3.set_title("(c) 3B Internalization vs. 7B Harness", loc="center", fontweight="bold", color="#000000")
     ax3.grid(axis="y", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
@@ -1024,7 +1024,7 @@ def plot_fig5_ablation_and_horizon(metrics_map: Dict[str, dict]):
         ax1.annotate(f"{h:.1f}", (r.get_x() + r.get_width() / 2, h), xytext=(1.2, 2.5), textcoords="offset points", ha="center", fontsize=7.9, fontweight="bold", color="#000000")
     ax1.set_xticks(x1)
     ax1.set_xticklabels([l.replace("\n", " ") for _, l in dw_specs], fontsize=8.6, color="#000000", rotation=24, ha="right", rotation_mode="anchor")
-    ax1.set_ylim(68, 82.5)
+    ax1.set_ylim(68, 79.3)
     ax1.set_ylabel("Accuracy (%)", color="#000000")
     ax1.set_title("(a) Decoupled WiSE-FT (0 Train Sec)", loc="center", fontweight="bold", color="#000000")
     ax1.grid(axis="y", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
@@ -1046,7 +1046,7 @@ def plot_fig5_ablation_and_horizon(metrics_map: Dict[str, dict]):
     ax2.set_xticks(ms)
     ax2.set_xticklabels(["M=4\n(4-Dim)", "M=8\n(Pruned)", "M=16\n(Full Basis)"], fontsize=9.2, color="#000000")
     ax2.set_xlim(2.4, 17.6)
-    ax2.set_ylim(62.5, 76.0)
+    ax2.set_ylim(63.2, 74.0)
     ax2.set_ylabel("Single-7B Accuracy (%)", color="#000000")
     ax2.set_title("(b) Basis Cardinality (0.25% LoRA)", loc="center", fontweight="bold", color="#000000")
     ax2.grid(True, linestyle=":", linewidth=0.50, color=PAL["grid"], alpha=0.65)
@@ -1080,7 +1080,7 @@ def plot_fig5_ablation_and_horizon(metrics_map: Dict[str, dict]):
     ax3.set_xticklabels([l for l, _, _ in h_specs], fontsize=8.5, color="#000000", rotation=24, ha="right", rotation_mode="anchor")
     for tl in ax3.get_xticklabels()[3:]:
         tl.set_fontweight("bold")
-    ax3.set_ylim(18, 47.5)
+    ax3.set_ylim(18, 43.2)
     ax3.set_ylabel("Frontier Hard Accuracy (%)", color="#000000")
     ax3.set_title("(c) Frontier Hard (AIME24/AMC23/GPQA-D)", loc="center", fontweight="bold", color="#000000")
     ax3.grid(axis="y", linestyle="--", linewidth=0.50, color=PAL["grid"], alpha=0.65, zorder=0)
@@ -1091,7 +1091,7 @@ def plot_fig5_ablation_and_horizon(metrics_map: Dict[str, dict]):
     ln_ht, = ax3_r.plot(x3, h_tok, color=PAL["danger"], marker="D", linewidth=1.15, markersize=4.4, markeredgewidth=0.0, linestyle="-.", zorder=4, label="Avg Tokens")
     ax3_r.set_ylabel("Avg Tokens", color="#000000")
     ax3_r.tick_params(axis="y", labelcolor="#000000")
-    ax3_r.set_ylim(0, 7000)
+    ax3_r.set_ylim(0, 5600)
     for xi, (av, tv) in enumerate(zip(h_acc, h_tok)):
         dy = 8 if tv > 4200 else -14
         ax3_r.annotate(
