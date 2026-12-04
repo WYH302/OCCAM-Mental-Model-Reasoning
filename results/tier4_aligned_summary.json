@@ -1,0 +1,1614 @@
+{
+  "pillar_c_llama31_aligned": {
+    "gate": {
+      "train_5fold_cv_f1_pct": 99.59,
+      "best_C": 0.05,
+      "extract_sec": 339.3,
+      "sym_rate_8bm": {
+        "ARC-Challenge": 0.3,
+        "BBH-Hard": 70.0,
+        "CLadder": 0.0,
+        "FOLIO": 71.9,
+        "GSM8K": 99.8,
+        "LogiQA": 2.6,
+        "MATH-500": 99.8,
+        "StrategyQA": 6.3
+      },
+      "sym_rate_hard": {
+        "AIME-2024": 100.0,
+        "AMC-2023": 100.0,
+        "GPQA-Diamond": 12.6
+      }
+    },
+    "8bm": {
+      "Llama31-8B-Base-Aligned": {
+        "n_items": 4526,
+        "micro_id_acc": 54.67,
+        "macro_id_acc": 49.07,
+        "framing_macro_acc": 49.53,
+        "macro_ood_acc": 69.48,
+        "micro_all_acc": 60.83,
+        "avg_tokens_id": 368.9,
+        "avg_tokens_all": 334.7,
+        "kv_cache_mb_id": 46.1,
+        "pct_router_all": 0.0,
+        "pct_answer_all": 89.28,
+        "router_rate_by_bm": {
+          "CLadder": 0.0,
+          "BBH-Hard": 0.0,
+          "ARC-Challenge": 0.0,
+          "LogiQA": 0.0,
+          "MATH-500": 0.0,
+          "GSM8K": 0.0,
+          "FOLIO": 0.0,
+          "StrategyQA": 0.0
+        },
+        "answer_rate_by_bm": {
+          "CLadder": 63.1,
+          "BBH-Hard": 92.0,
+          "ARC-Challenge": 98.4,
+          "LogiQA": 92.5,
+          "MATH-500": 74.6,
+          "GSM8K": 97.2,
+          "FOLIO": 75.4,
+          "StrategyQA": 94.7
+        },
+        "benchmark_acc": {
+          "CLadder": 35.11,
+          "BBH-Hard": 45.33,
+          "ARC-Challenge": 76.37,
+          "LogiQA": 41.32,
+          "MATH-500": 47.2,
+          "GSM8K": 84.5,
+          "FOLIO": 58.62,
+          "StrategyQA": 65.33
+        }
+      },
+      "OCCAM-Llama31-8B-Native-SFT-Aligned": {
+        "n_items": 4526,
+        "micro_id_acc": 59.23,
+        "macro_id_acc": 53.72,
+        "framing_macro_acc": 56.4,
+        "macro_ood_acc": 65.7,
+        "micro_all_acc": 62.68,
+        "avg_tokens_id": 322.5,
+        "avg_tokens_all": 298.3,
+        "kv_cache_mb_id": 40.3,
+        "pct_router_all": 93.0,
+        "pct_answer_all": 93.75,
+        "router_rate_by_bm": {
+          "CLadder": 100.0,
+          "BBH-Hard": 100.0,
+          "ARC-Challenge": 100.0,
+          "LogiQA": 100.0,
+          "MATH-500": 42.6,
+          "GSM8K": 96.2,
+          "FOLIO": 100.0,
+          "StrategyQA": 100.0
+        },
+        "answer_rate_by_bm": {
+          "CLadder": 81.3,
+          "BBH-Hard": 97.6,
+          "ARC-Challenge": 99.4,
+          "LogiQA": 97.8,
+          "MATH-500": 70.6,
+          "GSM8K": 98.6,
+          "FOLIO": 98.0,
+          "StrategyQA": 98.3
+        },
+        "benchmark_acc": {
+          "CLadder": 43.33,
+          "BBH-Hard": 60.0,
+          "ARC-Challenge": 83.11,
+          "LogiQA": 39.17,
+          "MATH-500": 43.0,
+          "GSM8K": 77.75,
+          "FOLIO": 53.69,
+          "StrategyQA": 65.67
+        }
+      },
+      "OCCAM-Llama31-8B-Native-SFT-Aligned-SingleEngine": {
+        "n_items": 4526,
+        "micro_id_acc": 58.7,
+        "macro_id_acc": 52.85,
+        "framing_macro_acc": 54.26,
+        "macro_ood_acc": 68.06,
+        "micro_all_acc": 63.52,
+        "avg_tokens_id": 333.6,
+        "avg_tokens_all": 307.5,
+        "kv_cache_mb_id": 41.7,
+        "pct_router_all": 60.3,
+        "pct_answer_all": 92.62,
+        "router_rate_by_bm": {
+          "CLadder": 100.0,
+          "BBH-Hard": 30.0,
+          "ARC-Challenge": 99.7,
+          "LogiQA": 97.4,
+          "MATH-500": 0.2,
+          "GSM8K": 0.2,
+          "FOLIO": 28.1,
+          "StrategyQA": 93.7
+        },
+        "answer_rate_by_bm": {
+          "CLadder": 81.3,
+          "BBH-Hard": 93.8,
+          "ARC-Challenge": 99.4,
+          "LogiQA": 97.7,
+          "MATH-500": 74.6,
+          "GSM8K": 97.2,
+          "FOLIO": 78.3,
+          "StrategyQA": 97.7
+        },
+        "benchmark_acc": {
+          "CLadder": 43.33,
+          "BBH-Hard": 51.11,
+          "ARC-Challenge": 83.11,
+          "LogiQA": 39.48,
+          "MATH-500": 47.2,
+          "GSM8K": 84.5,
+          "FOLIO": 53.69,
+          "StrategyQA": 66.0
+        }
+      },
+      "OCCAM-Llama31-8B-Native-SimPO-Aligned": {
+        "n_items": 4526,
+        "micro_id_acc": 58.83,
+        "macro_id_acc": 53.28,
+        "framing_macro_acc": 55.55,
+        "macro_ood_acc": 65.01,
+        "micro_all_acc": 61.93,
+        "avg_tokens_id": 293.9,
+        "avg_tokens_all": 270.4,
+        "kv_cache_mb_id": 36.7,
+        "pct_router_all": 93.37,
+        "pct_answer_all": 94.08,
+        "router_rate_by_bm": {
+          "CLadder": 100.0,
+          "BBH-Hard": 100.0,
+          "ARC-Challenge": 100.0,
+          "LogiQA": 100.0,
+          "MATH-500": 45.2,
+          "GSM8K": 96.8,
+          "FOLIO": 100.0,
+          "StrategyQA": 100.0
+        },
+        "answer_rate_by_bm": {
+          "CLadder": 84.0,
+          "BBH-Hard": 97.8,
+          "ARC-Challenge": 99.7,
+          "LogiQA": 97.5,
+          "MATH-500": 70.4,
+          "GSM8K": 98.6,
+          "FOLIO": 96.1,
+          "StrategyQA": 100.0
+        },
+        "benchmark_acc": {
+          "CLadder": 43.11,
+          "BBH-Hard": 56.22,
+          "ARC-Challenge": 82.17,
+          "LogiQA": 40.71,
+          "MATH-500": 44.2,
+          "GSM8K": 75.75,
+          "FOLIO": 58.62,
+          "StrategyQA": 60.67
+        }
+      },
+      "OCCAM-Llama31-8B-Native-SimPO-Aligned-SingleEngine": {
+        "n_items": 4526,
+        "micro_id_acc": 58.39,
+        "macro_id_acc": 52.57,
+        "framing_macro_acc": 53.91,
+        "macro_ood_acc": 67.84,
+        "micro_all_acc": 63.15,
+        "avg_tokens_id": 311.7,
+        "avg_tokens_all": 288.5,
+        "kv_cache_mb_id": 39.0,
+        "pct_router_all": 60.3,
+        "pct_answer_all": 92.97,
+        "router_rate_by_bm": {
+          "CLadder": 100.0,
+          "BBH-Hard": 30.0,
+          "ARC-Challenge": 99.7,
+          "LogiQA": 97.4,
+          "MATH-500": 0.2,
+          "GSM8K": 0.2,
+          "FOLIO": 28.1,
+          "StrategyQA": 93.7
+        },
+        "answer_rate_by_bm": {
+          "CLadder": 84.0,
+          "BBH-Hard": 93.6,
+          "ARC-Challenge": 99.7,
+          "LogiQA": 97.4,
+          "MATH-500": 74.6,
+          "GSM8K": 97.2,
+          "FOLIO": 78.3,
+          "StrategyQA": 98.7
+        },
+        "benchmark_acc": {
+          "CLadder": 43.11,
+          "BBH-Hard": 49.56,
+          "ARC-Challenge": 82.25,
+          "LogiQA": 40.71,
+          "MATH-500": 47.2,
+          "GSM8K": 84.38,
+          "FOLIO": 58.13,
+          "StrategyQA": 61.0
+        }
+      },
+      "OCCAM-Llama31-8B-Native-DecWiSE-f25-Aligned": {
+        "n_items": 4526,
+        "micro_id_acc": 57.52,
+        "macro_id_acc": 52.31,
+        "framing_macro_acc": 54.33,
+        "macro_ood_acc": 61.86,
+        "micro_all_acc": 60.76,
+        "avg_tokens_id": 269.0,
+        "avg_tokens_all": 230.5,
+        "kv_cache_mb_id": 33.6,
+        "pct_router_all": 56.45,
+        "pct_answer_all": 93.15,
+        "router_rate_by_bm": {
+          "CLadder": 94.0,
+          "BBH-Hard": 74.2,
+          "ARC-Challenge": 82.8,
+          "LogiQA": 84.9,
+          "MATH-500": 0.4,
+          "GSM8K": 7.6,
+          "FOLIO": 24.6,
+          "StrategyQA": 53.7
+        },
+        "answer_rate_by_bm": {
+          "CLadder": 85.8,
+          "BBH-Hard": 95.8,
+          "ARC-Challenge": 99.5,
+          "LogiQA": 97.2,
+          "MATH-500": 68.8,
+          "GSM8K": 94.5,
+          "FOLIO": 100.0,
+          "StrategyQA": 99.0
+        },
+        "benchmark_acc": {
+          "CLadder": 41.78,
+          "BBH-Hard": 55.11,
+          "ARC-Challenge": 79.27,
+          "LogiQA": 41.17,
+          "MATH-500": 44.2,
+          "GSM8K": 77.5,
+          "FOLIO": 49.75,
+          "StrategyQA": 58.33
+        }
+      },
+      "OCCAM-Llama31-8B-Native-DecWiSE-f25-Aligned-SingleEngine": {
+        "n_items": 4526,
+        "micro_id_acc": 57.06,
+        "macro_id_acc": 51.57,
+        "framing_macro_acc": 52.67,
+        "macro_ood_acc": 65.57,
+        "micro_all_acc": 61.86,
+        "avg_tokens_id": 290.9,
+        "avg_tokens_all": 266.9,
+        "kv_cache_mb_id": 36.4,
+        "pct_router_all": 48.01,
+        "pct_answer_all": 93.0,
+        "router_rate_by_bm": {
+          "CLadder": 94.0,
+          "BBH-Hard": 17.3,
+          "ARC-Challenge": 82.7,
+          "LogiQA": 83.7,
+          "MATH-500": 0.0,
+          "GSM8K": 0.0,
+          "FOLIO": 3.9,
+          "StrategyQA": 50.0
+        },
+        "answer_rate_by_bm": {
+          "CLadder": 85.8,
+          "BBH-Hard": 93.6,
+          "ARC-Challenge": 99.5,
+          "LogiQA": 97.4,
+          "MATH-500": 74.4,
+          "GSM8K": 97.2,
+          "FOLIO": 78.3,
+          "StrategyQA": 97.7
+        },
+        "benchmark_acc": {
+          "CLadder": 41.78,
+          "BBH-Hard": 48.44,
+          "ARC-Challenge": 79.27,
+          "LogiQA": 41.17,
+          "MATH-500": 47.2,
+          "GSM8K": 84.5,
+          "FOLIO": 53.2,
+          "StrategyQA": 59.0
+        }
+      },
+      "OCCAM-Llama31-8B-Native-DecWiSE-f15-Aligned": {
+        "n_items": 4526,
+        "micro_id_acc": 57.18,
+        "macro_id_acc": 51.99,
+        "framing_macro_acc": 54.24,
+        "macro_ood_acc": 58.9,
+        "micro_all_acc": 59.83,
+        "avg_tokens_id": 199.3,
+        "avg_tokens_all": 173.2,
+        "kv_cache_mb_id": 24.9,
+        "pct_router_all": 23.62,
+        "pct_answer_all": 93.5,
+        "router_rate_by_bm": {
+          "CLadder": 40.2,
+          "BBH-Hard": 22.0,
+          "ARC-Challenge": 50.3,
+          "LogiQA": 23.3,
+          "MATH-500": 0.4,
+          "GSM8K": 0.9,
+          "FOLIO": 0.0,
+          "StrategyQA": 13.0
+        },
+        "answer_rate_by_bm": {
+          "CLadder": 91.6,
+          "BBH-Hard": 96.4,
+          "ARC-Challenge": 99.0,
+          "LogiQA": 95.9,
+          "MATH-500": 66.6,
+          "GSM8K": 96.0,
+          "FOLIO": 100.0,
+          "StrategyQA": 99.3
+        },
+        "benchmark_acc": {
+          "CLadder": 47.33,
+          "BBH-Hard": 50.89,
+          "ARC-Challenge": 79.27,
+          "LogiQA": 39.48,
+          "MATH-500": 43.0,
+          "GSM8K": 76.25,
+          "FOLIO": 47.78,
+          "StrategyQA": 52.67
+        }
+      },
+      "OCCAM-Llama31-8B-Native-DecWiSE-f15-Aligned-SingleEngine": {
+        "n_items": 4526,
+        "micro_id_acc": 57.31,
+        "macro_id_acc": 52.08,
+        "framing_macro_acc": 53.3,
+        "macro_ood_acc": 63.52,
+        "micro_all_acc": 61.67,
+        "avg_tokens_id": 229.9,
+        "avg_tokens_all": 220.7,
+        "kv_cache_mb_id": 28.7,
+        "pct_router_all": 21.17,
+        "pct_answer_all": 93.26,
+        "router_rate_by_bm": {
+          "CLadder": 40.2,
+          "BBH-Hard": 1.1,
+          "ARC-Challenge": 50.3,
+          "LogiQA": 22.9,
+          "MATH-500": 0.0,
+          "GSM8K": 0.0,
+          "FOLIO": 0.0,
+          "StrategyQA": 11.3
+        },
+        "answer_rate_by_bm": {
+          "CLadder": 91.6,
+          "BBH-Hard": 93.8,
+          "ARC-Challenge": 99.0,
+          "LogiQA": 95.7,
+          "MATH-500": 74.4,
+          "GSM8K": 97.2,
+          "FOLIO": 78.3,
+          "StrategyQA": 98.3
+        },
+        "benchmark_acc": {
+          "CLadder": 47.33,
+          "BBH-Hard": 47.33,
+          "ARC-Challenge": 79.35,
+          "LogiQA": 39.17,
+          "MATH-500": 47.2,
+          "GSM8K": 84.5,
+          "FOLIO": 51.72,
+          "StrategyQA": 54.33
+        }
+      }
+    },
+    "hard": {
+      "Llama31-8B-Base-Aligned": {
+        "AIME-2024": {
+          "acc": 6.67,
+          "avg_tokens": 1232.1
+        },
+        "AMC-2023": {
+          "acc": 17.5,
+          "avg_tokens": 946.8
+        },
+        "GPQA-Diamond": {
+          "acc": 20.2,
+          "avg_tokens": 837.0
+        },
+        "overall_acc": 18.28,
+        "overall_tokens": 897.6,
+        "pct_router": 0.0,
+        "pct_answer": 61.6
+      },
+      "OCCAM-Llama31-8B-Native-SFT-Aligned": {
+        "AIME-2024": {
+          "acc": 3.33,
+          "avg_tokens": 1068.7
+        },
+        "AMC-2023": {
+          "acc": 20.0,
+          "avg_tokens": 666.6
+        },
+        "GPQA-Diamond": {
+          "acc": 27.27,
+          "avg_tokens": 660.5
+        },
+        "overall_acc": 23.51,
+        "overall_tokens": 707.1,
+        "pct_router": 74.3,
+        "pct_answer": 73.1
+      },
+      "OCCAM-Llama31-8B-Native-SFT-Aligned-SingleEngine": {
+        "AIME-2024": {
+          "acc": 6.67,
+          "avg_tokens": 1232.1
+        },
+        "AMC-2023": {
+          "acc": 17.5,
+          "avg_tokens": 946.8
+        },
+        "GPQA-Diamond": {
+          "acc": 27.78,
+          "avg_tokens": 696.2
+        },
+        "overall_acc": 23.88,
+        "overall_tokens": 793.6,
+        "pct_router": 57.8,
+        "pct_answer": 69.4
+      },
+      "OCCAM-Llama31-8B-Native-SimPO-Aligned": {
+        "AIME-2024": {
+          "acc": 6.67,
+          "avg_tokens": 876.7
+        },
+        "AMC-2023": {
+          "acc": 22.5,
+          "avg_tokens": 764.9
+        },
+        "GPQA-Diamond": {
+          "acc": 25.76,
+          "avg_tokens": 660.3
+        },
+        "overall_acc": 23.13,
+        "overall_tokens": 700.2,
+        "pct_router": 78.0,
+        "pct_answer": 73.5
+      },
+      "OCCAM-Llama31-8B-Native-SimPO-Aligned-SingleEngine": {
+        "AIME-2024": {
+          "acc": 6.67,
+          "avg_tokens": 1232.1
+        },
+        "AMC-2023": {
+          "acc": 17.5,
+          "avg_tokens": 946.8
+        },
+        "GPQA-Diamond": {
+          "acc": 26.77,
+          "avg_tokens": 697.9
+        },
+        "overall_acc": 23.13,
+        "overall_tokens": 794.8,
+        "pct_router": 59.3,
+        "pct_answer": 69.8
+      },
+      "OCCAM-Llama31-8B-Native-DecWiSE-f25-Aligned": {
+        "AIME-2024": {
+          "acc": 3.33,
+          "avg_tokens": 994.9
+        },
+        "AMC-2023": {
+          "acc": 30.0,
+          "avg_tokens": 766.8
+        },
+        "GPQA-Diamond": {
+          "acc": 25.25,
+          "avg_tokens": 650.2
+        },
+        "overall_acc": 23.51,
+        "overall_tokens": 706.2,
+        "pct_router": 19.0,
+        "pct_answer": 57.8
+      },
+      "OCCAM-Llama31-8B-Native-DecWiSE-f25-Aligned-SingleEngine": {
+        "AIME-2024": {
+          "acc": 6.67,
+          "avg_tokens": 1232.1
+        },
+        "AMC-2023": {
+          "acc": 17.5,
+          "avg_tokens": 946.8
+        },
+        "GPQA-Diamond": {
+          "acc": 25.25,
+          "avg_tokens": 678.9
+        },
+        "overall_acc": 22.01,
+        "overall_tokens": 780.8,
+        "pct_router": 19.0,
+        "pct_answer": 61.9
+      },
+      "OCCAM-Llama31-8B-Native-DecWiSE-f15-Aligned": {
+        "AIME-2024": {
+          "acc": 3.33,
+          "avg_tokens": 1081.5
+        },
+        "AMC-2023": {
+          "acc": 27.5,
+          "avg_tokens": 690.7
+        },
+        "GPQA-Diamond": {
+          "acc": 23.23,
+          "avg_tokens": 640.3
+        },
+        "overall_acc": 21.64,
+        "overall_tokens": 697.2,
+        "pct_router": 6.7,
+        "pct_answer": 64.9
+      },
+      "OCCAM-Llama31-8B-Native-DecWiSE-f15-Aligned-SingleEngine": {
+        "AIME-2024": {
+          "acc": 6.67,
+          "avg_tokens": 1232.1
+        },
+        "AMC-2023": {
+          "acc": 17.5,
+          "avg_tokens": 946.8
+        },
+        "GPQA-Diamond": {
+          "acc": 24.24,
+          "avg_tokens": 674.5
+        },
+        "overall_acc": 21.27,
+        "overall_tokens": 777.6,
+        "pct_router": 6.7,
+        "pct_answer": 64.6
+      }
+    },
+    "mcnemar": {
+      "OCCAM-Llama31-8B-Native-SFT-Aligned": {
+        "vs_base_id": 2e-06,
+        "vs_base_fr4": 0.0,
+        "vs_base_all8": 0.019146,
+        "se_vs_base_id": 1e-06,
+        "se_vs_base_fr4": 1e-06,
+        "se_vs_base_all8": 1.6e-05
+      },
+      "OCCAM-Llama31-8B-Native-SimPO-Aligned": {
+        "vs_base_id": 1.3e-05,
+        "vs_base_fr4": 0.0,
+        "vs_base_all8": 0.166081,
+        "se_vs_base_id": 4e-06,
+        "se_vs_base_fr4": 4e-06,
+        "se_vs_base_all8": 0.00017
+      },
+      "OCCAM-Llama31-8B-Native-DecWiSE-f25-Aligned": {
+        "vs_base_id": 0.003228,
+        "vs_base_fr4": 0.000236,
+        "vs_base_all8": 0.955371,
+        "se_vs_base_id": 0.00412,
+        "se_vs_base_fr4": 0.00412,
+        "se_vs_base_all8": 0.106193
+      },
+      "OCCAM-Llama31-8B-Native-DecWiSE-f15-Aligned": {
+        "vs_base_id": 0.011665,
+        "vs_base_fr4": 0.000702,
+        "vs_base_all8": 0.232639,
+        "se_vs_base_id": 0.002067,
+        "se_vs_base_fr4": 0.002067,
+        "se_vs_base_all8": 0.211233
+      }
+    }
+  },
+  "pillar_b_qwen3_aligned": {
+    "8bm": {
+      "Qwen3-8B-NoThink-Aligned": {
+        "n_items": 4526,
+        "micro_id_acc": 73.91,
+        "macro_id_acc": 69.1,
+        "framing_macro_acc": 67.83,
+        "macro_ood_acc": 77.74,
+        "micro_all_acc": 76.82,
+        "avg_tokens_id": 350.7,
+        "avg_tokens_all": 316.7,
+        "kv_cache_mb_id": 49.3,
+        "pct_router_all": 0.0,
+        "pct_answer_all": 94.32,
+        "router_rate_by_bm": {
+          "CLadder": 0.0,
+          "BBH-Hard": 0.0,
+          "ARC-Challenge": 0.0,
+          "LogiQA": 0.0,
+          "MATH-500": 0.0,
+          "GSM8K": 0.0,
+          "FOLIO": 0.0,
+          "StrategyQA": 0.0
+        },
+        "answer_rate_by_bm": {
+          "CLadder": 90.7,
+          "BBH-Hard": 99.6,
+          "ARC-Challenge": 99.7,
+          "LogiQA": 85.6,
+          "MATH-500": 81.4,
+          "GSM8K": 99.9,
+          "FOLIO": 91.6,
+          "StrategyQA": 98.7
+        },
+        "benchmark_acc": {
+          "CLadder": 44.44,
+          "BBH-Hard": 76.22,
+          "ARC-Challenge": 93.52,
+          "LogiQA": 57.14,
+          "MATH-500": 74.2,
+          "GSM8K": 93.88,
+          "FOLIO": 76.35,
+          "StrategyQA": 63.0
+        }
+      },
+      "Qwen3-8B-HybridGate-Aligned": {
+        "n_items": 4526,
+        "micro_id_acc": 72.6,
+        "macro_id_acc": 67.37,
+        "framing_macro_acc": 67.91,
+        "macro_ood_acc": 76.52,
+        "micro_all_acc": 75.48,
+        "avg_tokens_id": 1147.1,
+        "avg_tokens_all": 1304.8,
+        "kv_cache_mb_id": 161.3,
+        "pct_router_all": 0.0,
+        "pct_answer_all": 52.63,
+        "router_rate_by_bm": {
+          "CLadder": 0.0,
+          "BBH-Hard": 0.0,
+          "ARC-Challenge": 0.0,
+          "LogiQA": 0.0,
+          "MATH-500": 0.0,
+          "GSM8K": 0.0,
+          "FOLIO": 0.0,
+          "StrategyQA": 0.0
+        },
+        "answer_rate_by_bm": {
+          "CLadder": 90.7,
+          "BBH-Hard": 22.7,
+          "ARC-Challenge": 92.4,
+          "LogiQA": 74.2,
+          "MATH-500": 0.0,
+          "GSM8K": 0.0,
+          "FOLIO": 6.9,
+          "StrategyQA": 97.3
+        },
+        "benchmark_acc": {
+          "CLadder": 44.44,
+          "BBH-Hard": 75.11,
+          "ARC-Challenge": 93.26,
+          "LogiQA": 58.83,
+          "MATH-500": 65.2,
+          "GSM8K": 92.0,
+          "FOLIO": 74.88,
+          "StrategyQA": 62.67
+        }
+      },
+      "OCCAM-Qwen3-8B-CrossDistill-SimPO-Aligned": {
+        "n_items": 4526,
+        "micro_id_acc": 71.27,
+        "macro_id_acc": 66.36,
+        "framing_macro_acc": 67.4,
+        "macro_ood_acc": 71.52,
+        "micro_all_acc": 73.2,
+        "avg_tokens_id": 206.6,
+        "avg_tokens_all": 200.8,
+        "kv_cache_mb_id": 29.1,
+        "pct_router_all": 99.25,
+        "pct_answer_all": 96.55,
+        "router_rate_by_bm": {
+          "CLadder": 100.0,
+          "BBH-Hard": 100.0,
+          "ARC-Challenge": 100.0,
+          "LogiQA": 100.0,
+          "MATH-500": 97.0,
+          "GSM8K": 99.6,
+          "FOLIO": 100.0,
+          "StrategyQA": 94.7
+        },
+        "answer_rate_by_bm": {
+          "CLadder": 97.6,
+          "BBH-Hard": 99.1,
+          "ARC-Challenge": 99.9,
+          "LogiQA": 95.4,
+          "MATH-500": 82.8,
+          "GSM8K": 98.0,
+          "FOLIO": 97.0,
+          "StrategyQA": 99.3
+        },
+        "benchmark_acc": {
+          "CLadder": 45.78,
+          "BBH-Hard": 76.22,
+          "ARC-Challenge": 91.38,
+          "LogiQA": 56.22,
+          "MATH-500": 62.2,
+          "GSM8K": 88.12,
+          "FOLIO": 70.44,
+          "StrategyQA": 56.0
+        }
+      },
+      "OCCAM-Qwen3-8B-CrossDistill-SimPO-Aligned-SingleEngine": {
+        "n_items": 4526,
+        "micro_id_acc": 71.7,
+        "macro_id_acc": 66.71,
+        "framing_macro_acc": 67.09,
+        "macro_ood_acc": 74.13,
+        "micro_all_acc": 74.37,
+        "avg_tokens_id": 1059.7,
+        "avg_tokens_all": 1245.3,
+        "kv_cache_mb_id": 149.0,
+        "pct_router_all": 53.51,
+        "pct_answer_all": 53.45,
+        "router_rate_by_bm": {
+          "CLadder": 100.0,
+          "BBH-Hard": 22.7,
+          "ARC-Challenge": 92.7,
+          "LogiQA": 75.1,
+          "MATH-500": 0.0,
+          "GSM8K": 0.0,
+          "FOLIO": 6.9,
+          "StrategyQA": 93.3
+        },
+        "answer_rate_by_bm": {
+          "CLadder": 97.6,
+          "BBH-Hard": 22.4,
+          "ARC-Challenge": 92.7,
+          "LogiQA": 74.5,
+          "MATH-500": 0.0,
+          "GSM8K": 0.0,
+          "FOLIO": 6.9,
+          "StrategyQA": 98.0
+        },
+        "benchmark_acc": {
+          "CLadder": 45.78,
+          "BBH-Hard": 72.89,
+          "ARC-Challenge": 91.47,
+          "LogiQA": 58.22,
+          "MATH-500": 65.2,
+          "GSM8K": 92.0,
+          "FOLIO": 74.38,
+          "StrategyQA": 56.0
+        }
+      },
+      "OCCAM-Qwen3-8B-Native-SFT-Aligned": {
+        "n_items": 4526,
+        "micro_id_acc": 63.79,
+        "macro_id_acc": 56.75,
+        "framing_macro_acc": 68.14,
+        "macro_ood_acc": 54.04,
+        "micro_all_acc": 58.11,
+        "avg_tokens_id": 255.0,
+        "avg_tokens_all": 322.8,
+        "kv_cache_mb_id": 35.9,
+        "pct_router_all": 99.82,
+        "pct_answer_all": 78.04,
+        "router_rate_by_bm": {
+          "CLadder": 100.0,
+          "BBH-Hard": 100.0,
+          "ARC-Challenge": 100.0,
+          "LogiQA": 100.0,
+          "MATH-500": 99.6,
+          "GSM8K": 100.0,
+          "FOLIO": 100.0,
+          "StrategyQA": 98.0
+        },
+        "answer_rate_by_bm": {
+          "CLadder": 100.0,
+          "BBH-Hard": 96.2,
+          "ARC-Challenge": 98.6,
+          "LogiQA": 99.7,
+          "MATH-500": 14.0,
+          "GSM8K": 37.8,
+          "FOLIO": 99.5,
+          "StrategyQA": 90.0
+        },
+        "benchmark_acc": {
+          "CLadder": 50.44,
+          "BBH-Hard": 73.78,
+          "ARC-Challenge": 91.21,
+          "LogiQA": 57.14,
+          "MATH-500": 11.2,
+          "GSM8K": 32.25,
+          "FOLIO": 75.86,
+          "StrategyQA": 54.0
+        }
+      },
+      "OCCAM-Qwen3-8B-Native-SFT-Aligned-SingleEngine": {
+        "n_items": 4526,
+        "micro_id_acc": 72.63,
+        "macro_id_acc": 68.01,
+        "framing_macro_acc": 68.72,
+        "macro_ood_acc": 73.46,
+        "micro_all_acc": 74.9,
+        "avg_tokens_id": 1048.9,
+        "avg_tokens_all": 1242.2,
+        "kv_cache_mb_id": 147.5,
+        "pct_router_all": 53.73,
+        "pct_answer_all": 53.0,
+        "router_rate_by_bm": {
+          "CLadder": 100.0,
+          "BBH-Hard": 22.7,
+          "ARC-Challenge": 92.7,
+          "LogiQA": 75.1,
+          "MATH-500": 0.0,
+          "GSM8K": 0.0,
+          "FOLIO": 6.9,
+          "StrategyQA": 96.7
+        },
+        "answer_rate_by_bm": {
+          "CLadder": 100.0,
+          "BBH-Hard": 22.7,
+          "ARC-Challenge": 91.9,
+          "LogiQA": 75.1,
+          "MATH-500": 0.0,
+          "GSM8K": 0.0,
+          "FOLIO": 6.9,
+          "StrategyQA": 89.0
+        },
+        "benchmark_acc": {
+          "CLadder": 50.44,
+          "BBH-Hard": 75.11,
+          "ARC-Challenge": 91.72,
+          "LogiQA": 57.6,
+          "MATH-500": 65.2,
+          "GSM8K": 92.0,
+          "FOLIO": 74.38,
+          "StrategyQA": 54.0
+        }
+      },
+      "OCCAM-Qwen3-8B-Native-SimPO-Aligned": {
+        "n_items": 4526,
+        "micro_id_acc": 66.37,
+        "macro_id_acc": 60.05,
+        "framing_macro_acc": 68.82,
+        "macro_ood_acc": 70.49,
+        "micro_all_acc": 68.18,
+        "avg_tokens_id": 213.7,
+        "avg_tokens_all": 206.9,
+        "kv_cache_mb_id": 30.0,
+        "pct_router_all": 99.85,
+        "pct_answer_all": 90.85,
+        "router_rate_by_bm": {
+          "CLadder": 100.0,
+          "BBH-Hard": 100.0,
+          "ARC-Challenge": 100.0,
+          "LogiQA": 100.0,
+          "MATH-500": 99.6,
+          "GSM8K": 100.0,
+          "FOLIO": 100.0,
+          "StrategyQA": 98.3
+        },
+        "answer_rate_by_bm": {
+          "CLadder": 99.8,
+          "BBH-Hard": 99.8,
+          "ARC-Challenge": 99.6,
+          "LogiQA": 99.7,
+          "MATH-500": 37.0,
+          "GSM8K": 89.2,
+          "FOLIO": 99.5,
+          "StrategyQA": 99.0
+        },
+        "benchmark_acc": {
+          "CLadder": 50.44,
+          "BBH-Hard": 76.0,
+          "ARC-Challenge": 91.38,
+          "LogiQA": 57.45,
+          "MATH-500": 25.0,
+          "GSM8K": 76.75,
+          "FOLIO": 73.4,
+          "StrategyQA": 61.33
+        }
+      },
+      "OCCAM-Qwen3-8B-Native-SimPO-Aligned-SingleEngine": {
+        "n_items": 4526,
+        "micro_id_acc": 72.6,
+        "macro_id_acc": 68.04,
+        "framing_macro_acc": 68.75,
+        "macro_ood_acc": 76.07,
+        "micro_all_acc": 75.39,
+        "avg_tokens_id": 1044.3,
+        "avg_tokens_all": 1233.6,
+        "kv_cache_mb_id": 146.8,
+        "pct_router_all": 53.76,
+        "pct_answer_all": 53.73,
+        "router_rate_by_bm": {
+          "CLadder": 100.0,
+          "BBH-Hard": 22.7,
+          "ARC-Challenge": 92.7,
+          "LogiQA": 75.1,
+          "MATH-500": 0.0,
+          "GSM8K": 0.0,
+          "FOLIO": 6.9,
+          "StrategyQA": 97.0
+        },
+        "answer_rate_by_bm": {
+          "CLadder": 99.8,
+          "BBH-Hard": 22.7,
+          "ARC-Challenge": 92.5,
+          "LogiQA": 75.1,
+          "MATH-500": 0.0,
+          "GSM8K": 0.0,
+          "FOLIO": 6.9,
+          "StrategyQA": 98.0
+        },
+        "benchmark_acc": {
+          "CLadder": 50.44,
+          "BBH-Hard": 75.56,
+          "ARC-Challenge": 91.55,
+          "LogiQA": 57.45,
+          "MATH-500": 65.2,
+          "GSM8K": 92.0,
+          "FOLIO": 74.88,
+          "StrategyQA": 61.33
+        }
+      },
+      "OCCAM-Qwen3-8B-Native-DecWiSE-f25-Aligned": {
+        "n_items": 4526,
+        "micro_id_acc": 69.28,
+        "macro_id_acc": 63.38,
+        "framing_macro_acc": 64.72,
+        "macro_ood_acc": 65.7,
+        "micro_all_acc": 68.27,
+        "avg_tokens_id": 203.3,
+        "avg_tokens_all": 182.8,
+        "kv_cache_mb_id": 28.6,
+        "pct_router_all": 29.21,
+        "pct_answer_all": 94.28,
+        "router_rate_by_bm": {
+          "CLadder": 28.9,
+          "BBH-Hard": 59.6,
+          "ARC-Challenge": 7.3,
+          "LogiQA": 1.2,
+          "MATH-500": 17.6,
+          "GSM8K": 63.7,
+          "FOLIO": 94.6,
+          "StrategyQA": 13.7
+        },
+        "answer_rate_by_bm": {
+          "CLadder": 98.7,
+          "BBH-Hard": 82.7,
+          "ARC-Challenge": 99.1,
+          "LogiQA": 97.8,
+          "MATH-500": 79.8,
+          "GSM8K": 97.9,
+          "FOLIO": 99.0,
+          "StrategyQA": 89.7
+        },
+        "benchmark_acc": {
+          "CLadder": 48.22,
+          "BBH-Hard": 60.22,
+          "ARC-Challenge": 91.3,
+          "LogiQA": 59.14,
+          "MATH-500": 58.0,
+          "GSM8K": 67.38,
+          "FOLIO": 73.4,
+          "StrategyQA": 56.33
+        }
+      },
+      "OCCAM-Qwen3-8B-Native-DecWiSE-f25-Aligned-SingleEngine": {
+        "n_items": 4526,
+        "micro_id_acc": 72.6,
+        "macro_id_acc": 67.81,
+        "framing_macro_acc": 68.46,
+        "macro_ood_acc": 74.07,
+        "micro_all_acc": 75.01,
+        "avg_tokens_id": 1050.3,
+        "avg_tokens_all": 1236.7,
+        "kv_cache_mb_id": 147.7,
+        "pct_router_all": 5.24,
+        "pct_answer_all": 52.87,
+        "router_rate_by_bm": {
+          "CLadder": 28.9,
+          "BBH-Hard": 2.0,
+          "ARC-Challenge": 3.6,
+          "LogiQA": 0.5,
+          "MATH-500": 0.0,
+          "GSM8K": 0.0,
+          "FOLIO": 6.9,
+          "StrategyQA": 13.0
+        },
+        "answer_rate_by_bm": {
+          "CLadder": 98.7,
+          "BBH-Hard": 22.7,
+          "ARC-Challenge": 92.1,
+          "LogiQA": 75.0,
+          "MATH-500": 0.0,
+          "GSM8K": 0.0,
+          "FOLIO": 6.9,
+          "StrategyQA": 88.7
+        },
+        "benchmark_acc": {
+          "CLadder": 48.22,
+          "BBH-Hard": 74.89,
+          "ARC-Challenge": 91.89,
+          "LogiQA": 58.83,
+          "MATH-500": 65.2,
+          "GSM8K": 92.0,
+          "FOLIO": 73.89,
+          "StrategyQA": 56.33
+        }
+      },
+      "OCCAM-Qwen3-8B-Native-DecWiSE-f15-Aligned": {
+        "n_items": 4526,
+        "micro_id_acc": 72.6,
+        "macro_id_acc": 67.77,
+        "framing_macro_acc": 70.17,
+        "macro_ood_acc": 63.87,
+        "micro_all_acc": 69.8,
+        "avg_tokens_id": 176.3,
+        "avg_tokens_all": 156.2,
+        "kv_cache_mb_id": 24.8,
+        "pct_router_all": 0.0,
+        "pct_answer_all": 96.51,
+        "router_rate_by_bm": {
+          "CLadder": 0.0,
+          "BBH-Hard": 0.0,
+          "ARC-Challenge": 0.0,
+          "LogiQA": 0.0,
+          "MATH-500": 0.0,
+          "GSM8K": 0.0,
+          "FOLIO": 0.0,
+          "StrategyQA": 0.0
+        },
+        "answer_rate_by_bm": {
+          "CLadder": 98.2,
+          "BBH-Hard": 100.0,
+          "ARC-Challenge": 99.8,
+          "LogiQA": 98.3,
+          "MATH-500": 83.0,
+          "GSM8K": 94.6,
+          "FOLIO": 100.0,
+          "StrategyQA": 97.0
+        },
+        "benchmark_acc": {
+          "CLadder": 50.89,
+          "BBH-Hard": 78.67,
+          "ARC-Challenge": 92.58,
+          "LogiQA": 58.53,
+          "MATH-500": 58.2,
+          "GSM8K": 62.5,
+          "FOLIO": 70.44,
+          "StrategyQA": 58.67
+        }
+      },
+      "OCCAM-Qwen3-8B-Native-DecWiSE-f15-Aligned-SingleEngine": {
+        "n_items": 4526,
+        "micro_id_acc": 73.22,
+        "macro_id_acc": 68.52,
+        "framing_macro_acc": 69.35,
+        "macro_ood_acc": 75.02,
+        "micro_all_acc": 75.63,
+        "avg_tokens_id": 1048.3,
+        "avg_tokens_all": 1230.3,
+        "kv_cache_mb_id": 147.4,
+        "pct_router_all": 0.0,
+        "pct_answer_all": 53.45,
+        "router_rate_by_bm": {
+          "CLadder": 0.0,
+          "BBH-Hard": 0.0,
+          "ARC-Challenge": 0.0,
+          "LogiQA": 0.0,
+          "MATH-500": 0.0,
+          "GSM8K": 0.0,
+          "FOLIO": 0.0,
+          "StrategyQA": 0.0
+        },
+        "answer_rate_by_bm": {
+          "CLadder": 98.2,
+          "BBH-Hard": 22.7,
+          "ARC-Challenge": 92.6,
+          "LogiQA": 75.1,
+          "MATH-500": 0.0,
+          "GSM8K": 0.0,
+          "FOLIO": 6.9,
+          "StrategyQA": 95.7
+        },
+        "benchmark_acc": {
+          "CLadder": 50.89,
+          "BBH-Hard": 75.33,
+          "ARC-Challenge": 92.49,
+          "LogiQA": 58.68,
+          "MATH-500": 65.2,
+          "GSM8K": 92.0,
+          "FOLIO": 74.38,
+          "StrategyQA": 58.67
+        }
+      }
+    },
+    "hard": {
+      "Qwen3-8B-NoThink-Aligned": {
+        "AIME-2024": {
+          "acc": 16.67,
+          "avg_tokens": 1449.0
+        },
+        "AMC-2023": {
+          "acc": 62.5,
+          "avg_tokens": 1049.6
+        },
+        "GPQA-Diamond": {
+          "acc": 42.42,
+          "avg_tokens": 886.1
+        },
+        "overall_acc": 42.54,
+        "overall_tokens": 973.5,
+        "pct_router": 0.0,
+        "pct_answer": 75.0
+      },
+      "Qwen3-8B-HybridGate-Aligned": {
+        "AIME-2024": {
+          "acc": 20.0,
+          "avg_tokens": 5118.8
+        },
+        "AMC-2023": {
+          "acc": 52.5,
+          "avg_tokens": 4510.9
+        },
+        "GPQA-Diamond": {
+          "acc": 36.36,
+          "avg_tokens": 3008.6
+        },
+        "overall_acc": 36.94,
+        "overall_tokens": 3469.1,
+        "pct_router": 0.0,
+        "pct_answer": 32.1
+      },
+      "OCCAM-Qwen3-8B-CrossDistill-SimPO-Aligned": {
+        "AIME-2024": {
+          "acc": 6.67,
+          "avg_tokens": 914.9
+        },
+        "AMC-2023": {
+          "acc": 45.0,
+          "avg_tokens": 598.8
+        },
+        "GPQA-Diamond": {
+          "acc": 42.42,
+          "avg_tokens": 322.5
+        },
+        "overall_acc": 38.81,
+        "overall_tokens": 430.1,
+        "pct_router": 98.9,
+        "pct_answer": 90.3
+      },
+      "OCCAM-Qwen3-8B-CrossDistill-SimPO-Aligned-SingleEngine": {
+        "AIME-2024": {
+          "acc": 20.0,
+          "avg_tokens": 5118.8
+        },
+        "AMC-2023": {
+          "acc": 52.5,
+          "avg_tokens": 4510.9
+        },
+        "GPQA-Diamond": {
+          "acc": 37.88,
+          "avg_tokens": 2774.2
+        },
+        "overall_acc": 38.06,
+        "overall_tokens": 3295.8,
+        "pct_router": 33.6,
+        "pct_answer": 32.8
+      },
+      "OCCAM-Qwen3-8B-Native-SFT-Aligned": {
+        "AIME-2024": {
+          "acc": 0.0,
+          "avg_tokens": 1314.2
+        },
+        "AMC-2023": {
+          "acc": 15.0,
+          "avg_tokens": 1153.6
+        },
+        "GPQA-Diamond": {
+          "acc": 38.89,
+          "avg_tokens": 250.1
+        },
+        "overall_acc": 30.97,
+        "overall_tokens": 504.1,
+        "pct_router": 100.0,
+        "pct_answer": 76.1
+      },
+      "OCCAM-Qwen3-8B-Native-SFT-Aligned-SingleEngine": {
+        "AIME-2024": {
+          "acc": 20.0,
+          "avg_tokens": 5118.8
+        },
+        "AMC-2023": {
+          "acc": 52.5,
+          "avg_tokens": 4510.9
+        },
+        "GPQA-Diamond": {
+          "acc": 35.35,
+          "avg_tokens": 2773.5
+        },
+        "overall_acc": 36.19,
+        "overall_tokens": 3295.4,
+        "pct_router": 33.6,
+        "pct_answer": 32.1
+      },
+      "OCCAM-Qwen3-8B-Native-SimPO-Aligned": {
+        "AIME-2024": {
+          "acc": 3.33,
+          "avg_tokens": 1063.6
+        },
+        "AMC-2023": {
+          "acc": 22.5,
+          "avg_tokens": 845.2
+        },
+        "GPQA-Diamond": {
+          "acc": 37.88,
+          "avg_tokens": 209.4
+        },
+        "overall_acc": 31.72,
+        "overall_tokens": 399.9,
+        "pct_router": 100.0,
+        "pct_answer": 83.6
+      },
+      "OCCAM-Qwen3-8B-Native-SimPO-Aligned-SingleEngine": {
+        "AIME-2024": {
+          "acc": 20.0,
+          "avg_tokens": 5118.8
+        },
+        "AMC-2023": {
+          "acc": 52.5,
+          "avg_tokens": 4510.9
+        },
+        "GPQA-Diamond": {
+          "acc": 35.35,
+          "avg_tokens": 2751.1
+        },
+        "overall_acc": 36.19,
+        "overall_tokens": 3278.8,
+        "pct_router": 33.6,
+        "pct_answer": 33.2
+      },
+      "OCCAM-Qwen3-8B-Native-DecWiSE-f25-Aligned": {
+        "AIME-2024": {
+          "acc": 13.33,
+          "avg_tokens": 954.1
+        },
+        "AMC-2023": {
+          "acc": 40.0,
+          "avg_tokens": 824.6
+        },
+        "GPQA-Diamond": {
+          "acc": 36.36,
+          "avg_tokens": 331.2
+        },
+        "overall_acc": 34.33,
+        "overall_tokens": 474.6,
+        "pct_router": 48.5,
+        "pct_answer": 82.1
+      },
+      "OCCAM-Qwen3-8B-Native-DecWiSE-f25-Aligned-SingleEngine": {
+        "AIME-2024": {
+          "acc": 20.0,
+          "avg_tokens": 5118.8
+        },
+        "AMC-2023": {
+          "acc": 52.5,
+          "avg_tokens": 4510.9
+        },
+        "GPQA-Diamond": {
+          "acc": 36.36,
+          "avg_tokens": 2757.3
+        },
+        "overall_acc": 36.94,
+        "overall_tokens": 3283.4,
+        "pct_router": 13.8,
+        "pct_answer": 32.5
+      },
+      "OCCAM-Qwen3-8B-Native-DecWiSE-f15-Aligned": {
+        "AIME-2024": {
+          "acc": 13.33,
+          "avg_tokens": 985.8
+        },
+        "AMC-2023": {
+          "acc": 52.5,
+          "avg_tokens": 737.9
+        },
+        "GPQA-Diamond": {
+          "acc": 38.89,
+          "avg_tokens": 178.5
+        },
+        "overall_acc": 38.06,
+        "overall_tokens": 352.4,
+        "pct_router": 0.0,
+        "pct_answer": 91.4
+      },
+      "OCCAM-Qwen3-8B-Native-DecWiSE-f15-Aligned-SingleEngine": {
+        "AIME-2024": {
+          "acc": 20.0,
+          "avg_tokens": 5118.8
+        },
+        "AMC-2023": {
+          "acc": 52.5,
+          "avg_tokens": 4510.9
+        },
+        "GPQA-Diamond": {
+          "acc": 37.37,
+          "avg_tokens": 2747.9
+        },
+        "overall_acc": 37.69,
+        "overall_tokens": 3276.4,
+        "pct_router": 0.0,
+        "pct_answer": 33.2
+      }
+    },
+    "mcnemar": {
+      "OCCAM-Qwen3-8B-CrossDistill-SimPO-Aligned": {
+        "vs_nothink_id": 0.000516,
+        "vs_nothink_fr4": 0.275793,
+        "vs_nothink_all8": 0.0,
+        "vs_cross_id": 1.0,
+        "vs_cross_all8": 1.0,
+        "se_vs_hyb_all8": 0.015421
+      },
+      "OCCAM-Qwen3-8B-Native-SFT-Aligned": {
+        "vs_nothink_id": 0.0,
+        "vs_nothink_fr4": 0.661349,
+        "vs_nothink_all8": 0.0,
+        "vs_cross_id": 0.0,
+        "vs_cross_all8": 0.0,
+        "se_vs_hyb_all8": 0.223568
+      },
+      "OCCAM-Qwen3-8B-Native-SimPO-Aligned": {
+        "vs_nothink_id": 0.0,
+        "vs_nothink_fr4": 0.930055,
+        "vs_nothink_all8": 0.0,
+        "vs_cross_id": 0.0,
+        "vs_cross_all8": 0.0,
+        "se_vs_hyb_all8": 0.880492
+      },
+      "OCCAM-Qwen3-8B-Native-DecWiSE-f25-Aligned": {
+        "vs_nothink_id": 0.0,
+        "vs_nothink_fr4": 0.004521,
+        "vs_nothink_all8": 0.0,
+        "vs_cross_id": 0.01548,
+        "vs_cross_all8": 0.0,
+        "se_vs_hyb_all8": 0.323877
+      },
+      "OCCAM-Qwen3-8B-Native-DecWiSE-f15-Aligned": {
+        "vs_nothink_id": 0.093535,
+        "vs_nothink_fr4": 0.086421,
+        "vs_nothink_all8": 0.0,
+        "vs_cross_id": 0.078192,
+        "vs_cross_all8": 1e-06,
+        "se_vs_hyb_all8": 0.760414
+      }
+    }
+  },
+  "pillar_b_qwen3_single_engine_nothink": {
+    "8bm": {
+      "OCCAM-Qwen3-8B-CrossDistill-SimPO-Aligned": {
+        "micro_id_acc": 73.01,
+        "framing_macro_acc": 67.01,
+        "macro_ood_acc": 75.36,
+        "micro_all_acc": 75.72,
+        "avg_tokens_id": 263.3,
+        "avg_tokens_all": 257.2,
+        "kv_cache_mb_id": 37.0,
+        "benchmark_acc": {
+          "CLadder": 45.78,
+          "BBH-Hard": 74.0,
+          "ARC-Challenge": 91.72,
+          "LogiQA": 56.53,
+          "MATH-500": 74.2,
+          "GSM8K": 93.88,
+          "FOLIO": 75.86,
+          "StrategyQA": 56.33
+        }
+      },
+      "OCCAM-Qwen3-8B-Native-SFT-Aligned": {
+        "micro_id_acc": 73.94,
+        "framing_macro_acc": 68.64,
+        "macro_ood_acc": 74.69,
+        "micro_all_acc": 76.25,
+        "avg_tokens_id": 252.5,
+        "avg_tokens_all": 254.1,
+        "kv_cache_mb_id": 35.5,
+        "benchmark_acc": {
+          "CLadder": 50.44,
+          "BBH-Hard": 76.22,
+          "ARC-Challenge": 91.98,
+          "LogiQA": 55.91,
+          "MATH-500": 74.2,
+          "GSM8K": 93.88,
+          "FOLIO": 75.86,
+          "StrategyQA": 54.33
+        }
+      },
+      "OCCAM-Qwen3-8B-Native-SimPO-Aligned": {
+        "micro_id_acc": 73.91,
+        "framing_macro_acc": 68.67,
+        "macro_ood_acc": 77.3,
+        "micro_all_acc": 76.73,
+        "avg_tokens_id": 247.9,
+        "avg_tokens_all": 245.5,
+        "kv_cache_mb_id": 34.9,
+        "benchmark_acc": {
+          "CLadder": 50.44,
+          "BBH-Hard": 76.67,
+          "ARC-Challenge": 91.81,
+          "LogiQA": 55.76,
+          "MATH-500": 74.2,
+          "GSM8K": 93.88,
+          "FOLIO": 76.35,
+          "StrategyQA": 61.67
+        }
+      },
+      "OCCAM-Qwen3-8B-Native-DecWiSE-f25-Aligned": {
+        "micro_id_acc": 73.91,
+        "framing_macro_acc": 68.38,
+        "macro_ood_acc": 75.31,
+        "micro_all_acc": 76.36,
+        "avg_tokens_id": 253.9,
+        "avg_tokens_all": 248.6,
+        "kv_cache_mb_id": 35.7,
+        "benchmark_acc": {
+          "CLadder": 48.22,
+          "BBH-Hard": 76.0,
+          "ARC-Challenge": 92.15,
+          "LogiQA": 57.14,
+          "MATH-500": 74.2,
+          "GSM8K": 93.88,
+          "FOLIO": 75.37,
+          "StrategyQA": 56.67
+        }
+      },
+      "OCCAM-Qwen3-8B-Native-DecWiSE-f15-Aligned": {
+        "micro_id_acc": 74.53,
+        "framing_macro_acc": 69.27,
+        "macro_ood_acc": 76.25,
+        "micro_all_acc": 76.98,
+        "avg_tokens_id": 251.9,
+        "avg_tokens_all": 242.2,
+        "kv_cache_mb_id": 35.4,
+        "benchmark_acc": {
+          "CLadder": 50.89,
+          "BBH-Hard": 76.44,
+          "ARC-Challenge": 92.75,
+          "LogiQA": 56.99,
+          "MATH-500": 74.2,
+          "GSM8K": 93.88,
+          "FOLIO": 75.86,
+          "StrategyQA": 59.0
+        }
+      }
+    },
+    "hard": {
+      "OCCAM-Qwen3-8B-CrossDistill-SimPO-Aligned": {
+        "AIME-2024": {
+          "acc": 16.67,
+          "avg_tokens": 1449.0
+        },
+        "AMC-2023": {
+          "acc": 62.5,
+          "avg_tokens": 1049.6
+        },
+        "GPQA-Diamond": {
+          "acc": 43.94,
+          "avg_tokens": 651.7
+        },
+        "overall_acc": 43.66,
+        "overall_tokens": 800.3
+      },
+      "OCCAM-Qwen3-8B-Native-SFT-Aligned": {
+        "AIME-2024": {
+          "acc": 16.67,
+          "avg_tokens": 1449.0
+        },
+        "AMC-2023": {
+          "acc": 62.5,
+          "avg_tokens": 1049.6
+        },
+        "GPQA-Diamond": {
+          "acc": 41.41,
+          "avg_tokens": 651.0
+        },
+        "overall_acc": 41.79,
+        "overall_tokens": 799.8
+      },
+      "OCCAM-Qwen3-8B-Native-SimPO-Aligned": {
+        "AIME-2024": {
+          "acc": 16.67,
+          "avg_tokens": 1449.0
+        },
+        "AMC-2023": {
+          "acc": 62.5,
+          "avg_tokens": 1049.6
+        },
+        "GPQA-Diamond": {
+          "acc": 41.41,
+          "avg_tokens": 628.6
+        },
+        "overall_acc": 41.79,
+        "overall_tokens": 783.2
+      },
+      "OCCAM-Qwen3-8B-Native-DecWiSE-f25-Aligned": {
+        "AIME-2024": {
+          "acc": 16.67,
+          "avg_tokens": 1449.0
+        },
+        "AMC-2023": {
+          "acc": 62.5,
+          "avg_tokens": 1049.6
+        },
+        "GPQA-Diamond": {
+          "acc": 42.42,
+          "avg_tokens": 634.8
+        },
+        "overall_acc": 42.54,
+        "overall_tokens": 787.8
+      },
+      "OCCAM-Qwen3-8B-Native-DecWiSE-f15-Aligned": {
+        "AIME-2024": {
+          "acc": 16.67,
+          "avg_tokens": 1449.0
+        },
+        "AMC-2023": {
+          "acc": 62.5,
+          "avg_tokens": 1049.6
+        },
+        "GPQA-Diamond": {
+          "acc": 43.43,
+          "avg_tokens": 625.3
+        },
+        "overall_acc": 43.28,
+        "overall_tokens": 780.9
+      }
+    },
+    "mcnemar": {
+      "OCCAM-Qwen3-8B-CrossDistill-SimPO-Aligned": {
+        "vs_nothink_id": 0.137145,
+        "vs_nothink_fr4": 0.137145,
+        "vs_nothink_all8": 0.015421,
+        "vs_cross_id": 1.0,
+        "vs_cross_fr4": 1.0,
+        "vs_cross_all8": 1.0
+      },
+      "OCCAM-Qwen3-8B-Native-SFT-Aligned": {
+        "vs_nothink_id": 1.0,
+        "vs_nothink_fr4": 1.0,
+        "vs_nothink_all8": 0.223568,
+        "vs_cross_id": 0.11242,
+        "vs_cross_fr4": 0.11242,
+        "vs_cross_all8": 0.245333
+      },
+      "OCCAM-Qwen3-8B-Native-SimPO-Aligned": {
+        "vs_nothink_id": 1.0,
+        "vs_nothink_fr4": 1.0,
+        "vs_nothink_all8": 0.880492,
+        "vs_cross_id": 0.13045,
+        "vs_cross_fr4": 0.13045,
+        "vs_cross_all8": 0.022565
+      },
+      "OCCAM-Qwen3-8B-Native-DecWiSE-f25-Aligned": {
+        "vs_nothink_id": 1.0,
+        "vs_nothink_fr4": 1.0,
+        "vs_nothink_all8": 0.323877,
+        "vs_cross_id": 0.11796,
+        "vs_cross_fr4": 0.11796,
+        "vs_cross_all8": 0.15134
+      },
+      "OCCAM-Qwen3-8B-Native-DecWiSE-f15-Aligned": {
+        "vs_nothink_id": 0.295589,
+        "vs_nothink_fr4": 0.295589,
+        "vs_nothink_all8": 0.760414,
+        "vs_cross_id": 0.00623,
+        "vs_cross_fr4": 0.00623,
+        "vs_cross_all8": 0.003151
+      }
+    }
+  }
+}

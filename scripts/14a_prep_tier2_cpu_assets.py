@@ -33,12 +33,12 @@ SYMBOLIC_SOURCE_SUBSTRINGS = (
     "(tracking_shuffled_objects_five_objects)",
 )
 
-# Exact 8 active primitives vs 4 dimension archetypes for Surgery 6 cardinality ablation
+# Exact balanced 8-primitive basis (2 per family) vs 4 family archetypes for cardinality ablation
 ACTIVE_8_MAP = {
-    "META_1": "META_1", "META_2": "META_2", "META_3": "META_3", "META_4": "META_4",
-    "INV_1": "INV_1", "INV_2": "INV_1", "INV_3": "INV_3", "INV_4": "INV_3",
+    "META_1": "META_2", "META_2": "META_2", "META_3": "META_3", "META_4": "META_3",
+    "INV_1": "INV_1", "INV_2": "INV_1", "INV_3": "INV_4", "INV_4": "INV_4",
     "REP_1": "REP_1", "REP_2": "REP_1", "REP_3": "REP_3", "REP_4": "REP_3",
-    "OP_1": "OP_1", "OP_2": "OP_1", "OP_3": "OP_1", "OP_4": "OP_1",
+    "OP_1": "OP_1", "OP_2": "OP_1", "OP_3": "OP_4", "OP_4": "OP_4",
 }
 DIM_4_MAP = {
     "META": "D1_META",
@@ -112,7 +112,8 @@ def extract_primitive_codes(y_chosen: str):
     if not m:
         return ["INV_1"]
     rtxt = m.group(1)
-    codes = re.findall(r"\b(META|INV|REP|OP)_([1-4])\b", rtxt)
+    # Match both standalone codes (e.g. REP_1) and verbose names (e.g. REP_1_Causal_Stock_Flow)
+    codes = re.findall(r"(?<![A-Za-z0-9])(META|INV|REP|OP)_([1-4])(?![0-9])", rtxt)
     if not codes:
         return ["INV_1"]
     seen, out = set(), []

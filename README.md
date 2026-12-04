@@ -50,9 +50,14 @@ All evaluations were conducted locally on one `RTX 3090 (24 GB)` GPU under unifi
 | `Qwen2.5-7B-Instruct` (Zero-Shot CoT) | 65.48% | 71.86% | 74.6% | 76.83% | 75.06% | 329.3 | 18.0 MiB |
 | `Qwen2.5-7B-Instruct` (`SC maj@4`) | 66.77% | 73.22% | 76.2% | 76.72% | 76.27% | 1,307.6 | 71.5 MiB |
 | `Ext-RouteLLM-7B` (ICLR '25, OCCAM-Tax.) | 68.47% | 75.55% | **87.6%** | 78.74% | **78.08%** | 795.0 | 43.5 MiB |
-| `Qwen3-8B` (Native `/no_think`, 8.19B) | 61.07% | 68.57% | 73.0% | 66.45% | 70.24% | 381.3 | 53.6 MiB |
+| `Qwen3-8B` (Native `/no_think`, Aligned 8.19B) | 67.83% | 73.91% | 74.2% | 77.74% | 76.82% | 350.7 | 49.3 MiB |
 | `Qwen3-8B` (Native `/think`, 6k, 8.19B) | **69.45%** | 73.84% | 65.2% | **79.79%** | 77.02% | 2,032.8 | 285.9 MiB |
-| **`Qwen3-8B + 4K Prefill Gate` (Ours)** | 66.04% | 70.52% | 65.2% | 77.74% | 74.24% | 1,155.0 (`-43.2%`) | 162.4 MiB |
+| `OCCAM-Qwen3-8B` (Cross-Distill `Qwen2.5→Qwen3` SE) | 67.00% | 73.01% | 74.2% | 75.37% | 75.72% | 263.3 | 37.0 MiB |
+| **`OCCAM-Qwen3-8B (Native SimPO SE)`** *(Single 8B)* | 68.67% | 73.91% | 74.2% | 77.33% | 76.73% (`p=0.023` vs Cross) | **247.9** (`-29.3%`) | **34.9 MiB** |
+| **`OCCAM-Qwen3-8B (Native DecWiSE SE)`** *(Single 8B)* | 69.25% | **74.53%** (`+0.62%` vs Base) | 74.2% | 76.27% | **76.98%** (`p=0.003` vs Cross) | 251.9 (`8.1x` vs Think) | 35.4 MiB |
+| `Meta-Llama-3.1-8B-Instruct` (Zero-Shot CoT, Non-Qwen) | 49.53% | 54.67% | 47.2% | 69.48% | 60.83% | 368.9 | 46.1 MiB |
+| **`OCCAM-Llama-3.1-8B (Native SFT / SE)`** *(Non-Qwen)* | **56.40%** (`+6.87%`, `p<1e-6`) | **59.23%** (`+4.56%`, `p=2e-6`) | 43.0% / 47.2% | 65.70% / 68.06% | **63.52%** (`+2.69%`, `p=1.6e-5`) | 322.5 / 333.6 | 40.3 / 41.7 MiB |
+| **`OCCAM-Llama-3.1-8B (Native SimPO / SE)`** *(Non-Qwen)* | 55.55% (`+6.02%`) | 58.83% (`+4.16%`) | 44.2% / 47.2% | 65.01% / 67.84% | 63.15% (`+2.32%`) | **293.9** (`-20.3%`) | **36.7 MiB** |
 | **`OCCAM-Qwen-7B (DecWiSE Direct)`** *(Single 7B)* | 66.38% | **72.11%** *(> Base-7B)* | 72.0% | 67.74% | 71.50% | **179.9** (`-87.7%`) | **9.8 MiB** |
 | **`OCCAM-Router-7B` (Native `<cog_router>`)** | 67.90% | 74.84% | 87.4% | 72.62% | 76.38% | 699.1 (`-52.0%`) | 38.2 MiB |
 | **`OCCAM-Router-7B+ (DecWiSE-OOD, 0.90/0.10)`** | 67.98% | 75.21% | **87.6%** | 77.88% | **77.64%** | 686.2 (`-52.9%`) | 37.5 MiB |
@@ -66,9 +71,22 @@ All evaluations were conducted locally on one `RTX 3090 (24 GB)` GPU under unifi
 | **`OCCAM-Qwen-7B (DecWiSE Single)`** | **16.7%** (`+3.4%`) | **52.5%** (`+7.5%`) | **28.8%** (`+2.5%`) | **31.0%** (`+3.4%`) | **745.9** | `-81.6%` vs R1 |
 | `DeepSeek-R1-Distill-Qwen-7B` (8k) | **23.3%** | **85.0%** | 30.3% | **37.7%** | 4,049.3 | Ref. |
 | **`OCCAM-Router-7B+ (DecWiSE)`** | **23.3%** | **85.0%** | 29.8% | **37.3%** (`p=1.00`) | **2,254.7** | **`-44.3%` vs R1** |
-| `Qwen3-8B` (Native `/no_think`, 8.19B) | 16.7% | 67.5% | 24.8% | 30.2% | 1,162.6 | `-75.6%` vs Think |
+| `Qwen3-8B` (Native `/no_think`, Aligned) | 16.7% | 62.5% | 42.4% | 42.5% | 973.5 | `-79.6%` vs Think |
 | `Qwen3-8B` (Native `/think`, 6k, 8.19B) | 20.0% | 52.5% | 28.3% | 31.0% | 4,773.9 | Ref. |
-| **`OCCAM-Qwen3-8B On-Policy SimPO` (Single 8B)** | **20.0%** | **60.0%** (`+7.5%`) | **33.8%** (**#1 study-wide**) | **36.2%** (`+5.2%`) | **1,016.0** | **`-78.7%` (4.70× shorter)** |
+| **`OCCAM-Qwen3-8B (Native DecWiSE SE)`** *(Single 8B)* | 16.7% | **62.5%** | **43.4%** (**#1 study-wide**) | **43.3%** (`+12.3%` vs Think) | **780.9** | **`-83.6%` (6.11× shorter)** |
+| `Meta-Llama-3.1-8B-Instruct` (`Base`, Non-Qwen) | 6.7% | 17.5% | 20.2% | 18.3% | 897.6 | Ref. |
+| **`OCCAM-Llama-3.1-8B (Native SFT SE)`** *(Non-Qwen)* | **6.7%** | 17.5% (`30.0%` DecWiSE) | **27.8%** (`+7.6%`) | **23.9%** (`+5.6%`) | **793.6** (`706.2` Direct) | **`-11.6%` to `-21.3%`** |
+
+#### Universal 3-Slot Control (`M=1`) vs. Differentiated Mental-Model Basis (`M ∈ {4, 8, 16}`, `Qwen2.5-7B`, `0.25%` LoRA)
+
+| Variant (`99.8% <cog_router>`) | ID Micro Direct / Routed | Framing-4 Direct | CLadder | All-8 Direct / Routed | Avg ID Tokens |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `Generic-3-Slot` (`M=1`, Universal 3-Slot, No Basis) | 70.34% / 74.93% | 64.95% | 46.89% | 73.29% / 77.38% | 266.0 |
+| `Basis M=4` (4 Orthogonal Families) | 71.18% / 75.43% | 65.84% | **51.11%** (`+4.22%`) | 73.44% / **77.62%** | 222.3 (`-16.4%`) |
+| **`Basis M=8` (Balanced Active-8, 2/Family)** | **71.77%** / **75.49%** | **66.83%** (`+1.88%`) | 50.89% | **73.75%** / 77.53% | 219.2 (`-17.6%`) |
+| **`Basis M=16` (Full Canonical Basis)** | 71.24% / 74.99% | 65.85% | 50.89% | 73.57% / 77.29% | **217.8** (`-18.1%`) |
+
+> **Pretrained LoRA Adapters**: Core zero-prompt LoRA checkpoints (`OCCAM-Qwen-7B-DecWiSE`, `OCCAM-Qwen3-8B-Native-{SimPO,DecWiSE}`, `OCCAM-Llama-3.1-8B-Native-{SFT,SimPO}`) are published directly under [GitHub Releases](https://github.com/WYH302/OCCAM-Mental-Model-Reasoning/releases).
 
 <p align="center">
   <img src="assets/fig2_pareto_frontier.png" width="100%" alt="Accuracy-Token Pareto Frontier and KV-Cache Footprint"/>
